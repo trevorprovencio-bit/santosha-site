@@ -67,7 +67,7 @@ footer a { color: inherit; }
       <h1>Our new website is <em>almost ready.</em></h1>
       <p class="lede">Chef Liz Murphy is still teaching plant-based cooking classes, catering events across North County San Diego and shipping the Kitchen Contentment cookbook. Send her a note to book or order.</p>
       <div class="actions">
-        <a class="btn" href="mailto:santoshanutrition@gmail.com?subject=Hello%20from%20santoshanutrition.com">Email Liz</a>
+        <a class="btn" href="mailto:liz@santoshanutrition.com?subject=Hello%20from%20santoshanutrition.com">Email Liz</a>
         <a class="link" href="https://www.instagram.com/santoshanutrition">Follow on Instagram&nbsp;»</a>
       </div>
       <section class="news" aria-labelledby="news-title">
@@ -83,7 +83,7 @@ footer a { color: inherit; }
     </main>
     <footer>
       <span>© <span id="year">2026</span> Santosha Plant-Based Nutrition</span>
-      <a href="mailto:santoshanutrition@gmail.com">santoshanutrition@gmail.com</a>
+      <a href="mailto:liz@santoshanutrition.com">liz@santoshanutrition.com</a>
     </footer>
   </div>
   <figure class="photo">
@@ -101,13 +101,13 @@ footer a { color: inherit; }
     msg.className = 'msg';
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.className = 'msg err'; msg.textContent = 'Enter an email address like name@example.com.'; input.focus(); return; }
     btn.disabled = true; btn.textContent = 'Signing up…';
-    fetch('https://formsubmit.co/ajax/santoshanutrition@gmail.com', {
+    fetch('https://formsubmit.co/ajax/liz@santoshanutrition.com', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({ _subject: 'New newsletter sign-up', _template: 'table', _captcha: 'false', email: email, page: 'coming soon' })
     }).then(function (r) { return r.json().then(function (j) { if (!r.ok || String(j.success) === 'false') throw 0; }); })
       .then(function () { form.hidden = true; msg.className = 'msg ok'; msg.textContent = 'Yay plants! Thank you for subscribing!'; })
-      .catch(function () { btn.disabled = false; btn.textContent = 'Sign up'; msg.className = 'msg err'; msg.textContent = 'That didn’t go through. Try again, or email santoshanutrition@gmail.com.'; });
+      .catch(function () { btn.disabled = false; btn.textContent = 'Sign up'; msg.className = 'msg err'; msg.textContent = 'That didn’t go through. Try again, or email liz@santoshanutrition.com.'; });
   });
 })();
 </script>
