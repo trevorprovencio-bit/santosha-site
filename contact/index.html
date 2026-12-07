@@ -5,12 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contact Chef Liz Murphy | Santosha Nutrition</title>
 <meta name="description" content="Ask about cooking classes, catering, farm-to-table experiences, menu consulting or the cookbook, and find answers to common questions.">
-<meta name="robots" content="noindex">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Contact Chef Liz Murphy | Santosha Nutrition">
 <meta property="og:description" content="Ask about cooking classes, catering, farm-to-table experiences, menu consulting or the cookbook, and find answers to common questions.">
-<meta property="og:image" content="https://trevorprovencio-bit.github.io/santosha-site/assets/img/liz-market-friends.jpg">
-<meta property="og:url" content="https://trevorprovencio-bit.github.io/santosha-site/contact/">
+<meta property="og:image" content="https://santoshanutrition.com/assets/img/liz-market-friends.jpg">
+<meta property="og:url" content="https://santoshanutrition.com/contact/">
 <link rel="icon" href="../assets/img/favicon.png">
 <link rel="stylesheet" href="../assets/css/tokens.css">
 <link rel="stylesheet" href="../assets/css/components.css">
@@ -57,6 +56,7 @@ body{margin:0;background:var(--surface)}
 </fieldset>
 <x-import component-from-global-scope="Santosha.TextField" id="message" label="Your message" optional="{{yes}}" multiline="{{yes}}" rows="5" hint="Dates, number of guests, allergies, anything that helps."></x-import>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px;">
+<p hidden="{{errorHidden}}" role="alert" class="body-sm" style="margin: 0; flex-basis: 100%; color: var(--pomegranate, #971019);">{{errorText}}</p>
 <x-import component-from-global-scope="Santosha.Button" type="submit">Send message</x-import>
 <x-import component-from-global-scope="Santosha.TextLink" href="#disclaimer">Medical disclaimer</x-import>
 </div>
@@ -104,13 +104,30 @@ body{margin:0;background:var(--surface)}
 <script src="../assets/js/react.production.min.js"></script>
 <script src="../assets/js/react-dom.production.min.js"></script>
 <script src="../assets/js/santosha.js"></script>
+<script src="../assets/js/forms.js"></script>
 <script src="../assets/js/square-links.js"></script>
 <script src="../assets/js/dc-runtime.js"></script>
 <script>
 class Component extends DCLogic {
   sendMessage(e) {
     if (e && e.preventDefault) e.preventDefault();
-    this.setState({ sent: true });
+    if (this.state && this.state.sending) return;
+    var val = function (id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; };
+    var name = val('name'), email = val('email'), message = val('message');
+    var interests = Array.prototype.slice.call(document.querySelectorAll('input[name="interest"]:checked')).map(function (c) { return c.value; });
+    if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      this.setState({ error: 'Please add your name and an email address like name@example.com.' });
+      return;
+    }
+    this.setState({ sending: true, error: '' });
+    window.santoshaSend({
+      _subject: 'New message from ' + name + ' (santoshanutrition.com)',
+      _replyto: email,
+      name: name, email: email,
+      interests: interests.join(', ') || 'Not specified',
+      message: message || '(no message)'
+    }).then(() => this.setState({ sent: true, sending: false }))
+      .catch(() => this.setState({ sending: false, error: 'Your message didn\u2019t go through. Please try again, or email Liz at santoshanutrition@gmail.com.' }));
   }
   renderVals() {
     return {
@@ -126,6 +143,8 @@ class Component extends DCLogic {
       headerCta: { label: 'Book a class', shortLabel: 'Book', href: '../cooking-classes/' },
       sendMessage: (e) => this.sendMessage(e),
       formHidden: !!(this.state && this.state.sent),
+      errorText: (this.state && this.state.error) || '',
+      errorHidden: !(this.state && this.state.error),
       doneHidden: !(this.state && this.state.sent),
       footerColumns: [
         { title: 'Work with Liz', links: [{ label: 'Cooking classes', href: '../cooking-classes/' }, { label: 'Catering & events', href: '../catering/' }, { label: 'Farm-to-table experiences', href: '../catering/#farm-to-table' }, { label: 'Menu consulting', href: '../catering/#consulting' }] },

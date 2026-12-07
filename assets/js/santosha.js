@@ -209,8 +209,12 @@
     function submit(e) {
       e.preventDefault();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setState('error'); return; }
-      setState('success');
       if (p.onSubscribe) p.onSubscribe(email);
+      if (!window.santoshaSend) { setState('success'); return; }
+      setState('sending');
+      window.santoshaSend({ _subject: 'New newsletter sign-up', email: email, page: location.pathname })
+        .then(function () { setState('success'); })
+        .catch(function () { setState('failed'); });
     }
     var title = p.title || 'Get the newsletter';
     var description = p.description || 'Stay up to date with news, event pre-sales and plant-based tips!';
@@ -225,8 +229,9 @@
       h('form', { className: 'sn-news__form', onSubmit: submit, noValidate: true },
         h(TextField, { id: fieldId, label: 'Email address', type: 'email', autoComplete: 'email', value: email,
           onChange: function (e) { setEmail(e.target.value); if (state === 'error') setState('idle'); },
-          error: state === 'error' ? 'Enter an email address like name@example.com.' : null }),
-        h(Button, { type: 'submit', variant: 'primary', className: 'sn-news__btn' }, p.buttonLabel || 'Sign up')),
+          error: state === 'error' ? 'Enter an email address like name@example.com.'
+            : state === 'failed' ? 'That didn\u2019t go through. Try again, or email santoshanutrition@gmail.com.' : null }),
+        h(Button, { type: 'submit', variant: 'primary', className: 'sn-news__btn', disabled: state === 'sending' }, state === 'sending' ? 'Signing up\u2026' : (p.buttonLabel || 'Sign up'))),
       h('p', { className: 'caption sn-news__fine' }, p.privacyNote || 'We respect your privacy.'));
   }
 

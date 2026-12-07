@@ -2,7 +2,7 @@
 
 A clickable preview of the new website design for [Santosha Nutrition](https://www.santoshanutrition.com), Chef Liz Murphy's plant-based cooking business in Vista, California.
 
-This is a design preview, not the live site. Pages are marked `noindex` so search engines leave them out, and the contact form doesn't send anything.
+This is a design preview, not the live site. Pages are marked `noindex` so search engines leave them out, and the contact form and newsletter sign-up email Liz through FormSubmit (see `assets/js/forms.js`).
 
 ## Pages
 
