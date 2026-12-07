@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Santosha Plant-Based Nutrition | New website coming soon</title>
+<meta name="description" content="Chef Liz Murphy's new website is almost ready. Plant-based cooking classes, catering and the Kitchen Contentment cookbook in North County San Diego. Email Liz to book.">
+<link rel="icon" href="assets/favicon.png">
+<meta property="og:title" content="Santosha Plant-Based Nutrition">
+<meta property="og:description" content="A fresh new website is on its way. Email Liz to book a class or plan an event.">
+<meta property="og:image" content="https://santoshanutrition.com/assets/pasta-with-lemons.jpg">
+<style>
+@font-face { font-family: "Aleo"; src: url("assets/Aleo-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Aleo"; src: url("assets/Aleo-Variable-Italic.woff2") format("woff2"); font-weight: 100 900; font-style: italic; font-display: swap; }
+@font-face { font-family: "Sofia Sans Semi Condensed"; src: url("assets/SofiaSansSemiCondensed-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+:root {
+  --surface: #f6f7f3; --raised: #ffffff; --ink: #15241c; --muted: #4f5d54; --line: #d3d9d0; --line-strong: #7b887f;
+  --forest: #006341; --forest-deep: #004a30; --citrus: #f1b30a; --pomegranate: #971019;
+  --display: "Aleo", Georgia, serif; --text: "Sofia Sans Semi Condensed", "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--surface); color: var(--ink); font-family: var(--text); font-size: 18px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+.page { min-height: 100vh; min-height: 100dvh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.content { display: flex; flex-direction: column; padding: 48px clamp(24px, 6vw, 96px); gap: 48px; }
+.logo { display: block; width: 260px; max-width: 70%; height: auto; }
+.main { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 24px; max-width: 34rem; }
+.eyebrow { margin: 0; font-weight: 700; font-size: 15px; letter-spacing: .08em; text-transform: uppercase; color: var(--forest); }
+.eyebrow span { box-shadow: inset 0 -4px 0 var(--citrus); }
+h1 { margin: 0; font-family: var(--display); font-weight: 600; font-size: clamp(40px, 5vw, 64px); line-height: 1.08; letter-spacing: -.01em; }
+h1 em { font-style: italic; font-weight: 500; color: var(--forest); }
+.lede { margin: 0; font-size: 20px; color: var(--muted); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 28px; border: 0; border-radius: 9999px; background: var(--forest); color: #fff; font: 700 17px/1 var(--text); text-decoration: none; cursor: pointer; }
+.btn:hover { background: var(--forest-deep); }
+.btn:disabled { opacity: .6; cursor: default; }
+a:focus-visible, .btn:focus-visible, input:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--forest); }
+.link { display: inline-flex; align-items: center; min-height: 44px; color: var(--forest); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.news { display: flex; flex-direction: column; gap: 12px; padding-top: 24px; border-top: 1px solid var(--line); }
+.news h2 { margin: 0; font-family: var(--display); font-weight: 600; font-size: 24px; line-height: 1.2; }
+.news p { margin: 0; font-size: 16px; color: var(--muted); }
+.news form { display: flex; flex-wrap: wrap; gap: 12px; }
+.news label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.news input { flex: 1 1 220px; min-height: 48px; padding: 0 16px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--raised); color: var(--ink); font: 17px var(--text); }
+.msg { margin: 0; font-size: 16px; }
+.msg.ok { font-family: var(--display); font-size: 20px; color: var(--forest); }
+.msg.err { color: var(--pomegranate); }
+footer { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 15px; color: var(--muted); }
+footer a { color: inherit; }
+.photo { position: relative; margin: 0; min-height: 100%; background: #e9e4d8; }
+.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; }
+@media (max-width: 860px) {
+  .page { grid-template-columns: 1fr; }
+  .photo { order: -1; min-height: 0; aspect-ratio: 16 / 9; }
+  .content { padding: 32px 24px 40px; gap: 32px; }
+  .logo { width: 200px; }
+  .lede { font-size: 18px; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="content">
+    <img class="logo" src="assets/santosha-lockup.png" alt="Santosha plant-based nutrition" width="1200" height="400">
+    <main class="main">
+      <p class="eyebrow"><span>Something fresh is cooking</span></p>
+      <h1>Our new website is <em>almost ready.</em></h1>
+      <p class="lede">Chef Liz Murphy is still teaching plant-based cooking classes, catering events across North County San Diego and shipping the Kitchen Contentment cookbook. Send her a note to book or order.</p>
+      <div class="actions">
+        <a class="btn" href="mailto:santoshanutrition@gmail.com?subject=Hello%20from%20santoshanutrition.com">Email Liz</a>
+        <a class="link" href="https://www.instagram.com/santoshanutrition">Follow on Instagram&nbsp;»</a>
+      </div>
+      <section class="news" aria-labelledby="news-title">
+        <h2 id="news-title">Be the first to know</h2>
+        <p>Get the newsletter for the launch, event pre-sales and plant-based tips.</p>
+        <form id="news-form" novalidate>
+          <label for="news-email">Email address</label>
+          <input id="news-email" type="email" autocomplete="email" placeholder="you@example.com" required>
+          <button class="btn" type="submit">Sign up</button>
+        </form>
+        <p class="msg" id="news-msg" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+    <footer>
+      <span>© <span id="year">2026</span> Santosha Plant-Based Nutrition</span>
+      <a href="mailto:santoshanutrition@gmail.com">santoshanutrition@gmail.com</a>
+    </footer>
+  </div>
+  <figure class="photo">
+    <img src="assets/pasta-with-lemons.jpg" alt="A bowl of lemony linguine beside fresh parsley, cut lemons and dry pasta" width="1600" height="1067">
+  </figure>
+</div>
+<script>
+(function () {
+  document.getElementById('year').textContent = new Date().getFullYear();
+  var form = document.getElementById('news-form'), input = document.getElementById('news-email'), msg = document.getElementById('news-msg');
+  var btn = form.querySelector('button');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var email = input.value.trim();
+    msg.className = 'msg';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.className = 'msg err'; msg.textContent = 'Enter an email address like name@example.com.'; input.focus(); return; }
+    btn.disabled = true; btn.textContent = 'Signing up…';
+    fetch('https://formsubmit.co/ajax/santoshanutrition@gmail.com', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ _subject: 'New newsletter sign-up', _template: 'table', _captcha: 'false', email: email, page: 'coming soon' })
+    }).then(function (r) { return r.json().then(function (j) { if (!r.ok || String(j.success) === 'false') throw 0; }); })
+      .then(function () { form.hidden = true; msg.className = 'msg ok'; msg.textContent = 'Yay plants! Thank you for subscribing!'; })
+      .catch(function () { btn.disabled = false; btn.textContent = 'Sign up'; msg.className = 'msg err'; msg.textContent = 'That didn’t go through. Try again, or email santoshanutrition@gmail.com.'; });
+  });
+})();
+</script>
+</body>
+</html>
