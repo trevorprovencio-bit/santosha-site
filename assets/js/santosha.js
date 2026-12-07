@@ -230,7 +230,7 @@
         h(TextField, { id: fieldId, label: 'Email address', type: 'email', autoComplete: 'email', value: email,
           onChange: function (e) { setEmail(e.target.value); if (state === 'error') setState('idle'); },
           error: state === 'error' ? 'Enter an email address like name@example.com.'
-            : state === 'failed' ? 'That didn\u2019t go through. Try again, or email santoshanutrition@gmail.com.' : null }),
+            : state === 'failed' ? 'That didn\u2019t go through. Try again, or email liz@santoshanutrition.com.' : null }),
         h(Button, { type: 'submit', variant: 'primary', className: 'sn-news__btn', disabled: state === 'sending' }, state === 'sending' ? 'Signing up\u2026' : (p.buttonLabel || 'Sign up'))),
       h('p', { className: 'caption sn-news__fine' }, p.privacyNote || 'We respect your privacy.'));
   }
