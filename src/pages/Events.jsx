@@ -1,5 +1,5 @@
 import { Button, TextLink, Band, EventCard, NewsletterSignup, Photo } from '../components/index.js';
-import { asset } from '../site.js';
+import { ask, asset } from '../site.js';
 
 export default function Events() {
   const workshopTags = [{ label: 'Workshop', tone: 'aubergine' }];
@@ -17,8 +17,8 @@ export default function Events() {
             <h1 id="hero-title" className="display" style={{ margin: '0' }}>Farm dinners, workshops and <em>Food Fest</em>.</h1>
             <p className="lead" style={{ margin: '0', maxWidth: '32em' }}>Seasonal dinners under the trees, hands-on workshops and the Santosha Food Fest, across North County San Diego.</p>
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '12px 24px', marginTop: '8px' }}>
-              <Button variant="on-band" size="lg" href="#newsletter">Get new dates by email</Button>
-              <TextLink tone="on-band" href="#host">Host a dinner of your own</TextLink>
+              <Button variant="on-band" size="lg" href="#host">Host a dinner of your own</Button>
+              <TextLink tone="on-band" href="#newsletter">Get new dates by email</TextLink>
             </div>
           </div>
           <div style={{ flex: '1 1 460px', minWidth: '0', display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '12px', marginBottom: '-96px' }}>
@@ -31,11 +31,21 @@ export default function Events() {
 
       <div aria-hidden="true" style={{ height: '96px', background: 'var(--surface)' }} />
 
+      {/* With no public dates on the calendar, the page leads with private dinners.
+          When there are dates, list them in #upcoming and move it above this block. */}
+      <div id="host">
+        <Band tone="sunk" eyebrow="Private events" title="Host a dinner of your own.">
+          <p>Between public events, Liz brings the farm-to-table experience to your group: a market tour, a hands-on class or a private dinner.</p>
+          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '16px 24px', marginTop: '32px' }}>
+            <Button href={ask('farm')}>Plan a private dinner</Button>
+            <TextLink href="/catering/#farm-to-table">See how farm-to-table works</TextLink>
+          </div>
+
       <section id="upcoming" aria-labelledby="upcoming-title" style={{ maxWidth: 'var(--layout-max)', margin: '0 auto', padding: 'clamp(56px, 7vw, 96px) 24px', display: 'flex', flexDirection: 'column', gap: '32px' }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', maxWidth: '760px' }}>
           <p className="eyebrow" style={{ margin: '0', color: 'var(--aubergine)' }}>Upcoming</p>
-          <h2 id="upcoming-title" className="display" style={{ margin: '0' }}>Nothing on the calendar right now.</h2>
-          <p className="body" style={{ margin: '0', maxWidth: 'var(--text-max)', color: 'var(--ink-muted)' }}>New dinners and workshops go to newsletter subscribers first, with pre-sale tickets. Sign up and you’ll hear about the next one before anyone else.</p>
+          <h2 id="upcoming-title" className="display" style={{ margin: '0' }}>New dates go to subscribers first.</h2>
+          <p className="body" style={{ margin: '0', maxWidth: 'var(--text-max)', color: 'var(--ink-muted)' }}>There’s nothing on the public calendar right now. New dinners and workshops go to newsletter subscribers first, with pre-sale tickets, so sign up and you’ll hear about the next one before anyone else.</p>
         </div>
         <div id="newsletter" style={{ maxWidth: '880px' }}>
           <NewsletterSignup title="Be first to hear about new dates" description="Event pre-sales, news and plant-based tips, straight from Liz’s kitchen." />
@@ -104,14 +114,6 @@ export default function Events() {
           </figure>
         </div>
       </section>
-
-      <div id="host">
-        <Band tone="forest" eyebrow="Private events" title="Host a dinner of your own.">
-          <p>Between public events, Liz brings the farm-to-table experience to your group: a market tour, a hands-on class or a private dinner.</p>
-          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '16px 24px', marginTop: '32px' }}>
-            <Button variant="on-band" href="/catering/#farm-to-table">Plan a private dinner</Button>
-            <TextLink tone="on-band" href="/catering/">See catering</TextLink>
-          </div>
         </Band>
       </div>
     </>

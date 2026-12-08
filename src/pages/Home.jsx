@@ -182,14 +182,6 @@ export default function Home() {
               <Button href="/catering/#farm-to-table">Plan a private dinner</Button>
               <TextLink href="#newsletter">Get new event dates by email</TextLink>
             </div>
-            <div style={{ borderTop: '1px solid var(--line)', paddingTop: '20px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-              <p className="label" style={{ margin: '0' }}>Recent gatherings</p>
-              <ul style={{ listStyle: 'none', margin: '0', padding: '0', display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                <li className="body-sm" style={{ color: 'var(--ink-muted)' }}>Pickling Workshop at Bodega Market, Oceanside · April 2026</li>
-                <li className="body-sm" style={{ color: 'var(--ink-muted)' }}>The Plant-Based Replenisher workshop series · September 2025</li>
-                <li className="body-sm" style={{ color: 'var(--ink-muted)' }}>Winter Farm to Table Dinner at Cactus Blossom Retreat, Escondido · February 2024</li>
-              </ul>
-            </div>
           </div>
           <div style={{ flex: '1 1 360px', minWidth: '0', maxWidth: '480px' }}>
             <Photo src={asset('img/dinner-at-dusk.jpg')} alt="Guests at a long dinner table under the trees at golden hour" style={{ display: 'block', width: '100%', aspectRatio: '4 / 5', objectFit: 'cover' }} />

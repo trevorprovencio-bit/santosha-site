@@ -223,7 +223,8 @@ textarea.sn-field__control { resize: vertical; min-height: 120px; }
 @media (max-width: 560px) { .sn-news__btn { margin-top: 0; width: 100%; } }
 
 /* SiteFooter */
-.sn-footer { background: var(--band-forest); color: var(--on-band); }
+/* The hairline keeps the footer distinct when the section above it is a forest band too. */
+.sn-footer { background: var(--band-forest); color: var(--on-band); border-top: 1px solid rgba(255, 255, 255, .25); }
 .sn-footer__inner { max-width: var(--layout-max); margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(auto-fit, minmax(160px, 1fr)); gap: var(--space-6); padding: var(--space-8) max(var(--space-4), env(safe-area-inset-right, 0px)) var(--space-7) max(var(--space-4), env(safe-area-inset-left, 0px)); }
 .sn-footer__mark { width: 56px; height: auto; display: block; margin-bottom: var(--space-4); }
 .sn-footer__tag { margin: 0 0 var(--space-2); }
