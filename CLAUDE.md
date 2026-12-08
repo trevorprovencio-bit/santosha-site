@@ -2,7 +2,7 @@
 
 The new website for Santosha Nutrition, Chef Liz Murphy's plant-based food business in Vista, California: cooking classes, catering and events, farm-to-table experiences, menu consulting and her cookbook *Kitchen Contentment*. Trevor Provencio is building it to replace the old Squarespace site.
 
-It's a static site with no build step: plain HTML pages, a small React component library and a runtime that turns each page's template into the page.
+On this branch (`react`) it's a React app built with Vite: one component per page, a shared layout, React Router for moving between pages, and the Santosha component library as JSX modules. `npm run build` turns it into a static site in `dist/`. The `main`, `beta` and `coming-soon` branches are still the earlier version, plain HTML with no build step.
 
 ## Branches and where they deploy
 
@@ -10,29 +10,39 @@ It's a static site with no build step: plain HTML pages, a small React component
 | --- | --- | --- |
 | `main` | The full site as a design preview, marked `noindex`. Forms don't send anything. Square buttons fall back to the contact page. | GitHub Pages: https://trevorprovencio-bit.github.io/santosha-site/ |
 | `beta` | `main` plus working forms: the contact form and newsletter sign-ups email Liz through FormSubmit (`assets/js/forms.js`). | Not deployed yet. |
+| `react` | The `beta` site rebuilt as a Vite + React app. Same pages, look and copy. | Not deployed. It needs a build step, so GitHub Pages and Hostinger can't serve the branch as it is (see "Deploying"). |
 | `coming-soon` | A one-page "new website coming soon" site with a newsletter sign-up. | **The live domain, santoshanutrition.com** (Hostinger pulls this branch). Pushing here changes the live site. |
 
 A `go-live` branch (adds `CNAME`, removes `noindex`, adds `robots.txt` and real-domain share URLs) was prepared in another session but never pushed. Ask Trevor before pushing to `coming-soon`, merging `beta` into `main`, or pointing the domain at the full site.
 
-## How a page works
+## How the app is laid out
 
-Each page is a folder with an `index.html` (`/`, `cooking-classes/`, `catering/`, `events/`, `cookbook/`, `about/`, `contact/`, `thank-you/`). Inside each:
+```
+index.html            the one HTML shell; Vite adds the script and styles
+src/main.jsx          starts React
+src/App.jsx           the routes: one <Route> per page
+src/Layout.jsx        header, footer, page titles and scrolling, wrapped around every page
+src/pages.js          each page's path, title, description and share image
+src/pages/*.jsx       one component per page (Home, CookingClasses, Catering, Events, Cookbook, About, Contact, ThankYou)
+src/components/       the Santosha component library, one file per component
+src/site.js           nav links, the header button, footer columns and asset()
+src/square.js         Square checkout links
+src/forms.js          sends the forms to Liz
+src/styles/, src/fonts/   tokens.css, components.css and the font files
+public/assets/        photos and video, copied to the site as they are
+scripts/postbuild.mjs writes dist/<page>/index.html for every page after a build
+```
 
-- `<template id="tpl">` holds the page's markup. It uses three conventions:
-  - `<x-import component-from-global-scope="Santosha.Button" href="…">Book a class</x-import>` renders a component from `window.Santosha`. Attributes are written in kebab-case and arrive as camelCase props (`cta-label` → `ctaLabel`).
-  - `{{name}}` is a value from the page's `renderVals()`, and `{{item.title}}` works inside loops. Booleans and arrays are passed this way too (`featured="{{yes}}"`, `links="{{navLinks}}"`).
-  - `<sc-for list="{{media}}" as="m">…</sc-for>` repeats its children for each item.
-- A `<script>` defines `class Component extends DCLogic` with `renderVals()`, which returns every `{{value}}` the template uses (nav links, footer columns, Square links, tags and so on), then calls `mountDC(Component)`. Use `this.setState()` for interactive state (the contact form uses it).
-- `assets/js/dc-runtime.js` turns the template into React elements and re-renders on state changes. You shouldn't need to touch it.
-
-Header and footer data (`navLinks`, `headerCta`, `footerColumns`) is repeated in every page's script, so a nav change means editing all eight pages.
-
-Paths are relative, because the preview lives under `/santosha-site/` on GitHub Pages. The home page uses `assets/…` and `cooking-classes/`. Pages in folders use `../assets/…` and `../catering/#farm-to-table`.
+- **Header and footer** live in `src/Layout.jsx` and their data in `src/site.js`, so a nav change is one edit. The current page is marked in the nav automatically.
+- **Links:** write site paths from the root with a trailing slash, such as `/catering/#farm-to-table`. `Button`, `TextLink` and the `A` component turn those into React Router links, so pages change without a reload. `#anchors` and outside URLs stay ordinary links. Vite's base path is added for you.
+- **Photos and video:** `asset('img/liz-portrait.jpg')` gives the URL of a file in `public/assets/`.
+- **Adding a page:** create `src/pages/Name.jsx`, add a `<Route>` in `src/App.jsx` and an entry in `src/pages.js`.
+- **Page layout** is still written with inline `style={{…}}` objects and the token classes, converted one for one from the earlier HTML templates. The eight pages render the same as the HTML version, checked by screenshot at 1440px and 390px.
 
 ## Components, tokens and brand rules
 
-- `assets/js/santosha.js` and `assets/css/components.css` hold the component library: Button, TextLink, Tag, SiteHeader, Hero, Band, ServiceCard, EventCard, Testimonial, PullQuote, FaqItem, TextField, NewsletterSignup and SiteFooter. `docs/components.d.ts` documents every prop.
-- `assets/css/tokens.css` declares the CSS variables (`--forest`, `--surface-sunk`, `--space-5` and so on), one class per text style (`display`, `heading-1`, `lead`, `body`, `eyebrow`, `caption`, `price`…) and the font faces. `docs/tokens.json` is its source, with a usage note on every token.
+- `src/components/` and `src/styles/components.css` hold the component library: Button, TextLink, Tag, SiteHeader, Hero, Band, ServiceCard, EventCard, Testimonial, PullQuote, FaqItem, TextField, NewsletterSignup and SiteFooter. `docs/components.d.ts` documents every prop.
+- `src/styles/tokens.css` declares the CSS variables (`--forest`, `--surface-sunk`, `--space-5` and so on), one class per text style (`display`, `heading-1`, `lead`, `body`, `eyebrow`, `caption`, `price`…) and the font faces. `docs/tokens.json` is its source, with a usage note on every token.
 - `docs/brand-guide.md` is the brand book: voice, color, type, logo, photography, layout, motion and components. Follow it. The points that matter most day to day:
   - **Voice:** warm, encouraging and practical, in sentence case, with no emoji. Write "plant-based" with a hyphen. Prices look like "$100/guest", "($125 minimum)" or "$40.00". Navigation links end in », which `TextLink` adds.
   - **Booking:** one label everywhere, "Book a class". The phone header shortens it to "Book".
@@ -41,28 +51,40 @@ Paths are relative, because the preview lives under `/santosha-site/` on GitHub 
   - **Motion:** only the home hero's silent video and the press marquee move, and both have Pause buttons. Honor `prefers-reduced-motion`.
   - **Tap targets:** every link and button is at least 44px tall.
 - Inner-page heroes (Cooking classes, Catering, Events, About) use the "forest stage" layout: a green band, a citrus-underlined eyebrow, an italic phrase in the headline, and three photos that step down into the next section. The home page uses the video hero, with `Hero layout="overlay"`.
-- Images in `assets/img/` are sized for the web (JPEG at most 1600px, quality 80). Keep new photos the same.
+- Images in `public/assets/img/` are sized for the web (JPEG at most 1600px, quality 80). Keep new photos the same.
 
 The original design file (every page at desktop and phone width, plus the hero options) and the Santosha design system live as artifacts in Trevor's claude.ai project "santoshanutrition.com". Changes made here don't flow back to them.
 
 ## Shop: Square checkout
 
-Buttons for the cookbook ($40.00) and the class gift certificates ($125.00 for one, $200.00 for two) open Square payment links. The links go in `assets/js/square-links.js`. Each page's `renderVals()` reads them through `santoshaSquare('../')`. While a link is empty, its button goes to the contact page and the note under it says online checkout is coming soon. Square's checkout can't change the quantity, so larger cookbook orders go through Contact. After paying, Square redirects buyers to `/thank-you/`.
+Buttons for the cookbook ($40.00) and the class gift certificates ($125.00 for one, $200.00 for two) open Square payment links. The links go in `src/square.js`, and pages import `square` from it. While a link is empty, its button goes to the contact page and the note under it says online checkout is coming soon. Square's checkout can't change the quantity, so larger cookbook orders go through Contact. After paying, Square redirects buyers to `/thank-you/`.
 
 The three links don't exist yet. They have to be made in Liz's Square account (Payment links → Create link → Sell an item, with "Redirect to a website after checkout" set to the thank-you page). The README has the full steps.
 
 ## Forms
 
-On `main` the contact form only shows its thank-you message. On `beta`, `assets/js/forms.js` posts to FormSubmit, which emails liz@santoshanutrition.com. The first message triggers FormSubmit's one-time "Activate form" email to Liz. **Never send a test submission:** it emails Liz.
+`src/forms.js` posts the contact form and newsletter sign-ups to FormSubmit, which emails liz@santoshanutrition.com. The address is `VITE_FORM_ENDPOINT` in `.env.production`. Messages are only sent from a built site on a real host: under `npm run dev`, and on localhost in general, the forms show their thank-you message without sending. The first real message triggers FormSubmit's one-time "Activate form" email to Liz. **Never send a test submission from a deployed copy:** it emails Liz.
 
-## Checking your work
+## Running and checking your work
 
 ```sh
-python3 -m http.server 8765          # from the repo root
-node tools/check-site.js             # in another terminal; add --shots /tmp/shots for screenshots
+npm install
+npm run dev                          # the site at http://127.0.0.1:8765/, reloading as you edit
+node tools/check-site.cjs            # in another terminal; add --shots /tmp/shots for screenshots
 ```
 
-The check opens every page at 1440px and 390px wide. It reports sideways scrolling, broken images, console errors, failed requests and links or buttons under 44px, then follows every internal link and #anchor. It never submits forms. Look at the screenshots after any layout change.
+The check needs Playwright (`npm install playwright` somewhere above the repo, then `npx playwright install chromium`). It opens every page at 1440px and 390px wide. It reports sideways scrolling, broken images, console errors, failed requests and links or buttons under 44px, then follows every internal link and #anchor. It never submits forms. Look at the screenshots after any layout change.
+
+## Deploying
+
+`npm run build` writes the finished site to `dist/`, with an `index.html` for every page. Upload or publish that folder, not the repo.
+
+- `npm run build` builds for the real domain (paths from `/`, share links on santoshanutrition.com, `noindex` on).
+- `npm run build:preview` builds for the GitHub Pages preview under `/santosha-site/`.
+- `ALLOW_INDEXING=1 npm run build` drops `noindex` for go-live.
+- `npm run preview` serves `dist/` locally to try a build.
+
+Nothing deploys this branch yet. GitHub Pages serves `main` from the branch root and Hostinger pulls `coming-soon`, and both expect ready-made HTML. To put the React version on either, a build has to run first (a GitHub Actions workflow for Pages, or pushing the built `dist/` to the branch Hostinger pulls). Ask Trevor before setting that up.
 
 ## Open items
 
@@ -81,5 +103,5 @@ The check opens every page at 1440px and 390px wide. It reports sideways scrolli
 - Before the full site goes live on the domain:
   - remove `noindex`
   - set the share URLs to santoshanutrition.com
-  - add `CNAME` and `robots.txt` (all prepared on the unpushed `go-live` branch)
-  - keep `CLAUDE.md`, `docs/` and `tools/` off the public site.
+  - add `CNAME` and `robots.txt` (put them in `public/`)
+  - on this branch only `dist/` is published, so `CLAUDE.md`, `docs/` and `tools/` stay off the public site.

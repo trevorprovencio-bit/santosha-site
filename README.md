@@ -2,7 +2,7 @@
 
 A clickable preview of the new website design for [Santosha Nutrition](https://www.santoshanutrition.com), Chef Liz Murphy's plant-based cooking business in Vista, California.
 
-This is a design preview, not the live site. Pages are marked `noindex` so search engines leave them out, and the contact form and newsletter sign-up email Liz through FormSubmit (see `assets/js/forms.js`).
+This is a design preview, not the live site. Pages are marked `noindex` so search engines leave them out, and the contact form and newsletter sign-up email Liz through FormSubmit (see `src/forms.js`).
 
 ## Pages
 
@@ -19,12 +19,19 @@ This is a design preview, not the live site. Pages are marked `noindex` so searc
 
 ## How it's built
 
-Every page is plain HTML with no build step.
+A React app built with [Vite](https://vite.dev).
 
-- `assets/css/tokens.css` holds the design tokens: colors for light and dark themes, the type scale (Aleo and Sofia Sans Semi Condensed), spacing, radii and shadows.
-- `assets/css/components.css` and `assets/js/santosha.js` are the Santosha component library (header, hero, cards, testimonials, FAQ, forms, footer), written in React 18.
-- Each page keeps its layout in a `<template>` that names the components it uses. `assets/js/dc-runtime.js` turns that template into the page.
-- Photos, video and fonts live in `assets/`. The photos are Santosha Nutrition's own and are sized for the web.
+```sh
+npm install
+npm run dev        # http://127.0.0.1:8765/
+npm run build      # the finished static site, in dist/
+```
+
+- `src/pages/` has one component per page, and `src/App.jsx` maps each path to its page.
+- `src/Layout.jsx` puts the header and footer around every page. Nav links and footer columns are in `src/site.js`.
+- `src/components/` is the Santosha component library (header, hero, cards, testimonials, FAQ, forms, footer).
+- `src/styles/tokens.css` holds the design tokens: colors for light and dark themes, the type scale (Aleo and Sofia Sans Semi Condensed), spacing, radii and shadows.
+- Photos and video live in `public/assets/`. The photos are Santosha Nutrition's own and are sized for the web.
 
 ## Checkout with Square
 
@@ -37,7 +44,7 @@ To turn checkout on:
    - Cooking class gift certificate for 1, $125.00.
    - Cooking class gift certificate for 2, $200.00.
 2. In each link's settings, turn on **Redirect to a website after checkout** and enter the site's `/thank-you/` page.
-3. Paste the three links into [`assets/js/square-links.js`](assets/js/square-links.js) and commit.
+3. Paste the three links into [`src/square.js`](src/square.js) and commit.
 
 Until a link is filled in, its Buy button goes to the contact page and the note under it says online checkout is coming soon.
 

@@ -10,22 +10,20 @@
  *
  * While a link is empty, its Buy button goes to the contact page so people can still order.
  */
-window.SQUARE_LINKS = {
+const SQUARE_LINKS = {
   cookbook: '',
   gift1: '',
-  gift2: ''
+  gift2: '',
 };
 
-window.santoshaSquare = function (base) {
-  var links = window.SQUARE_LINKS || {};
-  var fallback = base + 'contact/';
-  var live = Boolean(links.cookbook || links.gift1 || links.gift2);
-  return {
-    cookbook: links.cookbook || fallback,
-    gift1: links.gift1 || fallback,
-    gift2: links.gift2 || fallback,
-    note: live
-      ? 'Secure checkout with Square. Pay by card, Apple Pay or Google Pay.'
-      : 'Online checkout with Square is coming soon. For now, send Liz a note to order.'
-  };
+const fallback = '/contact/';
+const live = Boolean(SQUARE_LINKS.cookbook || SQUARE_LINKS.gift1 || SQUARE_LINKS.gift2);
+
+export const square = {
+  cookbook: SQUARE_LINKS.cookbook || fallback,
+  gift1: SQUARE_LINKS.gift1 || fallback,
+  gift2: SQUARE_LINKS.gift2 || fallback,
+  note: live
+    ? 'Secure checkout with Square. Pay by card, Apple Pay or Google Pay.'
+    : 'Online checkout with Square is coming soon. For now, send Liz a note to order.',
 };
