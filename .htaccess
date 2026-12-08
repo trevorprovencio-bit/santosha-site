@@ -1,3 +1,3 @@
 # Hostinger (LiteSpeed) reads this file. GitHub Pages ignores it.
-# Keep the repo's notes and tooling off the public site.
-RedirectMatch 404 ^/(CLAUDE\.md|README\.md|docs(/.*)?|tools(/.*)?|\.git(/.*)?)$
+# Unknown addresses get the app's "page not found" view.
+ErrorDocument 404 /404.html
