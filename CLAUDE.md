@@ -8,11 +8,30 @@ It's a static site with no build step: plain HTML pages, a small React component
 
 | Branch | What it is | Deploys to |
 | --- | --- | --- |
-| `main` | The full site as a design preview, marked `noindex`. Forms don't send anything. Square buttons fall back to the contact page. | GitHub Pages: https://trevorprovencio-bit.github.io/santosha-site/ |
-| `beta` | `main` plus working forms: the contact form and newsletter sign-ups email Liz through FormSubmit (`assets/js/forms.js`). | Not deployed yet. |
-| `coming-soon` | A one-page "new website coming soon" site with a newsletter sign-up. | **The live domain, santoshanutrition.com** (Hostinger pulls this branch). Pushing here changes the live site. |
+| `live` | Production. Today it holds the "new website coming soon" page. | **https://santoshanutrition.com**. Hostinger deploys every push automatically, so a push here changes the live site within a minute. |
+| `beta` | Staging: the full site plus working forms (the contact form and newsletter sign-ups email Liz through FormSubmit, `assets/js/forms.js`). | https://beta.santoshanutrition.com. Hostinger deploys every push automatically. |
+| `main` | The full site as a design preview, marked `noindex`, plus these docs. Forms don't send anything. Square buttons fall back to the contact page. | GitHub Pages: https://trevorprovencio-bit.github.io/santosha-site/ |
+| `coming-soon` | The original coming-soon page. `live` replaced it as the production branch; kept for reference. | Nothing. |
 
-A `go-live` branch (adds `CNAME`, removes `noindex`, adds `robots.txt` and real-domain share URLs) was prepared in another session but never pushed. Ask Trevor before pushing to `coming-soon`, merging `beta` into `main`, or pointing the domain at the full site.
+Hostinger's GitHub connection does the deploys (`live` → santoshanutrition.com, `beta` → beta.santoshanutrition.com), so nothing has to be clicked in Hostinger or Squarespace. The domain's DNS already points at Hostinger. **Ask Trevor before pushing or merging into `live`.**
+
+`.htaccess` keeps `CLAUDE.md`, `README.md`, `docs/` and `tools/` from being served on Hostinger (they return 404). Keep it on `beta` and `live`.
+
+## Going live
+
+The full site goes live by merging it into `live`. No Squarespace step is needed.
+
+1. Get Trevor's OK.
+2. Finish and test the site on `beta`, at beta.santoshanutrition.com.
+3. On a branch from `beta`, make the production changes:
+   - remove `<meta name="robots" content="noindex">` from every page
+   - point `og:url` and `og:image` at `https://santoshanutrition.com/`
+   - replace `robots.txt` with one that allows crawling
+   - keep `.htaccess`
+4. Run `tools/check-site.js`, then open a pull request into `live`. Merging it deploys to santoshanutrition.com within a minute.
+5. To roll back, revert the merge on `live`. The coming-soon page is commit `bb76fd2`.
+
+Squarespace still hosts the domain's DNS and registration until the domain is transferred, so only new DNS records (such as another subdomain) need Squarespace.
 
 ## How a page works
 
@@ -78,8 +97,4 @@ The check opens every page at 1440px and 390px wide. It reports sideways scrolli
   - starting prices for catering, farm-to-table and consulting
 - If the Save the Food Festival reel has speech, it needs captions.
 - Class booking still goes through Contact. Square Appointments, or Square "event or class" links for ticketed events, could take this over.
-- Before the full site goes live on the domain:
-  - remove `noindex`
-  - set the share URLs to santoshanutrition.com
-  - add `CNAME` and `robots.txt` (all prepared on the unpushed `go-live` branch)
-  - keep `CLAUDE.md`, `docs/` and `tools/` off the public site.
+- Going live: see "Going live" above.
