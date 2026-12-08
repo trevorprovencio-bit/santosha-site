@@ -1,4 +1,3 @@
-import { Fragment } from 'react';
 import { Button, TextLink, Band, Testimonial, Photo } from '../components/index.js';
 import { ask, asset, requestClass } from '../site.js';
 
@@ -17,6 +16,9 @@ const media = [
   { kind: 'Podcast', title: 'Holistic Wellness', outlet: 'The Alchemy of Things', action: 'Listen', href: 'https://podcasters.spotify.com/pod/show/the-alchemy-of-things/episodes/Plant-Based-Eating-for-sustainability-e25qlna' },
   { kind: 'Podcast', title: 'Sustainability is Sexy: The Podcast', outlet: 'Hosted by Liz', action: 'Listen', href: 'https://sustainabilityissexy.buzzsprout.com/1684042/8792770' },
 ];
+
+const press = media.filter((m) => m.kind !== 'Podcast');
+const podcasts = media.filter((m) => m.kind === 'Podcast');
 
 export default function About() {
   return (
@@ -53,7 +55,6 @@ export default function About() {
           <p className="lead" style={{ margin: '0' }}>Liz’s own health struggles started her on a continual journey of experimentation and discovery. Living with food allergies and physical issues, she learned to use food to heal and nourish her body and soul.</p>
           <p className="body" style={{ margin: '0' }}>She studied hospitality at Northern Arizona University, then spent eight years in restaurants and hotels, building her knowledge of food and nutrition through study, practice and guidance from industry professionals. Travels through Asia, South America and beyond gave her an appreciation for how cultures around the world use food.</p>
           <p className="body" style={{ margin: '0' }}>{"Liz earned a Plant-Based Nutrition Certificate from eCornell’s Center for Nutrition Studies, then a Nutrition & Healthy Living Certificate in the same program. In 2021 she founded Sustainability is Sexy, an environmental nonprofit focused on waste diversion and zero-waste education."}</p>
-          <p className="body" style={{ margin: '0' }}>Santosha Nutrition grew from a simple idea: eating more plants can change the world.</p>
         </div>
       </section>
 
@@ -121,18 +122,21 @@ export default function About() {
             <p className="eyebrow" style={{ margin: '0', color: 'var(--forest)' }}>{"Media & podcasts"}</p>
             <h2 id="media-title" className="display" style={{ margin: '0' }}>Liz in the press.</h2>
           </div>
-          <ul style={{ listStyle: 'none', margin: '0', padding: '0', display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(300px, 100%), 1fr))', gap: '0 32px' }}>
-            {media.map((m, i) => (
-              <Fragment key={i}>
-                <li style={{ display: 'flex', flexDirection: 'column', gap: '4px', padding: '16px 0', borderTop: '1px solid var(--line-strong)' }}>
-                  <span className="eyebrow" style={{ color: 'var(--aubergine)' }}>{m.kind}</span>
-                  <span className="heading-3">{m.title}</span>
-                  <span className="body-sm" style={{ color: 'var(--ink-muted)' }}>{m.outlet}</span>
-                  <TextLink href={m.href}>{m.action}</TextLink>
-                </li>
-              </Fragment>
-            ))}
-          </ul>
+          {[['Press and video', press], ['Podcasts', podcasts]].map(([heading, items]) => (
+            <div key={heading} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+              <h3 className="heading-1" style={{ margin: '0' }}>{heading}</h3>
+              <ul style={{ listStyle: 'none', margin: '0', padding: '0', display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(240px, 100%), 1fr))', gap: '0 32px' }}>
+                {items.map((m) => (
+                  <li key={m.href} style={{ display: 'flex', flexDirection: 'column', gap: '4px', padding: '16px 0', borderTop: '1px solid var(--line-strong)' }}>
+                    {m.kind === 'Podcast' ? null : <span className="eyebrow" style={{ color: 'var(--aubergine)' }}>{m.kind}</span>}
+                    <span className="heading-3">{m.title}</span>
+                    <span className="body-sm" style={{ color: 'var(--ink-muted)' }}>{m.outlet}</span>
+                    <TextLink href={m.href}>{m.action}</TextLink>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
       </section>
 
