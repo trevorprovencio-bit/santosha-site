@@ -37,6 +37,7 @@ scripts/postbuild.mjs writes dist/<page>/index.html for every page after a build
 - **Links:** write site paths from the root with a trailing slash, such as `/catering/#farm-to-table`. `Button`, `TextLink` and the `A` component turn those into React Router links, so pages change without a reload. `#anchors` and outside URLs stay ordinary links. Vite's base path is added for you.
 - **Contact links that carry a choice:** `ask('classes', 'virtual')` from `src/site.js` links to the contact form with "Cooking classes" ticked and "Virtual class" named above the form. Use it for any button that leads to an enquiry. The allowed keys are the `interests` and `topics` lists in the same file.
 - **Photos and video:** `asset('img/liz-portrait.jpg')` gives the URL of a file in `public/assets/`.
+- **Unknown addresses** show `src/pages/NotFound.jsx`, and the build writes a `404.html` so GitHub Pages does the same.
 - **Adding a page:** create `src/pages/Name.jsx`, add a `<Route>` in `src/App.jsx` and an entry in `src/pages.js`.
 - **Page layout** is still written with inline `style={{…}}` objects and the token classes, converted one for one from the earlier HTML templates. The eight pages render the same as the HTML version, checked by screenshot at 1440px and 390px.
 
@@ -64,7 +65,7 @@ The three links don't exist yet. They have to be made in Liz's Square account (P
 
 ## Forms
 
-`src/forms.js` posts the contact form and newsletter sign-ups to FormSubmit, which emails liz@santoshanutrition.com. The address is `VITE_FORM_ENDPOINT` in `.env.production`. Messages are only sent from a built site on a real host: under `npm run dev`, and on localhost in general, the forms show their thank-you message without sending. The first real message triggers FormSubmit's one-time "Activate form" email to Liz. **Never send a test submission from a deployed copy:** it emails Liz.
+`src/forms.js` posts the contact form and newsletter sign-ups to FormSubmit, which emails liz@santoshanutrition.com. The address is `VITE_FORM_ENDPOINT` in `.env.production`. Messages are only sent from a built site on a real host: under `npm run dev`, and on localhost in general, the forms show their thank-you message without sending. The contact form checks name and email itself (the form is `noValidate`), shows one "Error:" message under each field that needs fixing and moves focus to the first one. The first real message triggers FormSubmit's one-time "Activate form" email to Liz. **Never send a test submission from a deployed copy:** it emails Liz.
 
 ## Running and checking your work
 

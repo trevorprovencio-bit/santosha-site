@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Button, TextLink, FaqItem, TextField } from '../components/index.js';
 import { sendToLiz } from '../forms.js';
@@ -14,8 +14,13 @@ export default function Contact() {
     : 'Dates, number of guests, allergies, anything that helps.';
 
   const [sending, setSending] = useState(false);
-  const [sent, setSent] = useState(false);
-  const [error, setError] = useState('');
+  const [sentTo, setSentTo] = useState('');   // the address Liz will reply to, once a message has gone
+  const [errors, setErrors] = useState({});   // { name, email }: one message per field that needs fixing
+  const [failed, setFailed] = useState(false); // the message couldn't be delivered
+  const formRef = useRef(null);
+  const doneRef = useRef(null);
+
+  const clearError = (field) => () => { if (errors[field]) setErrors({ ...errors, [field]: undefined }); };
 
   function sendMessage(e) {
     e.preventDefault();
@@ -24,12 +29,19 @@ export default function Contact() {
     const val = (id) => form.querySelector('#' + id).value.trim();
     const name = val('name'), email = val('email'), message = val('message');
     const picked = [...form.querySelectorAll('input[name="interest"]:checked')].map((c) => c.value);
-    if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      setError('Please add your name and an email address like name@example.com.');
+
+    const found = {};
+    if (!name) found.name = 'Add your name so Liz knows who she’s writing to.';
+    if (!email) found.email = 'Add your email address so Liz can reply.';
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) found.email = 'Enter an email address like name@example.com.';
+    setErrors(found);
+    setFailed(false);
+    if (found.name || found.email) {
+      form.querySelector(found.name ? '#name' : '#email').focus();
       return;
     }
+
     setSending(true);
-    setError('');
     sendToLiz({
       _subject: 'New message from ' + name + ' (santoshanutrition.com)',
       _replyto: email,
@@ -37,13 +49,19 @@ export default function Contact() {
       interests: picked.join(', ') || 'Not specified',
       ...(topic ? { asking_about: topic } : {}),
       message: message || '(no message)',
-    }).then(() => { setSent(true); setSending(false); })
-      .catch(() => { setSending(false); setError('Your message didn’t go through. Please try again, or email Liz at liz@santoshanutrition.com.'); });
+    }).then(() => {
+      setSending(false);
+      setSentTo(email);
+      // Put the confirmation where the reader is: at the top of the card, with focus on it.
+      requestAnimationFrame(() => { if (doneRef.current) doneRef.current.focus(); });
+    }).catch(() => { setSending(false); setFailed(true); });
   }
-  const formHidden = sent;
-  const doneHidden = !sent;
-  const errorHidden = !error;
-  const errorText = error;
+
+  function writeAnother() {
+    if (formRef.current) formRef.current.reset();
+    setSentTo('');
+    requestAnimationFrame(() => { if (formRef.current) formRef.current.querySelector('#name').focus(); });
+  }
 
   return (
     <>
@@ -70,14 +88,14 @@ export default function Contact() {
           </dl>
         </div>
         <div id="form" style={{ scrollMarginTop: '24px', flex: '1 1 520px', minWidth: '0', border: '1px solid var(--line)', borderRadius: 'var(--radius-md)', background: 'var(--surface-raised)', padding: 'clamp(24px, 4vw, 40px)' }}>
-          <div hidden={formHidden}>
-            <form key={params.toString()} aria-labelledby="form-title" onSubmit={sendMessage} style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+          <div hidden={Boolean(sentTo)}>
+            <form key={params.toString()} ref={formRef} aria-labelledby="form-title" onSubmit={sendMessage} noValidate style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
               <h2 id="form-title" className="heading-1" style={{ margin: '0' }}>Send Liz a message</h2>
               {topic ? <p className="body-sm" style={{ margin: '0', color: 'var(--ink-muted)' }}>You’re asking about: <strong style={{ color: 'var(--ink)' }}>{topic}</strong></p> : null}
-              <TextField id="name" label="Name" autoComplete="name" />
-              <TextField id="email" label="Email address" type="email" autoComplete="email" />
+              <TextField id="name" name="name" label="Name" autoComplete="name" required error={errors.name} onChange={clearError('name')} />
+              <TextField id="email" name="email" label="Email address" type="email" autoComplete="email" inputMode="email" required error={errors.email} onChange={clearError('email')} />
               <fieldset style={{ margin: '0', padding: '0', border: '0', display: 'flex', flexDirection: 'column', gap: '12px', minWidth: '0' }}>
-                <legend className="label" style={{ padding: '0', marginBottom: '12px' }}>I’m interested in help with</legend>
+                <legend className="label" style={{ padding: '0', marginBottom: '12px' }}>I’m interested in help with<span className="caption sn-field__optional"> (optional)</span></legend>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '8px' }}>
                   <label htmlFor="interest-0" style={{ display: 'flex', alignItems: 'center', gap: '12px', minHeight: '48px', padding: '0 16px', border: '1px solid var(--line-strong)', borderRadius: 'var(--radius-sm)', background: 'var(--surface-raised)', cursor: 'pointer' }}>
                     <input id="interest-0" type="checkbox" name="interest" value="Cooking classes" defaultChecked={interest === 'Cooking classes'} style={{ width: '20px', height: '20px', margin: '0', accentColor: 'var(--forest)' }} />
@@ -105,18 +123,22 @@ export default function Contact() {
                   </label>
                 </div>
               </fieldset>
-              <TextField id="message" label="Your message" optional multiline rows="5" hint={messageHint} />
+              <TextField id="message" name="message" label="Your message" optional multiline rows="5" hint={messageHint} />
               <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '16px 24px' }}>
-                <p hidden={errorHidden} role="alert" className="body-sm" style={{ margin: '0', flexBasis: '100%', color: 'var(--pomegranate, #971019)' }}>{errorText}</p>
-                <Button type="submit">Send message</Button>
+                <p hidden={!failed} role="alert" className="body-sm" style={{ margin: '0', flexBasis: '100%', color: 'var(--pomegranate)' }}><strong>Error: </strong>Your message didn’t go through. What you wrote is still here, so try sending again, or email liz@santoshanutrition.com.</p>
+                <Button type="submit" disabled={sending}>{sending ? 'Sending…' : 'Send message'}</Button>
                 <TextLink href="#disclaimer">Medical disclaimer</TextLink>
               </div>
             </form>
           </div>
-          <div hidden={doneHidden} role="status">
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', padding: '24px 0' }}>
-              <p className="eyebrow" style={{ margin: '0', color: 'var(--forest)' }}>Message sent</p>
-              <p className="heading-1" style={{ margin: '0' }}>Thank you! Liz will be in touch with you soon.</p>
+          <div hidden={!sentTo}>
+            <div ref={doneRef} tabIndex={-1} role="status" aria-labelledby="sent-title" style={{ display: 'flex', flexDirection: 'column', gap: '16px', padding: '8px 0', outline: 'none' }}>
+              <h2 id="sent-title" className="heading-1" style={{ margin: '0' }}>Thank you! Your message is on its way to Liz.</h2>
+              <p className="body" style={{ margin: '0', color: 'var(--ink-muted)', overflowWrap: 'anywhere' }}>She’ll reply to <strong style={{ color: 'var(--ink)' }}>{sentTo}</strong>. If that address isn’t right, send the message again with the right one.</p>
+              <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '16px 24px', marginTop: '8px' }}>
+                <Button variant="secondary" onClick={writeAnother}>Write another message</Button>
+                <TextLink href="/cooking-classes/">See cooking classes</TextLink>
+              </div>
             </div>
           </div>
         </div>

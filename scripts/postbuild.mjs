@@ -29,4 +29,6 @@ for (const page of pages) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, shell.replace(block, () => head));
 }
+// Static hosts such as GitHub Pages serve 404.html for unknown addresses; the app then shows its "page not found" view.
+fs.writeFileSync(path.join(dist, '404.html'), shell.replace(block, () => '<title>Page not found | Santosha Nutrition</title>\n<meta name="description" content="">\n<meta name="robots" content="noindex">'));
 console.log(`wrote ${pages.length} pages for ${siteUrl}${process.env.ALLOW_INDEXING === '1' ? '' : ' (noindex)'}`);
