@@ -1,4 +1,4 @@
-import { Button, TextLink, Tag, Testimonial, Photo } from '../components/index.js';
+import { Button, TextLink, Testimonial, Photo } from '../components/index.js';
 import { ask, asset } from '../site.js';
 
 export default function Catering() {
@@ -27,34 +27,38 @@ export default function Catering() {
 
       <div aria-hidden="true" style={{ height: '96px', background: 'var(--surface)' }} />
 
-      <section id="catering" aria-labelledby="styles-title" style={{ maxWidth: 'var(--layout-max)', margin: '0 auto', padding: 'clamp(56px, 7vw, 96px) 24px', display: 'flex', flexDirection: 'column', gap: '40px' }}>
+      <section id="catering" aria-labelledby="styles-title" style={{ maxWidth: 'var(--layout-max)', margin: '0 auto', padding: 'clamp(40px, 5vw, 64px) 24px clamp(56px, 7vw, 96px)', display: 'flex', flexDirection: 'column', gap: '40px' }}>
+        <nav aria-label="On this page" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0 32px', paddingBottom: '8px', borderBottom: '1px solid var(--line)' }}>
+          <span className="eyebrow" style={{ color: 'var(--ink-muted)' }}>On this page</span>
+          <TextLink href="#catering">Catering</TextLink>
+          <TextLink href="#farm-to-table">Farm-to-table experiences</TextLink>
+          <TextLink href="#consulting">Restaurant menu consulting</TextLink>
+        </nav>
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: '16px 48px' }}>
           <div style={{ flex: '1 1 520px', minWidth: '0', display: 'flex', flexDirection: 'column', gap: '16px' }}>
             <p className="eyebrow" style={{ margin: '0', color: 'var(--forest)' }}>Service styles</p>
             <h2 id="styles-title" className="display" style={{ margin: '0' }}>Three ways to feed your guests.</h2>
           </div>
-          <div style={{ flex: '1 1 380px', minWidth: '0', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px 16px' }}>
-            <Tag tone="forest">Vegan</Tag>
-            <Tag tone="forest">Allergen-free</Tag>
-            <span className="price" style={{ color: 'var(--ink)' }}>10–1,000 guests</span>
-            <span className="caption" style={{ color: 'var(--ink-muted)' }}>Inquire for pricing</span>
-          </div>
+          <p className="body" style={{ flex: '1 1 380px', minWidth: '0', margin: '0', maxWidth: '520px', color: 'var(--ink-muted)' }}>Every menu is vegan and allergen-free, for 10 to 1,000 guests. Inquire for pricing.</p>
         </div>
-        <div className="sn-card-row" style={{ '--sn-card-min': '280px' }}>
+        <div className="sn-card-row" style={{ '--sn-card-min': '180px' }}>
           <article style={{ minWidth: '0', display: 'flex', flexDirection: 'column', gap: '16px' }}>
             <Photo src={asset('img/greens-on-wood.jpg')} alt="A bowl of fresh greens on a red wood table with flowering branches" sizes="(max-width: 700px) 100vw, 400px" style={{ display: 'block', width: '100%', aspectRatio: '4 / 3', objectFit: 'cover' }} />
             <h3 className="heading-1" style={{ margin: '0' }}>Plated</h3>
             <p className="body" style={{ margin: '0', color: 'var(--ink-muted)' }}>Courses served at the table, for dinners and celebrations.</p>
+            <div style={{ marginTop: 'auto' }}><TextLink href={ask('catering', 'plated')}>Ask about plated service</TextLink></div>
           </article>
           <article style={{ minWidth: '0', display: 'flex', flexDirection: 'column', gap: '16px' }}>
             <Photo src={asset('img/falafel-grain-bowl.jpg')} alt="Falafel over a herbed grain salad with tzatziki and hummus" sizes="(max-width: 700px) 100vw, 400px" style={{ display: 'block', width: '100%', aspectRatio: '4 / 3', objectFit: 'cover' }} />
             <h3 className="heading-1" style={{ margin: '0' }}>Buffet</h3>
             <p className="body" style={{ margin: '0', color: 'var(--ink-muted)' }}>A generous spread your guests serve themselves, for retreats and workshops.</p>
+            <div style={{ marginTop: 'auto' }}><TextLink href={ask('catering', 'buffet')}>Ask about a buffet</TextLink></div>
           </article>
           <article style={{ minWidth: '0', display: 'flex', flexDirection: 'column', gap: '16px' }}>
             <Photo src={asset('img/tasting-spoons.jpg')} alt="Appetizer spoons topped with tomato and pesto" sizes="(max-width: 700px) 100vw, 400px" style={{ display: 'block', width: '100%', aspectRatio: '4 / 3', objectFit: 'cover' }} />
             <h3 className="heading-1" style={{ margin: '0' }}>Food vending</h3>
             <p className="body" style={{ margin: '0', color: 'var(--ink-muted)' }}>A Santosha food stand at your festival, market or fair.</p>
+            <div style={{ marginTop: 'auto' }}><TextLink href={ask('catering', 'vending')}>Ask about food vending</TextLink></div>
           </article>
         </div>
       </section>

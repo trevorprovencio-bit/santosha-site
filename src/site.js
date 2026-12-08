@@ -29,7 +29,7 @@ export const topics = {
   dinner: 'Interactive dinner',
   'gift-1': 'Gift certificate for 1 ($125.00)',
   'gift-2': 'Gift certificate for 2 ($200.00)',
-  discovery: 'Menu consulting discovery session',
+  discovery: 'Menu consulting discovery session', plated: 'Plated catering', buffet: 'Buffet catering', vending: 'Food vending',
 };
 
 /* A link to the contact form with the visitor's choice already made:

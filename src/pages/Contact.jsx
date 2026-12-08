@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Button, TextLink, FaqItem, TextField, Photo } from '../components/index.js';
 import { sendToLiz } from '../forms.js';
@@ -13,6 +13,16 @@ export default function Contact() {
     ? 'How many copies you’d like, and where to send them.'
     : 'Dates, number of guests, allergies, anything that helps.';
 
+  // Catering and farm-to-table enquiries also ask for the event's date, size and service style.
+  const eventKeys = ['catering', 'farm'];
+  const [eventOn, setEventOn] = useState(eventKeys.includes(params.get('interest')));
+  useEffect(() => { setEventOn(eventKeys.includes(params.get('interest'))); }, [params]);
+  const styleByTopic = { plated: 'Plated', buffet: 'Buffet', vending: 'Food vending' };
+  const trackEvent = (e) => {
+    const boxes = e.currentTarget.querySelectorAll('#interest-1, #interest-2');
+    setEventOn([...boxes].some((b) => b.checked));
+  };
+
   const [sending, setSending] = useState(false);
   const [sentTo, setSentTo] = useState('');   // the address Liz will reply to, once a message has gone
   const [errors, setErrors] = useState({});   // { name, email }: one message per field that needs fixing
@@ -26,7 +36,8 @@ export default function Contact() {
     e.preventDefault();
     if (sending) return;
     const form = e.currentTarget;
-    const val = (id) => form.querySelector('#' + id).value.trim();
+    const val = (id) => { const el = form.querySelector('#' + id); return el ? el.value.trim() : ''; };
+    const eventDate = val('event-date'), guests = val('guests'), serviceStyle = val('service-style');
     const name = val('name'), email = val('email'), message = val('message');
     const picked = [...form.querySelectorAll('input[name="interest"]:checked')].map((c) => c.value);
 
@@ -48,6 +59,9 @@ export default function Contact() {
       name, email,
       interests: picked.join(', ') || 'Not specified',
       ...(topic ? { asking_about: topic } : {}),
+      ...(eventDate ? { event_date: eventDate } : {}),
+      ...(guests ? { guests } : {}),
+      ...(serviceStyle ? { service_style: serviceStyle } : {}),
       message: message || '(no message)',
     }).then(() => {
       setSending(false);
@@ -94,7 +108,7 @@ export default function Contact() {
               {topic ? <p className="body-sm" style={{ margin: '0', color: 'var(--ink-muted)' }}>You’re asking about: <strong style={{ color: 'var(--ink)' }}>{topic}</strong></p> : null}
               <TextField id="name" name="name" label="Name" autoComplete="name" required error={errors.name} onChange={clearError('name')} />
               <TextField id="email" name="email" label="Email address" type="email" autoComplete="email" inputMode="email" required error={errors.email} onChange={clearError('email')} />
-              <fieldset style={{ margin: '0', padding: '0', border: '0', display: 'flex', flexDirection: 'column', gap: '12px', minWidth: '0' }}>
+              <fieldset onChange={trackEvent} style={{ margin: '0', padding: '0', border: '0', display: 'flex', flexDirection: 'column', gap: '12px', minWidth: '0' }}>
                 <legend className="label" style={{ padding: '0', marginBottom: '12px' }}>I’m interested in help with<span className="caption sn-field__optional"> (optional)</span></legend>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '8px' }}>
                   <label htmlFor="interest-0" style={{ display: 'flex', alignItems: 'center', gap: '12px', minHeight: '48px', padding: '0 16px', border: '1px solid var(--line-strong)', borderRadius: 'var(--radius-sm)', background: 'var(--surface-raised)', cursor: 'pointer' }}>
@@ -123,7 +137,26 @@ export default function Contact() {
                   </label>
                 </div>
               </fieldset>
-              <TextField id="message" name="message" label="Your message" optional multiline rows="5" hint={messageHint} />
+              {eventOn ? (
+                <fieldset style={{ margin: '0', padding: '0', border: '0', display: 'flex', flexDirection: 'column', gap: '16px', minWidth: '0' }}>
+                  <legend className="label" style={{ padding: '0', marginBottom: '16px' }}>About your event<span className="caption sn-field__optional"> (optional)</span></legend>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '16px' }}>
+                    <TextField id="event-date" name="event_date" label="Event date" hint="A date or a rough timeframe." />
+                    <TextField id="guests" name="guests" label="Number of guests" inputMode="numeric" hint="Your best guess is fine." />
+                  </div>
+                  <div className="sn-field">
+                    <label htmlFor="service-style" className="label sn-field__label">Service style</label>
+                    <select id="service-style" name="service_style" className="sn-field__control body" defaultValue={styleByTopic[params.get('topic')] || ''}>
+                      <option value="">Not sure yet</option>
+                      <option>Plated</option>
+                      <option>Buffet</option>
+                      <option>Food vending</option>
+                      <option>Farm-to-table experience</option>
+                    </select>
+                  </div>
+                </fieldset>
+              ) : null}
+              <TextField id="message" name="message" label="Your message" optional multiline rows="5" hint={eventOn ? 'Allergies, the venue, anything else that helps.' : messageHint} />
               <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '16px 24px' }}>
                 <p hidden={!failed} role="alert" className="body-sm" style={{ margin: '0', flexBasis: '100%', color: 'var(--pomegranate)' }}><strong>Error: </strong>Your message didn’t go through. What you wrote is still here, so try sending again, or email liz@santoshanutrition.com.</p>
                 <Button type="submit" disabled={sending}>{sending ? 'Sending…' : 'Send message'}</Button>
