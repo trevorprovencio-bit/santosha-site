@@ -1,5 +1,5 @@
 import { Button, TextLink, Tag, Testimonial } from '../components/index.js';
-import { asset } from '../site.js';
+import { ask, asset } from '../site.js';
 
 export default function Catering() {
   return (
@@ -13,7 +13,7 @@ export default function Catering() {
             <h1 id="hero-title" className="display" style={{ margin: '0' }}>Plant-based food for <em>10 to 1,000</em> guests.</h1>
             <p className="lead" style={{ margin: '0', maxWidth: '32em' }}>Plated dinners, buffets and food vending for retreats, festivals and private parties. Every dish is vegan, and every menu is made to fit your event.</p>
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '12px 24px', marginTop: '8px' }}>
-              <Button variant="on-band" size="lg" href="#inquire">Plan your event</Button>
+              <Button variant="on-band" size="lg" href={ask('catering')}>Plan your event</Button>
               <TextLink tone="on-band" href="#farm-to-table">See farm-to-table dinners</TextLink>
             </div>
           </div>
@@ -107,7 +107,7 @@ export default function Catering() {
             </li>
           </ol>
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '16px 24px' }}>
-            <Button href="#inquire">Plan your experience</Button>
+            <Button href={ask('farm')}>Plan your experience</Button>
             <span className="caption" style={{ color: 'var(--ink-muted)' }}>Inquire for pricing</span>
           </div>
         </div>
@@ -122,7 +122,7 @@ export default function Catering() {
               <p className="body" style={{ margin: '0', maxWidth: 'var(--text-max)', color: 'var(--ink-muted)' }}>Looking for plant-based, gluten-free options? Liz helps restaurants, pop-ups and events create healthier, appealing vegan and allergen-free dishes.</p>
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '16px 24px' }}>
-              <Button variant="secondary" href="#inquire">Book a discovery session</Button>
+              <Button variant="secondary" href={ask('consulting', 'discovery')}>Request a discovery session</Button>
               <span className="caption" style={{ color: 'var(--ink-muted)' }}>Inquire for pricing</span>
             </div>
           </div>
@@ -140,7 +140,7 @@ export default function Catering() {
             <p className="body" style={{ margin: '0', maxWidth: 'var(--text-max)' }}>Share the date, the number of guests and the kind of service you have in mind. Liz will get back to you with ideas and pricing.</p>
           </div>
           <div style={{ flex: '0 1 auto', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '16px 24px' }}>
-            <Button variant="on-band" size="lg" href="/contact/">Plan your event</Button>
+            <Button variant="on-band" size="lg" href={ask('catering')}>Plan your event</Button>
             <TextLink tone="on-band" href="/contact/#faq">Read the FAQ</TextLink>
           </div>
         </div>

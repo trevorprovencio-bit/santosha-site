@@ -3,7 +3,7 @@
 export const pages = [
   { path: '/', name: 'Home', image: 'img/santosha-hero-loop-poster.jpg',
     title: 'Plant-Based Cooking Classes & Catering, San Diego | Santosha',
-    description: 'Chef Liz Murphy teaches plant-based cooking classes and caters vegan events across North County San Diego. Book a class, plan an event or order her cookbook.' },
+    description: 'Chef Liz Murphy teaches plant-based cooking classes and caters vegan events across North County San Diego. Request a class, plan an event or order her cookbook.' },
   { path: '/cooking-classes/', name: 'CookingClasses', image: 'img/hands-on-class.jpg',
     title: 'Plant-Based Cooking Classes in San Diego | Santosha',
     description: 'In-person, virtual and interactive dinner cooking classes with Chef Liz Murphy. Learn plant-based recipes in your kitchen or on camera, from $100/guest.' },

@@ -1,9 +1,18 @@
 import { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Button, TextLink, FaqItem, TextField } from '../components/index.js';
 import { sendToLiz } from '../forms.js';
-import { asset } from '../site.js';
+import { asset, interests, topics } from '../site.js';
 
 export default function Contact() {
+  // Links like /contact/?interest=classes&topic=virtual#form arrive with the choice made.
+  const [params] = useSearchParams();
+  const interest = interests[params.get('interest')] || '';
+  const topic = topics[params.get('topic')] || '';
+  const messageHint = params.get('interest') === 'cookbook'
+    ? 'How many copies you’d like, and where to send them.'
+    : 'Dates, number of guests, allergies, anything that helps.';
+
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
   const [error, setError] = useState('');
@@ -14,7 +23,7 @@ export default function Contact() {
     const form = e.currentTarget;
     const val = (id) => form.querySelector('#' + id).value.trim();
     const name = val('name'), email = val('email'), message = val('message');
-    const interests = [...form.querySelectorAll('input[name="interest"]:checked')].map((c) => c.value);
+    const picked = [...form.querySelectorAll('input[name="interest"]:checked')].map((c) => c.value);
     if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       setError('Please add your name and an email address like name@example.com.');
       return;
@@ -25,7 +34,8 @@ export default function Contact() {
       _subject: 'New message from ' + name + ' (santoshanutrition.com)',
       _replyto: email,
       name, email,
-      interests: interests.join(', ') || 'Not specified',
+      interests: picked.join(', ') || 'Not specified',
+      ...(topic ? { asking_about: topic } : {}),
       message: message || '(no message)',
     }).then(() => { setSent(true); setSending(false); })
       .catch(() => { setSending(false); setError('Your message didn’t go through. Please try again, or email Liz at liz@santoshanutrition.com.'); });
@@ -59,42 +69,43 @@ export default function Contact() {
             </div>
           </dl>
         </div>
-        <div style={{ flex: '1 1 520px', minWidth: '0', border: '1px solid var(--line)', borderRadius: 'var(--radius-md)', background: 'var(--surface-raised)', padding: 'clamp(24px, 4vw, 40px)' }}>
+        <div id="form" style={{ scrollMarginTop: '24px', flex: '1 1 520px', minWidth: '0', border: '1px solid var(--line)', borderRadius: 'var(--radius-md)', background: 'var(--surface-raised)', padding: 'clamp(24px, 4vw, 40px)' }}>
           <div hidden={formHidden}>
-            <form aria-labelledby="form-title" onSubmit={sendMessage} style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+            <form key={params.toString()} aria-labelledby="form-title" onSubmit={sendMessage} style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
               <h2 id="form-title" className="heading-1" style={{ margin: '0' }}>Send Liz a message</h2>
+              {topic ? <p className="body-sm" style={{ margin: '0', color: 'var(--ink-muted)' }}>You’re asking about: <strong style={{ color: 'var(--ink)' }}>{topic}</strong></p> : null}
               <TextField id="name" label="Name" autoComplete="name" />
               <TextField id="email" label="Email address" type="email" autoComplete="email" />
               <fieldset style={{ margin: '0', padding: '0', border: '0', display: 'flex', flexDirection: 'column', gap: '12px', minWidth: '0' }}>
                 <legend className="label" style={{ padding: '0', marginBottom: '12px' }}>I’m interested in help with</legend>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '8px' }}>
                   <label htmlFor="interest-0" style={{ display: 'flex', alignItems: 'center', gap: '12px', minHeight: '48px', padding: '0 16px', border: '1px solid var(--line-strong)', borderRadius: 'var(--radius-sm)', background: 'var(--surface-raised)', cursor: 'pointer' }}>
-                    <input id="interest-0" type="checkbox" name="interest" value="Cooking classes" style={{ width: '20px', height: '20px', margin: '0', accentColor: 'var(--forest)' }} />
+                    <input id="interest-0" type="checkbox" name="interest" value="Cooking classes" defaultChecked={interest === 'Cooking classes'} style={{ width: '20px', height: '20px', margin: '0', accentColor: 'var(--forest)' }} />
                     <span className="body-sm">Cooking classes</span>
                   </label>
                   <label htmlFor="interest-1" style={{ display: 'flex', alignItems: 'center', gap: '12px', minHeight: '48px', padding: '0 16px', border: '1px solid var(--line-strong)', borderRadius: 'var(--radius-sm)', background: 'var(--surface-raised)', cursor: 'pointer' }}>
-                    <input id="interest-1" type="checkbox" name="interest" value="Catering & events" style={{ width: '20px', height: '20px', margin: '0', accentColor: 'var(--forest)' }} />
+                    <input id="interest-1" type="checkbox" name="interest" value="Catering & events" defaultChecked={interest === 'Catering & events'} style={{ width: '20px', height: '20px', margin: '0', accentColor: 'var(--forest)' }} />
                     <span className="body-sm">{"Catering & events"}</span>
                   </label>
                   <label htmlFor="interest-2" style={{ display: 'flex', alignItems: 'center', gap: '12px', minHeight: '48px', padding: '0 16px', border: '1px solid var(--line-strong)', borderRadius: 'var(--radius-sm)', background: 'var(--surface-raised)', cursor: 'pointer' }}>
-                    <input id="interest-2" type="checkbox" name="interest" value="Farm-to-table experience" style={{ width: '20px', height: '20px', margin: '0', accentColor: 'var(--forest)' }} />
+                    <input id="interest-2" type="checkbox" name="interest" value="Farm-to-table experience" defaultChecked={interest === 'Farm-to-table experience'} style={{ width: '20px', height: '20px', margin: '0', accentColor: 'var(--forest)' }} />
                     <span className="body-sm">Farm-to-table experience</span>
                   </label>
                   <label htmlFor="interest-3" style={{ display: 'flex', alignItems: 'center', gap: '12px', minHeight: '48px', padding: '0 16px', border: '1px solid var(--line-strong)', borderRadius: 'var(--radius-sm)', background: 'var(--surface-raised)', cursor: 'pointer' }}>
-                    <input id="interest-3" type="checkbox" name="interest" value="Menu consulting" style={{ width: '20px', height: '20px', margin: '0', accentColor: 'var(--forest)' }} />
+                    <input id="interest-3" type="checkbox" name="interest" value="Menu consulting" defaultChecked={interest === 'Menu consulting'} style={{ width: '20px', height: '20px', margin: '0', accentColor: 'var(--forest)' }} />
                     <span className="body-sm">Menu consulting</span>
                   </label>
                   <label htmlFor="interest-4" style={{ display: 'flex', alignItems: 'center', gap: '12px', minHeight: '48px', padding: '0 16px', border: '1px solid var(--line-strong)', borderRadius: 'var(--radius-sm)', background: 'var(--surface-raised)', cursor: 'pointer' }}>
-                    <input id="interest-4" type="checkbox" name="interest" value="Kitchen Contentment cookbook" style={{ width: '20px', height: '20px', margin: '0', accentColor: 'var(--forest)' }} />
+                    <input id="interest-4" type="checkbox" name="interest" value="Kitchen Contentment cookbook" defaultChecked={interest === 'Kitchen Contentment cookbook'} style={{ width: '20px', height: '20px', margin: '0', accentColor: 'var(--forest)' }} />
                     <span className="body-sm">Kitchen Contentment cookbook</span>
                   </label>
                   <label htmlFor="interest-5" style={{ display: 'flex', alignItems: 'center', gap: '12px', minHeight: '48px', padding: '0 16px', border: '1px solid var(--line-strong)', borderRadius: 'var(--radius-sm)', background: 'var(--surface-raised)', cursor: 'pointer' }}>
-                    <input id="interest-5" type="checkbox" name="interest" value="Something else" style={{ width: '20px', height: '20px', margin: '0', accentColor: 'var(--forest)' }} />
+                    <input id="interest-5" type="checkbox" name="interest" value="Something else" defaultChecked={interest === 'Something else'} style={{ width: '20px', height: '20px', margin: '0', accentColor: 'var(--forest)' }} />
                     <span className="body-sm">Something else</span>
                   </label>
                 </div>
               </fieldset>
-              <TextField id="message" label="Your message" optional multiline rows="5" hint="Dates, number of guests, allergies, anything that helps." />
+              <TextField id="message" label="Your message" optional multiline rows="5" hint={messageHint} />
               <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '16px 24px' }}>
                 <p hidden={errorHidden} role="alert" className="body-sm" style={{ margin: '0', flexBasis: '100%', color: 'var(--pomegranate, #971019)' }}>{errorText}</p>
                 <Button type="submit">Send message</Button>
@@ -138,14 +149,11 @@ export default function Contact() {
               <p>Santosha caters events for 10 to 1,000 guests, with plated, buffet or food vending service. Every event is different, so send the details and Liz will get back to you with pricing.</p>
             </FaqItem>
             <FaqItem question="Can I give a class as a gift?">
-              <p>Yes. Cooking class gift certificates are $125.00 for one guest and $200.00 for two, and you can buy them in the shop.</p>
+              <p>Yes. Cooking class gift certificates are $125.00 for one guest and $200.00 for two, and you can order them on the cookbook page.</p>
             </FaqItem>
             <div id="disclaimer" style={{ marginTop: '32px', padding: '20px 24px', borderLeft: '4px solid var(--citrus)', background: 'var(--surface-raised)', display: 'flex', flexDirection: 'column', gap: '8px' }}>
               <p className="label" style={{ margin: '0' }}>Medical disclaimer</p>
               <p className="body-sm" style={{ margin: '0', color: 'var(--ink-muted)' }}>Liz Murphy is not a doctor or a dietitian. What you read here and learn in her classes is for education only, and doesn’t replace advice from your doctor.</p>
-              <div>
-                <TextLink href="/contact/#disclaimer">Read the full disclaimer</TextLink>
-              </div>
             </div>
           </div>
         </div>

@@ -1,5 +1,5 @@
 import { Button, TextLink, ServiceCard, Testimonial } from '../components/index.js';
-import { asset } from '../site.js';
+import { ask, asset, requestClass } from '../site.js';
 
 export default function CookingClasses() {
   const inPersonTags = [{ label: 'In person', tone: 'aubergine' }];
@@ -16,7 +16,7 @@ export default function CookingClasses() {
             <h1 id="hero-title" className="display" style={{ margin: '0' }}>Let’s cook <em>together</em>.</h1>
             <p className="lead" style={{ margin: '0', maxWidth: '32em' }}>Chef Liz brings the class to you, in your kitchen or on camera. You’ll learn new plant-based foods and flavors to use in your own life.</p>
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '12px 24px', marginTop: '8px' }}>
-              <Button variant="on-band" size="lg" href="#book">Book a class</Button>
+              <Button variant="on-band" size="lg" href={ask('classes')}>{requestClass}</Button>
               <TextLink tone="on-band" href="#gift">Give a class as a gift</TextLink>
             </div>
           </div>
@@ -39,9 +39,9 @@ export default function CookingClasses() {
           <p className="body" style={{ flex: '1 1 380px', minWidth: '0', margin: '0', maxWidth: '520px', color: 'var(--ink-muted)' }}>Every class is plant-based and taught by Chef Liz. In person, she brings the ingredients and equipment; on camera, she sends the recipes and a grocery list.</p>
         </div>
         <div className="sn-card-row" style={{ '--sn-card-min': '300px' }}>
-          <ServiceCard title="In-person class" price="$100/guest" note="($125 minimum)" tags={inPersonTags} image={asset('img/class-prep-table.jpg')} imageAlt="Rainbow carrots, greens and wooden spoons on a class prep table" href="#book" ctaLabel="Book a class">Liz brings the class to your kitchen with everything you need. You’ll cook three dishes together and keep the digital recipes.</ServiceCard>
-          <ServiceCard title="Virtual class" price="$150/class" note="Up to 10 friends" tags={virtualTags} image={asset('img/cooking-demo-yellow-kitchen.jpg')} imageAlt="Liz and a co-host cooking on camera in a bright yellow kitchen" href="#book" ctaLabel="Book a class">Let’s cook together on camera. You choose the cuisine, and Liz sends the recipes and ingredient list ahead of time.</ServiceCard>
-          <ServiceCard title="Interactive dinner" price="$110/guest" note="5–15 guests" tags={inPersonTags} image={asset('img/wine-pour.jpg')} imageAlt="Rosé poured beside a plated dish in warm evening light" href="#book" ctaLabel="Book a class">Liz cooks a three-course plant-based dinner for your group. Guests can join in or watch and learn, and wine pairings are available.</ServiceCard>
+          <ServiceCard title="In-person class" price="$100/guest" note="($125 minimum)" tags={inPersonTags} image={asset('img/class-prep-table.jpg')} imageAlt="Rainbow carrots, greens and wooden spoons on a class prep table" href={ask('classes', 'in-person')} ctaLabel="Request this class">Liz brings the class to your kitchen with everything you need. You’ll cook three dishes together and keep the digital recipes.</ServiceCard>
+          <ServiceCard title="Virtual class" price="$150/class" note="Up to 10 friends" tags={virtualTags} image={asset('img/cooking-demo-yellow-kitchen.jpg')} imageAlt="Liz and a co-host cooking on camera in a bright yellow kitchen" href={ask('classes', 'virtual')} ctaLabel="Request this class">Let’s cook together on camera. You choose the cuisine, and Liz sends the recipes and ingredient list ahead of time.</ServiceCard>
+          <ServiceCard title="Interactive dinner" price="$110/guest" note="5–15 guests" tags={inPersonTags} image={asset('img/wine-pour.jpg')} imageAlt="Rosé poured beside a plated dish in warm evening light" href={ask('classes', 'dinner')} ctaLabel="Request this dinner">Liz cooks a three-course plant-based dinner for your group. Guests can join in or watch and learn, and wine pairings are available.</ServiceCard>
         </div>
       </section>
 
@@ -107,7 +107,7 @@ export default function CookingClasses() {
               </li>
             </ul>
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '16px 24px' }}>
-              <Button variant="on-band" href="/cookbook/#gift">Buy a gift certificate</Button>
+              <Button variant="on-band" href="/cookbook/#gift">See gift certificates</Button>
               <TextLink tone="on-band" href="/cookbook/">Or give the cookbook</TextLink>
             </div>
           </div>
@@ -117,12 +117,12 @@ export default function CookingClasses() {
       <section id="book" aria-labelledby="book-title" style={{ maxWidth: 'var(--layout-max)', margin: '0 auto', padding: 'clamp(56px, 7vw, 96px) 24px', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '48px 72px' }}>
         <div style={{ flex: '1 1 520px', minWidth: '0', display: 'flex', flexDirection: 'column', gap: '24px' }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', maxWidth: '760px' }}>
-            <p className="eyebrow" style={{ margin: '0', color: 'var(--forest)' }}>Book a class</p>
+            <p className="eyebrow" style={{ margin: '0', color: 'var(--forest)' }}>Request a class</p>
             <h2 id="book-title" className="display" style={{ margin: '0' }}>Ready to cook?</h2>
             <p className="body" style={{ margin: '0', maxWidth: 'var(--text-max)', color: 'var(--ink-muted)' }}>Tell Liz which class you’d like, how many guests are coming and a few dates that work. She’ll be in touch to plan the menu with you.</p>
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '16px 24px' }}>
-            <Button href="/contact/">Book a class</Button>
+            <Button href={ask('classes')}>{requestClass}</Button>
             <TextLink href="/contact/#faq">Read the FAQ</TextLink>
           </div>
         </div>

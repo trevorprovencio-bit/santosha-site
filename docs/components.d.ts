@@ -37,7 +37,7 @@ export interface SiteHeaderProps {
   homeHref?: string;
   /** 4–6 links. Mark the current page with current: true. */
   links: { label: string; href?: string; current?: boolean }[];
-  /** The one booking action, e.g. { label: 'Book a class', shortLabel: 'Book', href: '/cooking-classes' }. It stays in the bar on phones; shortLabel (the same verb) shows there, with label as its accessible name. */
+  /** The one booking action, e.g. { label: 'Request a class date', shortLabel: 'Request', href: '/contact/?interest=classes#form' }. It stays in the bar on phones; shortLabel (the same verb) shows there, with label as its accessible name. */
   cta?: { label: string; href: string; shortLabel?: string };
   className?: string;
 }

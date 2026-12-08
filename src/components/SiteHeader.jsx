@@ -3,7 +3,7 @@ import { A } from './A.jsx';
 import { Button } from './Button.jsx';
 import { cx, useId } from './util.js';
 
-/* SiteHeader: logo, primary nav and the booking button; collapses to a menu under 860px. */
+/* SiteHeader: logo, primary nav and the booking button; collapses to a menu under 1020px. */
 export function SiteHeader({ links = [], cta, homeHref = '/', logoSrc, logoAlt = 'Santosha plant-based nutrition', className }) {
   const [isOpen, setOpen] = useState(false);
   const menuId = useId('sn-menu');

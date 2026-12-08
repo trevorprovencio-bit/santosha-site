@@ -94,7 +94,7 @@ The photo library is the brand's strongest asset. It shows real food, real class
 - **Hover:** forest fills go to `forest-deep`. Text links draw a citrus underline. Cards gain `shadow-sm`.
 - **Focus:** use `focus-ring` on light grounds and `focus-ring-on-band` on bands and photos. Never remove it.
 - **Tap targets:** every link and button is at least 44px tall to tap, including text links and footer links.
-- **Booking:** one label for one action. "Book a class" everywhere it leads to booking; the phone header shortens it to "Book".
+- **Booking:** one label for one action. "Request a class date" everywhere it opens the request form; the phone header shortens it to "Request". Classes are arranged with Liz by email, so no button says "Book". Shop buttons say "Order" while they open the contact form and "Buy" once they open Square checkout. A link that only goes to another page says "See…".
 - **Disabled:** 45% opacity, with no hover.
 - **Errors:** a `pomegranate` border plus a sentence that starts with "Error:" and says how to fix the problem.
 

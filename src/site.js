@@ -12,7 +12,34 @@ export const navLinks = [
   { label: 'Contact', href: '/contact/' },
 ];
 
-export const headerCta = { label: 'Book a class', shortLabel: 'Book', href: '/cooking-classes/' };
+/* What a visitor can ask Liz about. The keys travel in contact links (?interest=classes);
+   the values are the checkbox labels on the contact form. */
+export const interests = {
+  classes: 'Cooking classes',
+  catering: 'Catering & events',
+  farm: 'Farm-to-table experience',
+  consulting: 'Menu consulting',
+  cookbook: 'Kitchen Contentment cookbook',
+};
+
+/* The specific thing they picked (?topic=virtual), named back to them above the form. */
+export const topics = {
+  'in-person': 'In-person class',
+  virtual: 'Virtual class',
+  dinner: 'Interactive dinner',
+  'gift-1': 'Gift certificate for 1 ($125.00)',
+  'gift-2': 'Gift certificate for 2 ($200.00)',
+  discovery: 'Menu consulting discovery session',
+};
+
+/* A link to the contact form with the visitor's choice already made:
+   ask('classes', 'virtual') ticks "Cooking classes" and names the virtual class. */
+export const ask = (interest, topic) => `/contact/?interest=${interest}${topic ? `&topic=${topic}` : ''}#form`;
+
+/* The one label for asking Liz for a class. Classes are arranged by email, not booked online. */
+export const requestClass = 'Request a class date';
+
+export const headerCta = { label: requestClass, shortLabel: 'Request', href: ask('classes') };
 
 export const footerColumns = [
   { title: 'Work with Liz', links: [

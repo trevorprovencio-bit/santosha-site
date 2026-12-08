@@ -1,6 +1,6 @@
 import { Fragment } from 'react';
 import { Button, TextLink, Band, Testimonial, PullQuote } from '../components/index.js';
-import { asset } from '../site.js';
+import { ask, asset, requestClass } from '../site.js';
 
 /* Press, interviews and podcasts for the media list. */
 const media = [
@@ -30,7 +30,7 @@ export default function About() {
             <h1 id="hero-title" className="display" style={{ margin: '0' }}>Eating healthy heals <em>more than your body</em>.</h1>
             <p className="lead" style={{ margin: '0', maxWidth: '32em' }}>Liz Murphy is a plant-based educator and vegan chef, and the founder of Santosha Nutrition in Vista, California.</p>
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '12px 24px', marginTop: '8px' }}>
-              <Button variant="on-band" size="lg" href="/cooking-classes/">Book a class</Button>
+              <Button variant="on-band" size="lg" href={ask('classes')}>{requestClass}</Button>
               <TextLink tone="on-band" href="/contact/">Contact Liz</TextLink>
             </div>
           </div>
@@ -142,9 +142,9 @@ export default function About() {
       </section>
 
       <Band tone="forest" eyebrow="Work with Liz" title="Find your santosha.">
-        <p>Book a class, plan an event, or just say hello. Liz would love to hear from you.</p>
+        <p>Request a class, plan an event, or just say hello. Liz would love to hear from you.</p>
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '16px 24px', marginTop: '32px' }}>
-          <Button variant="on-band" href="/cooking-classes/">Book a class</Button>
+          <Button variant="on-band" href={ask('classes')}>{requestClass}</Button>
           <TextLink tone="on-band" href="/contact/">Contact Liz</TextLink>
         </div>
       </Band>

@@ -1,6 +1,6 @@
 import { Fragment, useState } from 'react';
 import { Button, TextLink, Hero, Band, ServiceCard, Testimonial, NewsletterSignup } from '../components/index.js';
-import { asset } from '../site.js';
+import { ask, asset, requestClass } from '../site.js';
 import { square } from '../square.js';
 
 export default function Home() {
@@ -17,7 +17,7 @@ export default function Home() {
   return (
     <>
       <Hero layout="overlay" eyebrow="Plant-based chef & educator" title="Plant-based cooking for a happier, healthier you." lead="Santosha is Sanskrit for contentment. Chef Liz Murphy helps you find yours with cooking classes, catering and farm-to-table dinners across North County San Diego." image={asset('img/santosha-hero-loop-poster.jpg')} imageAlt="" video={asset('video/santosha-hero-loop.mp4')} videoPoster={asset('img/santosha-hero-loop-poster.jpg')}>
-        <Button variant="on-band" size="lg" href="/cooking-classes/">Book a class</Button>
+        <Button variant="on-band" size="lg" href={ask('classes')}>{requestClass}</Button>
         <TextLink tone="on-band" href="#services">See all services</TextLink>
       </Hero>
 
@@ -54,10 +54,10 @@ export default function Home() {
           <p className="body" style={{ flex: '1 1 380px', minWidth: '0', margin: '0', maxWidth: '520px', color: 'var(--ink-muted)' }}>From a hands-on class in your own kitchen to a farm-to-table dinner under the trees, every Santosha experience is plant-based, seasonal and made to share.</p>
         </div>
         <div className="sn-card-row">
-          <ServiceCard title="Cooking classes" price="$100/guest" note="($125 minimum)" tags={classTags} image={asset('img/hands-on-class.jpg')} imageAlt="A guest chopping vegetables beside Liz during an in-home cooking class" href="/cooking-classes/" ctaLabel="Book a class">Chef Liz brings the class to you: ingredients, equipment, three dishes and digital recipes. Virtual classes are $150/class.</ServiceCard>
-          <ServiceCard title="Catering & events" note="10–1,000 guests" tags={cateringTags} image={asset('img/falafel-grain-bowl.jpg')} imageAlt="Falafel over a herbed grain salad with tzatziki and hummus" href="/catering/" ctaLabel="Plan your event">Plated dinners, buffets and food vending for retreats, festivals and private parties.</ServiceCard>
-          <ServiceCard title="Farm-to-table" note="Groups, locals & visitors" tags={farmTags} image={asset('img/long-table-dinner.jpg')} imageAlt="A long outdoor dinner table set with wildflowers" href="/catering/#farm-to-table" ctaLabel="Plan your experience">Tour the farmers market with Liz, cook together, then sit down to a private dinner.</ServiceCard>
-          <ServiceCard title="Menu consulting" note="Restaurants & pop-ups" image={asset('img/tacos-on-marble.jpg')} imageAlt="Tacos with red cabbage slaw and lime on a marble counter" href="/catering/#consulting" ctaLabel="Book a discovery session">Plant-based and gluten-free dishes developed for your menu, starting with a discovery session.</ServiceCard>
+          <ServiceCard title="Cooking classes" price="$100/guest" note="($125 minimum)" tags={classTags} image={asset('img/hands-on-class.jpg')} imageAlt="A guest chopping vegetables beside Liz during an in-home cooking class" href="/cooking-classes/" ctaLabel="See classes and prices">Chef Liz brings the class to you: ingredients, equipment, three dishes and digital recipes. Virtual classes are $150/class.</ServiceCard>
+          <ServiceCard title="Catering & events" note="10–1,000 guests" tags={cateringTags} image={asset('img/falafel-grain-bowl.jpg')} imageAlt="Falafel over a herbed grain salad with tzatziki and hummus" href="/catering/" ctaLabel="See catering">Plated dinners, buffets and food vending for retreats, festivals and private parties.</ServiceCard>
+          <ServiceCard title="Farm-to-table" note="Groups, locals & visitors" tags={farmTags} image={asset('img/long-table-dinner.jpg')} imageAlt="A long outdoor dinner table set with wildflowers" href="/catering/#farm-to-table" ctaLabel="See farm-to-table">Tour the farmers market with Liz, cook together, then sit down to a private dinner.</ServiceCard>
+          <ServiceCard title="Menu consulting" note="Restaurants & pop-ups" image={asset('img/tacos-on-marble.jpg')} imageAlt="Tacos with red cabbage slaw and lime on a marble counter" href="/catering/#consulting" ctaLabel="See menu consulting">Plant-based and gluten-free dishes developed for your menu, starting with a discovery session.</ServiceCard>
         </div>
       </section>
 
@@ -65,7 +65,7 @@ export default function Home() {
         <p>Eating more plants and fewer animal products is one of the best things you can do for your health and for our planet.</p>
         <p>You don’t have to go vegan to start. Liz meets you where you are and helps you find the food choices that are best for you.</p>
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '16px 24px', marginTop: '32px' }}>
-          <Button variant="on-band" href="/cooking-classes/">Book a class</Button>
+          <Button variant="on-band" href={ask('classes')}>{requestClass}</Button>
           <TextLink tone="on-band" href="/contact/#faq">Read the FAQ</TextLink>
         </div>
       </Band>
@@ -148,9 +148,10 @@ export default function Home() {
             <p className="body" style={{ margin: '0', maxWidth: 'var(--text-max)' }}>Chef Liz’s plant-based recipes, tips and techniques for cooking with the seasons and supporting local farmers.</p>
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '16px 24px' }}>
               <p className="price" style={{ margin: '0' }}>$40.00</p>
-              <Button variant="on-band" size="lg" href={square.cookbook}>Buy the cookbook</Button>
+              <Button variant="on-band" size="lg" href={square.cookbook}>{square.cookbookLabel}</Button>
               <TextLink tone="on-band" href="/cookbook/#gift">Or give a class as a gift</TextLink>
             </div>
+            <p className="caption" style={{ margin: '0' }}>{square.note}</p>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginTop: '8px' }}>
               <p className="eyebrow" style={{ margin: '0' }}>A peek inside</p>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '12px' }}>

@@ -35,6 +35,7 @@ scripts/postbuild.mjs writes dist/<page>/index.html for every page after a build
 
 - **Header and footer** live in `src/Layout.jsx` and their data in `src/site.js`, so a nav change is one edit. The current page is marked in the nav automatically.
 - **Links:** write site paths from the root with a trailing slash, such as `/catering/#farm-to-table`. `Button`, `TextLink` and the `A` component turn those into React Router links, so pages change without a reload. `#anchors` and outside URLs stay ordinary links. Vite's base path is added for you.
+- **Contact links that carry a choice:** `ask('classes', 'virtual')` from `src/site.js` links to the contact form with "Cooking classes" ticked and "Virtual class" named above the form. Use it for any button that leads to an enquiry. The allowed keys are the `interests` and `topics` lists in the same file.
 - **Photos and video:** `asset('img/liz-portrait.jpg')` gives the URL of a file in `public/assets/`.
 - **Adding a page:** create `src/pages/Name.jsx`, add a `<Route>` in `src/App.jsx` and an entry in `src/pages.js`.
 - **Page layout** is still written with inline `style={{…}}` objects and the token classes, converted one for one from the earlier HTML templates. The eight pages render the same as the HTML version, checked by screenshot at 1440px and 390px.
@@ -45,7 +46,7 @@ scripts/postbuild.mjs writes dist/<page>/index.html for every page after a build
 - `src/styles/tokens.css` declares the CSS variables (`--forest`, `--surface-sunk`, `--space-5` and so on), one class per text style (`display`, `heading-1`, `lead`, `body`, `eyebrow`, `caption`, `price`…) and the font faces. `docs/tokens.json` is its source, with a usage note on every token.
 - `docs/brand-guide.md` is the brand book: voice, color, type, logo, photography, layout, motion and components. Follow it. The points that matter most day to day:
   - **Voice:** warm, encouraging and practical, in sentence case, with no emoji. Write "plant-based" with a hyphen. Prices look like "$100/guest", "($125 minimum)" or "$40.00". Navigation links end in », which `TextLink` adds.
-  - **Booking:** one label everywhere, "Book a class". The phone header shortens it to "Book".
+  - **Booking:** one label everywhere, "Request a class date" (`requestClass` in `src/site.js`). The phone header shortens it to "Request". Nothing says "Book" or "Buy" unless it really books or takes payment.
   - **Color:** forest is the brand and action color. Use `band-aubergine` at most once per page and citrus only as a highlight. Set no text in `wordmark-gray`.
   - **Photos:** use only Santosha's own photos, never stock. Every page pairs people or gatherings with the food, and alt text names the dish or the moment.
   - **Motion:** only the home hero's silent video and the press marquee move, and both have Pause buttons. Honor `prefers-reduced-motion`.
@@ -57,7 +58,7 @@ The original design file (every page at desktop and phone width, plus the hero o
 
 ## Shop: Square checkout
 
-Buttons for the cookbook ($40.00) and the class gift certificates ($125.00 for one, $200.00 for two) open Square payment links. The links go in `src/square.js`, and pages import `square` from it. While a link is empty, its button goes to the contact page and the note under it says online checkout is coming soon. Square's checkout can't change the quantity, so larger cookbook orders go through Contact. After paying, Square redirects buyers to `/thank-you/`.
+Buttons for the cookbook ($40.00) and the class gift certificates ($125.00 for one, $200.00 for two) open Square payment links. The links go in `src/square.js`, and pages import `square` from it. While a link is empty, its button reads "Order" instead of "Buy", opens the contact form with the item ticked, and the note under it says online checkout is coming soon. Square's checkout can't change the quantity, so larger cookbook orders go through Contact. After paying, Square redirects buyers to `/thank-you/`.
 
 The three links don't exist yet. They have to be made in Liz's Square account (Payment links → Create link → Sell an item, with "Redirect to a website after checkout" set to the thank-you page). The README has the full steps.
 

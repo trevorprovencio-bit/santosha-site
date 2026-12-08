@@ -1,5 +1,5 @@
 import { Button, TextLink, ServiceCard, NewsletterSignup } from '../components/index.js';
-import { asset } from '../site.js';
+import { ask, asset } from '../site.js';
 import { square } from '../square.js';
 
 export default function Cookbook() {
@@ -23,9 +23,9 @@ export default function Cookbook() {
           <p className="price" style={{ margin: '0', fontSize: '28px', lineHeight: '32px' }}>$40.00</p>
           <p className="body" style={{ margin: '0', maxWidth: 'var(--text-max)' }}>Over 50 plant-based, seasonal recipes, tips and techniques from Chef Liz. She wrote it to support local farmers and to help you cook with what’s in season, for a healthy body and a healthy food system.</p>
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '12px' }}>
-            <Button size="lg" href={square.cookbook}>Buy the cookbook</Button>
+            <Button size="lg" href={square.cookbook}>{square.cookbookLabel}</Button>
             <p className="caption" style={{ margin: '0', color: 'var(--ink-muted)' }}>{square.note}</p>
-            <TextLink href="/contact/">Ordering several copies? Ask Liz</TextLink>
+            <TextLink href={ask('cookbook')}>Ordering several copies? Ask Liz</TextLink>
           </div>
           <ul style={{ listStyle: 'none', margin: '8px 0 0', padding: '0', borderTop: '1px solid var(--line)' }}>
             <li style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '4px 16px', padding: '12px 0', borderBottom: '1px solid var(--line)' }}>
@@ -82,8 +82,8 @@ export default function Cookbook() {
         </div>
         <div style={{ flex: '2 1 620px', minWidth: '0', display: 'flex', flexDirection: 'column', gap: '16px' }}>
           <div className="sn-card-row" style={{ '--sn-card-min': '280px' }}>
-            <ServiceCard title="Gift certificate for 1" price="$125.00" note="One guest" image={asset('img/cooking-demo-yellow-kitchen.jpg')} imageAlt="Liz and a co-host cooking in a bright yellow kitchen" href={square.gift1} ctaLabel="Buy gift certificate">A plant-based cooking class with Chef Liz.</ServiceCard>
-            <ServiceCard title="Gift certificate for 2" price="$200.00" note="Two guests" image={asset('img/hands-on-class.jpg')} imageAlt="A guest chopping vegetables beside Liz during a cooking class" href={square.gift2} ctaLabel="Buy gift certificate">A plant-based cooking class with Chef Liz, for two.</ServiceCard>
+            <ServiceCard title="Gift certificate for 1" price="$125.00" note="One guest" image={asset('img/cooking-demo-yellow-kitchen.jpg')} imageAlt="Liz and a co-host cooking in a bright yellow kitchen" href={square.gift1} ctaLabel={square.gift1Label}>A plant-based cooking class with Chef Liz.</ServiceCard>
+            <ServiceCard title="Gift certificate for 2" price="$200.00" note="Two guests" image={asset('img/hands-on-class.jpg')} imageAlt="A guest chopping vegetables beside Liz during a cooking class" href={square.gift2} ctaLabel={square.gift2Label}>A plant-based cooking class with Chef Liz, for two.</ServiceCard>
           </div>
           <p className="caption" style={{ margin: '0', color: 'var(--ink-muted)' }}>{square.note}</p>
         </div>
