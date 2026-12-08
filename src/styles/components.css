@@ -126,7 +126,7 @@ main:focus, main h1:focus { outline: none; box-shadow: none; }
 }
 
 /* Band */
-.sn-band { padding: var(--space-8) max(var(--space-4), env(safe-area-inset-right, 0px)) var(--space-8) max(var(--space-4), env(safe-area-inset-left, 0px)); }
+.sn-band { padding: var(--space-8) max(var(--space-5), env(safe-area-inset-right, 0px)) var(--space-8) max(var(--space-5), env(safe-area-inset-left, 0px)); }
 .sn-band--forest { background: var(--band-forest); color: var(--on-band); }
 .sn-band--aubergine { background: var(--band-aubergine); color: var(--on-band); }
 .sn-band--sunk { background: var(--surface-sunk); color: var(--ink); }
