@@ -278,3 +278,8 @@ textarea.sn-field__control { resize: vertical; min-height: 120px; }
 
 /* Reading width: body copy stays under about 75 characters a line. */
 main p { max-width: var(--text-max); }
+
+/* Steps: a numbered sequence in a row, using the large italic numerals (Cooking classes). */
+.sn-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 0 var(--space-7); border-top: 1px solid var(--line); }
+.sn-steps li { display: flex; align-items: flex-start; gap: 20px; padding: var(--space-5) 0; }
+@media (max-width: 640px) { .sn-steps li + li { border-top: 1px solid var(--line); } }

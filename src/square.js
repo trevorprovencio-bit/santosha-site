@@ -28,6 +28,8 @@ export const square = {
   cookbookLabel: SQUARE_LINKS.cookbook ? 'Buy the cookbook' : 'Order the cookbook',
   gift1Label: SQUARE_LINKS.gift1 ? 'Buy gift certificate' : 'Order a gift certificate',
   gift2Label: SQUARE_LINKS.gift2 ? 'Buy gift certificate' : 'Order a gift certificate',
+  gift1Short: SQUARE_LINKS.gift1 ? 'Buy for 1' : 'Order for 1',
+  gift2Short: SQUARE_LINKS.gift2 ? 'Buy for 2' : 'Order for 2',
   note: live
     ? 'Secure checkout with Square. Pay by card, Apple Pay or Google Pay.'
     : 'Online checkout with Square is coming soon. For now, send Liz a note to order.',
