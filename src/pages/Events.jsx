@@ -29,7 +29,7 @@ export default function Events() {
         </div>
       </section>
 
-      <div aria-hidden="true" style={{ height: '96px', background: 'var(--surface)' }} />
+      <div aria-hidden="true" style={{ height: '96px', background: 'var(--surface-sunk)' }} />
 
       {/* With no public dates on the calendar, the page leads with private dinners.
           When there are dates, list them in #upcoming and move it above this block. */}
@@ -40,6 +40,8 @@ export default function Events() {
             <Button href={ask('farm')}>Plan a private dinner</Button>
             <TextLink href="/catering/#farm-to-table">See how farm-to-table works</TextLink>
           </div>
+        </Band>
+      </div>
 
       <section id="upcoming" aria-labelledby="upcoming-title" style={{ maxWidth: 'var(--layout-max)', margin: '0 auto', padding: 'clamp(56px, 7vw, 96px) 24px', display: 'flex', flexDirection: 'column', gap: '32px' }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', maxWidth: '760px' }}>
@@ -114,8 +116,6 @@ export default function Events() {
           </figure>
         </div>
       </section>
-        </Band>
-      </div>
     </>
   );
 }
