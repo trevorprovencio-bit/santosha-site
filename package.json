@@ -4,8 +4,9 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build && node scripts/postbuild.mjs",
+    "images": "node scripts/images.mjs",
+    "dev": "node scripts/images.mjs && vite",
+    "build": "node scripts/images.mjs && vite build && node scripts/postbuild.mjs",
     "build:preview": "BASE_PATH=/santosha-site/ SITE_URL=https://trevorprovencio-bit.github.io/santosha-site npm run build",
     "preview": "vite preview",
     "check": "node tools/check-site.cjs"
@@ -17,6 +18,7 @@
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^6.3.1",
+    "sharp": "^0.35.6",
     "vite": "^8.4.1"
   }
 }

@@ -1,5 +1,5 @@
 import { Fragment } from 'react';
-import { Button, TextLink, Band, Testimonial, PullQuote } from '../components/index.js';
+import { Button, TextLink, Band, Testimonial, PullQuote, Photo } from '../components/index.js';
 import { ask, asset, requestClass } from '../site.js';
 
 /* Press, interviews and podcasts for the media list. */
@@ -35,9 +35,9 @@ export default function About() {
             </div>
           </div>
           <div style={{ flex: '1 1 460px', minWidth: '0', display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '12px', marginBottom: '-96px' }}>
-            <img src={asset('img/liz-portrait.jpg')} alt="Liz Murphy smiling in a navy blazer" style={{ gridColumn: '1 / -1', display: 'block', width: '100%', aspectRatio: '3 / 2', objectFit: 'cover', objectPosition: '50% 18%' }} />
-            <img src={asset('img/liz-with-herbs.jpg')} alt="Liz smelling fresh herbs at a farmers market stall" style={{ display: 'block', width: '100%', aspectRatio: '1 / 1', objectFit: 'cover' }} />
-            <img src={asset('img/liz-market-friends.jpg')} alt="Liz laughing with two vendors over carrots at the farmers market" style={{ display: 'block', width: '100%', aspectRatio: '1 / 1', objectFit: 'cover' }} />
+            <Photo src={asset('img/liz-portrait.jpg')} alt="Liz Murphy smiling in a navy blazer" loading="eager" fetchPriority="high" style={{ gridColumn: '1 / -1', display: 'block', width: '100%', aspectRatio: '3 / 2', objectFit: 'cover', objectPosition: '50% 18%' }} />
+            <Photo src={asset('img/liz-with-herbs.jpg')} alt="Liz smelling fresh herbs at a farmers market stall" sizes="(max-width: 700px) 50vw, 400px" loading="eager" style={{ display: 'block', width: '100%', aspectRatio: '1 / 1', objectFit: 'cover' }} />
+            <Photo src={asset('img/liz-market-friends.jpg')} alt="Liz laughing with two vendors over carrots at the farmers market" sizes="(max-width: 700px) 50vw, 400px" loading="eager" style={{ display: 'block', width: '100%', aspectRatio: '1 / 1', objectFit: 'cover' }} />
           </div>
         </div>
       </section>
@@ -59,10 +59,10 @@ export default function About() {
 
       <section aria-label="Liz at work" style={{ maxWidth: 'var(--layout-max)', margin: '0 auto', padding: '0 24px' }}>
         <div className="sn-card-row" style={{ '--sn-card-min': '260px' }}>
-          <img src={asset('img/liz-at-the-market.jpg')} alt="Liz smiling over produce at a farmers market stall" style={{ display: 'block', width: '100%', height: '100%', aspectRatio: '4 / 5', objectFit: 'cover' }} />
-          <img src={asset('img/liz-on-the-farm.jpg')} alt="Liz picking vegetables in the farm rows with a basket" style={{ display: 'block', width: '100%', height: '100%', aspectRatio: '4 / 5', objectFit: 'cover' }} />
+          <Photo src={asset('img/liz-at-the-market.jpg')} alt="Liz smiling over produce at a farmers market stall" style={{ display: 'block', width: '100%', height: '100%', aspectRatio: '4 / 5', objectFit: 'cover' }} />
+          <Photo src={asset('img/liz-on-the-farm.jpg')} alt="Liz picking vegetables in the farm rows with a basket" style={{ display: 'block', width: '100%', height: '100%', aspectRatio: '4 / 5', objectFit: 'cover' }} />
           <figure style={{ margin: '0', position: 'relative' }}>
-            <img src={asset('img/liz-garden-edible-sd.jpg')} alt="Liz in the garden holding a bowl of fresh greens" style={{ display: 'block', width: '100%', height: '100%', aspectRatio: '4 / 5', objectFit: 'cover' }} />
+            <Photo src={asset('img/liz-garden-edible-sd.jpg')} alt="Liz in the garden holding a bowl of fresh greens" style={{ display: 'block', width: '100%', height: '100%', aspectRatio: '4 / 5', objectFit: 'cover' }} />
             <figcaption className="caption" style={{ position: 'absolute', left: '12px', bottom: '8px', color: 'var(--on-band)', textShadow: '0 1px 2px #000' }}>Photo: B. Vance for Edible San Diego</figcaption>
           </figure>
         </div>

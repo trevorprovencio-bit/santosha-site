@@ -1,4 +1,4 @@
-import { Button, TextLink, Band, EventCard, NewsletterSignup } from '../components/index.js';
+import { Button, TextLink, Band, EventCard, NewsletterSignup, Photo } from '../components/index.js';
 import { asset } from '../site.js';
 
 export default function Events() {
@@ -22,9 +22,9 @@ export default function Events() {
             </div>
           </div>
           <div style={{ flex: '1 1 460px', minWidth: '0', display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '12px', marginBottom: '-96px' }}>
-            <img src={asset('img/dinner-at-dusk.jpg')} alt="Guests at a long dinner table under the trees at golden hour" style={{ gridColumn: '1 / -1', display: 'block', width: '100%', aspectRatio: '3 / 2', objectFit: 'cover', objectPosition: '50% 50%' }} />
-            <img src={asset('img/long-table-dinner.jpg')} alt="A long outdoor dinner table set with wildflowers" style={{ display: 'block', width: '100%', aspectRatio: '1 / 1', objectFit: 'cover' }} />
-            <img src={asset('img/carrots-and-kale.jpg')} alt="Purple carrots and kale at the farmers market" style={{ display: 'block', width: '100%', aspectRatio: '1 / 1', objectFit: 'cover' }} />
+            <Photo src={asset('img/dinner-at-dusk.jpg')} alt="Guests at a long dinner table under the trees at golden hour" loading="eager" fetchPriority="high" style={{ gridColumn: '1 / -1', display: 'block', width: '100%', aspectRatio: '3 / 2', objectFit: 'cover', objectPosition: '50% 50%' }} />
+            <Photo src={asset('img/long-table-dinner.jpg')} alt="A long outdoor dinner table set with wildflowers" sizes="(max-width: 700px) 50vw, 400px" loading="eager" style={{ display: 'block', width: '100%', aspectRatio: '1 / 1', objectFit: 'cover' }} />
+            <Photo src={asset('img/carrots-and-kale.jpg')} alt="Purple carrots and kale at the farmers market" sizes="(max-width: 700px) 50vw, 400px" loading="eager" style={{ display: 'block', width: '100%', aspectRatio: '1 / 1', objectFit: 'cover' }} />
           </div>
         </div>
       </section>
@@ -91,15 +91,15 @@ export default function Events() {
         </div>
         <div className="sn-card-row" style={{ '--sn-card-min': '260px' }}>
           <figure style={{ margin: '0', display: 'flex', flexDirection: 'column', gap: '12px' }}>
-            <img src={asset('img/food-fest-2023.png')} alt="Food Fest 2023 poster: Sunday 8/27/23 at Helia Brewing Co., 1 to 5pm" style={{ display: 'block', width: '100%', aspectRatio: '1 / 1', objectFit: 'cover' }} />
+            <Photo src={asset('img/food-fest-2023.png')} alt="Food Fest 2023 poster: Sunday 8/27/23 at Helia Brewing Co., 1 to 5pm" sizes="(max-width: 700px) 50vw, 400px" style={{ display: 'block', width: '100%', aspectRatio: '1 / 1', objectFit: 'cover' }} />
             <figcaption className="caption" style={{ color: 'var(--ink-muted)' }}>2023 · Sunday, August 27</figcaption>
           </figure>
           <figure style={{ margin: '0', display: 'flex', flexDirection: 'column', gap: '12px' }}>
-            <img src={asset('img/food-fest-2022.png')} alt="Food Fest 2022 poster: Sunday 8/28/22 at Helia Brewing Co., 1 to 5pm" style={{ display: 'block', width: '100%', aspectRatio: '1 / 1', objectFit: 'cover' }} />
+            <Photo src={asset('img/food-fest-2022.png')} alt="Food Fest 2022 poster: Sunday 8/28/22 at Helia Brewing Co., 1 to 5pm" sizes="(max-width: 700px) 50vw, 400px" style={{ display: 'block', width: '100%', aspectRatio: '1 / 1', objectFit: 'cover' }} />
             <figcaption className="caption" style={{ color: 'var(--ink-muted)' }}>2022 · Sunday, August 28</figcaption>
           </figure>
           <figure style={{ margin: '0', display: 'flex', flexDirection: 'column', gap: '12px' }}>
-            <img src={asset('img/food-fest-2021.png')} alt="Food Fest 2021 poster: Saturday 8/28/21 at Helia Brewing Co., 5 to 9pm" style={{ display: 'block', width: '100%', aspectRatio: '1 / 1', objectFit: 'cover' }} />
+            <Photo src={asset('img/food-fest-2021.png')} alt="Food Fest 2021 poster: Saturday 8/28/21 at Helia Brewing Co., 5 to 9pm" sizes="(max-width: 700px) 50vw, 400px" style={{ display: 'block', width: '100%', aspectRatio: '1 / 1', objectFit: 'cover' }} />
             <figcaption className="caption" style={{ color: 'var(--ink-muted)' }}>2021 · Saturday, August 28</figcaption>
           </figure>
         </div>

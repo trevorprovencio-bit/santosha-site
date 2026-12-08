@@ -1,0 +1,300 @@
+{
+  "img/arugula-peach-salad.jpg": {
+    "width": 1600,
+    "widths": [
+      200,
+      400,
+      800,
+      1200
+    ]
+  },
+  "img/carrots-and-kale.jpg": {
+    "width": 1600,
+    "widths": [
+      200,
+      400,
+      800,
+      1200
+    ]
+  },
+  "img/class-prep-table.jpg": {
+    "width": 1600,
+    "widths": [
+      200,
+      400,
+      800,
+      1200
+    ]
+  },
+  "img/cooking-demo-yellow-kitchen.jpg": {
+    "width": 1600,
+    "widths": [
+      200,
+      400,
+      800,
+      1200
+    ]
+  },
+  "img/dessert-on-slate.jpg": {
+    "width": 1600,
+    "widths": [
+      200,
+      400,
+      800,
+      1200
+    ]
+  },
+  "img/dinner-at-dusk.jpg": {
+    "width": 1024,
+    "widths": [
+      200,
+      400,
+      800
+    ]
+  },
+  "img/falafel-grain-bowl.jpg": {
+    "width": 1600,
+    "widths": [
+      200,
+      400,
+      800,
+      1200
+    ]
+  },
+  "img/food-fest-2021.png": {
+    "width": 1400,
+    "widths": [
+      200,
+      400,
+      800,
+      1200
+    ]
+  },
+  "img/food-fest-2022.png": {
+    "width": 1081,
+    "widths": [
+      200,
+      400,
+      800
+    ]
+  },
+  "img/food-fest-2023.png": {
+    "width": 1400,
+    "widths": [
+      200,
+      400,
+      800,
+      1200
+    ]
+  },
+  "img/greens-on-wood.jpg": {
+    "width": 1600,
+    "widths": [
+      200,
+      400,
+      800,
+      1200
+    ]
+  },
+  "img/hands-on-class.jpg": {
+    "width": 1067,
+    "widths": [
+      200,
+      400,
+      800
+    ]
+  },
+  "img/hummus-bowl.jpg": {
+    "width": 1600,
+    "widths": [
+      200,
+      400,
+      800,
+      1200
+    ]
+  },
+  "img/kitchen-contentment-cover.jpg": {
+    "width": 1600,
+    "widths": [
+      200,
+      400,
+      800,
+      1200
+    ]
+  },
+  "img/kitchen-contentment-spread.jpg": {
+    "width": 1600,
+    "widths": [
+      200,
+      400,
+      800,
+      1200
+    ]
+  },
+  "img/liz-at-the-market.jpg": {
+    "width": 1600,
+    "widths": [
+      200,
+      400,
+      800,
+      1200
+    ]
+  },
+  "img/liz-garden-edible-sd.jpg": {
+    "width": 1067,
+    "widths": [
+      200,
+      400,
+      800
+    ]
+  },
+  "img/liz-in-the-kitchen.jpg": {
+    "width": 1600,
+    "widths": [
+      200,
+      400,
+      800,
+      1200
+    ]
+  },
+  "img/liz-market-friends.jpg": {
+    "width": 1600,
+    "widths": [
+      200,
+      400,
+      800,
+      1200
+    ]
+  },
+  "img/liz-on-the-farm.jpg": {
+    "width": 1600,
+    "widths": [
+      200,
+      400,
+      800,
+      1200
+    ]
+  },
+  "img/liz-portrait.jpg": {
+    "width": 1067,
+    "widths": [
+      200,
+      400,
+      800
+    ]
+  },
+  "img/liz-with-herbs.jpg": {
+    "width": 1067,
+    "widths": [
+      200,
+      400,
+      800
+    ]
+  },
+  "img/long-table-dinner.jpg": {
+    "width": 1600,
+    "widths": [
+      200,
+      400,
+      800,
+      1200
+    ]
+  },
+  "img/pasta-with-lemons.jpg": {
+    "width": 1600,
+    "widths": [
+      200,
+      400,
+      800,
+      1200
+    ]
+  },
+  "img/pesto-with-almonds.jpg": {
+    "width": 1600,
+    "widths": [
+      200,
+      400,
+      800,
+      1200
+    ]
+  },
+  "img/santosha-hero-loop-poster.jpg": {
+    "width": 1600,
+    "widths": [
+      200,
+      400,
+      800,
+      1200
+    ]
+  },
+  "img/santosha-lockup.png": {
+    "width": 1200,
+    "widths": [
+      200,
+      400,
+      800
+    ]
+  },
+  "img/santosha-save-the-food-festival-poster.jpg": {
+    "width": 1600,
+    "widths": [
+      200,
+      400,
+      800,
+      1200
+    ]
+  },
+  "img/skillet-slice.jpg": {
+    "width": 1600,
+    "widths": [
+      200,
+      400,
+      800,
+      1200
+    ]
+  },
+  "img/tacos-on-marble.jpg": {
+    "width": 1600,
+    "widths": [
+      200,
+      400,
+      800,
+      1200
+    ]
+  },
+  "img/tacos-with-succulent.jpg": {
+    "width": 1600,
+    "widths": [
+      200,
+      400,
+      800,
+      1200
+    ]
+  },
+  "img/tasting-bite.jpg": {
+    "width": 1600,
+    "widths": [
+      200,
+      400,
+      800,
+      1200
+    ]
+  },
+  "img/tasting-spoons.jpg": {
+    "width": 1600,
+    "widths": [
+      200,
+      400,
+      800,
+      1200
+    ]
+  },
+  "img/wine-pour.jpg": {
+    "width": 854,
+    "widths": [
+      200,
+      400,
+      800
+    ]
+  }
+}

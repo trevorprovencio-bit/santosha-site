@@ -1,4 +1,4 @@
-import { Button, TextLink, NewsletterSignup } from '../components/index.js';
+import { Button, TextLink, NewsletterSignup, Photo } from '../components/index.js';
 import { asset } from '../site.js';
 
 export default function ThankYou() {
@@ -15,7 +15,7 @@ export default function ThankYou() {
           </div>
         </div>
         <div style={{ flex: '1 1 380px', minWidth: '0', maxWidth: '520px' }}>
-          <img src={asset('img/liz-in-the-kitchen.jpg')} alt="Liz at a marble kitchen counter with a board of fresh vegetables" style={{ display: 'block', width: '100%', aspectRatio: '4 / 3', objectFit: 'cover' }} />
+          <Photo src={asset('img/liz-in-the-kitchen.jpg')} alt="Liz at a marble kitchen counter with a board of fresh vegetables" loading="eager" fetchPriority="high" style={{ display: 'block', width: '100%', aspectRatio: '4 / 3', objectFit: 'cover' }} />
         </div>
       </section>
 

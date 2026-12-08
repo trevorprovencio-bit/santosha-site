@@ -1,3 +1,4 @@
+import { Photo } from './Photo.jsx';
 import { Tag } from './Tag.jsx';
 import { TextLink } from './TextLink.jsx';
 import { cx } from './util.js';
@@ -6,7 +7,7 @@ import { cx } from './util.js';
 export function ServiceCard({ image, imageAlt = '', tags, title, titleAs: Title = 'h3', price, note, href, ctaLabel = 'Book this', className, children }) {
   return (
     <article className={cx('sn-card', 'sn-service', className)}>
-      {image ? <img className="sn-card__img" src={image} alt={imageAlt} /> : null}
+      {image ? <Photo className="sn-card__img" src={image} alt={imageAlt} sizes="(max-width: 640px) 80vw, 400px" /> : null}
       <div className="sn-card__body">
         {tags && tags.length ? (
           <div className="sn-card__tags">

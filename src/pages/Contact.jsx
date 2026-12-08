@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Button, TextLink, FaqItem, TextField } from '../components/index.js';
+import { Button, TextLink, FaqItem, TextField, Photo } from '../components/index.js';
 import { sendToLiz } from '../forms.js';
 import { asset, interests, topics } from '../site.js';
 
@@ -152,7 +152,7 @@ export default function Contact() {
               <h2 id="faq-title" className="display" style={{ margin: '0' }}>Questions, answered.</h2>
               <p className="body" style={{ margin: '0', maxWidth: 'var(--text-max)', color: 'var(--ink-muted)' }}>Have another question? Send it with the form above.</p>
             </div>
-            <img src={asset('img/liz-market-friends.jpg')} alt="Liz laughing with two vendors over carrots at the farmers market" style={{ display: 'block', width: '100%', aspectRatio: '3 / 2', objectFit: 'cover' }} />
+            <Photo src={asset('img/liz-market-friends.jpg')} alt="Liz laughing with two vendors over carrots at the farmers market" style={{ display: 'block', width: '100%', aspectRatio: '3 / 2', objectFit: 'cover' }} />
           </div>
           <div style={{ flex: '2 1 560px', minWidth: '0', display: 'flex', flexDirection: 'column' }}>
             <FaqItem question="Do I have to become a vegan?" defaultOpen>

@@ -1,11 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
+import { Photo } from './Photo.jsx';
 import { cx } from './util.js';
 
 /* Hero: page opener. layout split (text beside photo) | overlay (text on a scrimmed photo). */
 export function Hero({ layout = 'split', eyebrow, title, titleAs: Title = 'h1', titleStyle = 'display-xl', lead, actions, children,
   image, imageAlt = '', video, videoPoster, videoLabel, credit, className }) {
   const vref = useRef(null);
-  const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  // Don't start (or download) the video for visitors who asked for less motion or less data.
+  // They see the poster and can press Play.
+  const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+    || !!(navigator.connection && navigator.connection.saveData);
   const [paused, setPaused] = useState(reduce);
 
   useEffect(() => {
@@ -30,8 +34,8 @@ export function Hero({ layout = 'split', eyebrow, title, titleAs: Title = 'h1', 
     </div>
   );
   const img = video
-    ? <video ref={vref} className="sn-hero__img" src={video} poster={videoPoster || image} muted loop playsInline autoPlay={!reduce} preload="auto" aria-hidden="true" tabIndex={-1} />
-    : (image ? <img className="sn-hero__img" src={image} alt={imageAlt} /> : null);
+    ? <video ref={vref} className="sn-hero__img" src={video} poster={videoPoster || image} muted loop playsInline autoPlay={!reduce} preload={reduce ? 'none' : 'auto'} aria-hidden="true" tabIndex={-1} />
+    : (image ? <Photo className="sn-hero__img" src={image} alt={imageAlt} sizes="(max-width: 860px) 100vw, 50vw" loading="eager" fetchPriority="high" /> : null);
   const pause = video ? (
     <button type="button" className="sn-hero__pause label" onClick={togglePause} aria-label={paused ? 'Play background video' : 'Pause background video'}>
       {paused ? 'Play' : 'Pause'}

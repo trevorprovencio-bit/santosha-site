@@ -1,5 +1,5 @@
 import { Fragment, useState } from 'react';
-import { Button, TextLink, Hero, Band, ServiceCard, Testimonial, NewsletterSignup } from '../components/index.js';
+import { Button, TextLink, Hero, Band, ServiceCard, Testimonial, NewsletterSignup, Photo } from '../components/index.js';
 import { ask, asset, requestClass } from '../site.js';
 import { square } from '../square.js';
 
@@ -88,7 +88,7 @@ export default function Home() {
 
       <section id="about" style={{ maxWidth: 'var(--layout-max)', margin: '0 auto', padding: 'clamp(56px, 7vw, 96px) 24px', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '48px 72px' }}>
         <div style={{ flex: '1 1 400px', minWidth: '0', maxWidth: '520px' }}>
-          <img src={asset('img/liz-with-herbs.jpg')} alt="Liz smelling fresh herbs at a farmers market stall" style={{ display: 'block', width: '100%', aspectRatio: '4 / 5', objectFit: 'cover' }} />
+          <Photo src={asset('img/liz-with-herbs.jpg')} alt="Liz smelling fresh herbs at a farmers market stall" style={{ display: 'block', width: '100%', aspectRatio: '4 / 5', objectFit: 'cover' }} />
         </div>
         <div style={{ flex: '1 1 460px', minWidth: '0', display: 'flex', flexDirection: 'column', gap: '20px' }}>
           <p className="eyebrow" style={{ margin: '0', color: 'var(--forest)' }}>Meet your chef</p>
@@ -135,8 +135,8 @@ export default function Home() {
       <section id="cookbook" className="sn-onband" aria-labelledby="cookbook-title" style={{ background: 'var(--band-aubergine)', color: 'var(--on-band)', overflow: 'hidden' }}>
         <div style={{ maxWidth: 'var(--layout-max)', margin: '0 auto', padding: 'clamp(64px, 8vw, 112px) 24px', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '56px 80px' }}>
           <div style={{ flex: '1 1 560px', minWidth: '0', position: 'relative', paddingBottom: '72px' }}>
-            <img src={asset('img/kitchen-contentment-cover.jpg')} alt="Kitchen Contentment cookbook on a wood table among peppers, squash and citrus" style={{ display: 'block', width: '86%', marginLeft: 'auto', aspectRatio: '3 / 2', objectFit: 'cover' }} />
-            <img src={asset('img/kitchen-contentment-spread.jpg')} alt="The book open to Hearts of Palm Ceviche and Green Cactus & Jackfruit Stew" style={{ position: 'absolute', left: '0', bottom: '0', display: 'block', width: '50%', aspectRatio: '3 / 2', objectFit: 'cover', boxShadow: '0 0 0 8px var(--band-aubergine)' }} />
+            <Photo src={asset('img/kitchen-contentment-cover.jpg')} alt="Kitchen Contentment cookbook on a wood table among peppers, squash and citrus" style={{ display: 'block', width: '86%', marginLeft: 'auto', aspectRatio: '3 / 2', objectFit: 'cover' }} />
+            <Photo src={asset('img/kitchen-contentment-spread.jpg')} alt="The book open to Hearts of Palm Ceviche and Green Cactus & Jackfruit Stew" style={{ position: 'absolute', left: '0', bottom: '0', display: 'block', width: '50%', aspectRatio: '3 / 2', objectFit: 'cover', boxShadow: '0 0 0 8px var(--band-aubergine)' }} />
             <p className="label" style={{ position: 'absolute', top: '16px', left: 'calc(14% + 16px)', margin: '0', padding: '8px 16px', borderRadius: 'var(--radius-pill)', background: 'var(--citrus)', color: 'var(--on-citrus)' }}>Over 50 seasonal recipes</p>
           </div>
           <div style={{ flex: '1 1 400px', minWidth: '0', display: 'flex', flexDirection: 'column', gap: '24px' }}>
@@ -192,7 +192,7 @@ export default function Home() {
             </div>
           </div>
           <div style={{ flex: '1 1 360px', minWidth: '0', maxWidth: '480px' }}>
-            <img src={asset('img/dinner-at-dusk.jpg')} alt="Guests at a long dinner table under the trees at golden hour" style={{ display: 'block', width: '100%', aspectRatio: '4 / 5', objectFit: 'cover' }} />
+            <Photo src={asset('img/dinner-at-dusk.jpg')} alt="Guests at a long dinner table under the trees at golden hour" style={{ display: 'block', width: '100%', aspectRatio: '4 / 5', objectFit: 'cover' }} />
           </div>
         </div>
       </section>
@@ -203,10 +203,10 @@ export default function Home() {
             <NewsletterSignup title="Be first to hear about new dates" description="Event pre-sales, news and plant-based tips, straight from Liz’s kitchen." />
           </div>
           <div style={{ flex: '1 1 420px', minWidth: '0', display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '12px' }}>
-            <img src={asset('img/pasta-with-lemons.jpg')} alt="Pasta with crispy chickpeas, herbs and lemons" style={{ display: 'block', width: '100%', aspectRatio: '1 / 1', objectFit: 'cover' }} />
-            <img src={asset('img/arugula-peach-salad.jpg')} alt="Arugula, peach and pomegranate salad in a yellow bowl" style={{ display: 'block', width: '100%', aspectRatio: '1 / 1', objectFit: 'cover' }} />
-            <img src={asset('img/carrots-and-kale.jpg')} alt="Purple carrots and kale at the farmers market" style={{ display: 'block', width: '100%', aspectRatio: '1 / 1', objectFit: 'cover' }} />
-            <img src={asset('img/pesto-with-almonds.jpg')} alt="Green pesto with almonds, seeds and carrot tops" style={{ display: 'block', width: '100%', aspectRatio: '1 / 1', objectFit: 'cover' }} />
+            <Photo src={asset('img/pasta-with-lemons.jpg')} alt="Pasta with crispy chickpeas, herbs and lemons" sizes="(max-width: 700px) 50vw, 400px" style={{ display: 'block', width: '100%', aspectRatio: '1 / 1', objectFit: 'cover' }} />
+            <Photo src={asset('img/arugula-peach-salad.jpg')} alt="Arugula, peach and pomegranate salad in a yellow bowl" sizes="(max-width: 700px) 50vw, 400px" style={{ display: 'block', width: '100%', aspectRatio: '1 / 1', objectFit: 'cover' }} />
+            <Photo src={asset('img/carrots-and-kale.jpg')} alt="Purple carrots and kale at the farmers market" sizes="(max-width: 700px) 50vw, 400px" style={{ display: 'block', width: '100%', aspectRatio: '1 / 1', objectFit: 'cover' }} />
+            <Photo src={asset('img/pesto-with-almonds.jpg')} alt="Green pesto with almonds, seeds and carrot tops" sizes="(max-width: 700px) 50vw, 400px" style={{ display: 'block', width: '100%', aspectRatio: '1 / 1', objectFit: 'cover' }} />
           </div>
         </div>
       </section>

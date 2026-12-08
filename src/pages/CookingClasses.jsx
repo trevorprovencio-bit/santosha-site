@@ -1,4 +1,4 @@
-import { Button, TextLink, ServiceCard, Testimonial } from '../components/index.js';
+import { Button, TextLink, ServiceCard, Testimonial, Photo } from '../components/index.js';
 import { ask, asset, requestClass } from '../site.js';
 
 export default function CookingClasses() {
@@ -21,9 +21,9 @@ export default function CookingClasses() {
             </div>
           </div>
           <div style={{ flex: '1 1 460px', minWidth: '0', display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '12px', marginBottom: '-96px' }}>
-            <img src={asset('img/hands-on-class.jpg')} alt="A guest chopping vegetables beside Liz during an in-home cooking class" style={{ gridColumn: '1 / -1', display: 'block', width: '100%', aspectRatio: '3 / 2', objectFit: 'cover', objectPosition: '50% 25%' }} />
-            <img src={asset('img/pasta-with-lemons.jpg')} alt="Pasta with crispy chickpeas, herbs and lemons" style={{ display: 'block', width: '100%', aspectRatio: '1 / 1', objectFit: 'cover' }} />
-            <img src={asset('img/arugula-peach-salad.jpg')} alt="Arugula, peach and pomegranate salad in a yellow bowl" style={{ display: 'block', width: '100%', aspectRatio: '1 / 1', objectFit: 'cover' }} />
+            <Photo src={asset('img/hands-on-class.jpg')} alt="A guest chopping vegetables beside Liz during an in-home cooking class" loading="eager" fetchPriority="high" style={{ gridColumn: '1 / -1', display: 'block', width: '100%', aspectRatio: '3 / 2', objectFit: 'cover', objectPosition: '50% 25%' }} />
+            <Photo src={asset('img/pasta-with-lemons.jpg')} alt="Pasta with crispy chickpeas, herbs and lemons" sizes="(max-width: 700px) 50vw, 400px" loading="eager" style={{ display: 'block', width: '100%', aspectRatio: '1 / 1', objectFit: 'cover' }} />
+            <Photo src={asset('img/arugula-peach-salad.jpg')} alt="Arugula, peach and pomegranate salad in a yellow bowl" sizes="(max-width: 700px) 50vw, 400px" loading="eager" style={{ display: 'block', width: '100%', aspectRatio: '1 / 1', objectFit: 'cover' }} />
           </div>
         </div>
       </section>
@@ -48,7 +48,7 @@ export default function CookingClasses() {
       <section id="sample" aria-labelledby="sample-title" style={{ background: 'var(--surface-sunk)' }}>
         <div style={{ maxWidth: 'var(--layout-max)', margin: '0 auto', padding: 'clamp(56px, 7vw, 96px) 24px', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '48px 72px' }}>
           <div style={{ flex: '1 1 420px', minWidth: '0', maxWidth: '560px' }}>
-            <img src={asset('img/dessert-on-slate.jpg')} alt="A dessert with crumble falling onto a dark slate plate" style={{ display: 'block', width: '100%', aspectRatio: '4 / 3', objectFit: 'cover' }} />
+            <Photo src={asset('img/dessert-on-slate.jpg')} alt="A dessert with crumble falling onto a dark slate plate" style={{ display: 'block', width: '100%', aspectRatio: '4 / 3', objectFit: 'cover' }} />
           </div>
           <div style={{ flex: '1 1 460px', minWidth: '0', display: 'flex', flexDirection: 'column', gap: '24px' }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', maxWidth: '760px' }}>
@@ -127,7 +127,7 @@ export default function CookingClasses() {
           </div>
         </div>
         <div style={{ flex: '1 1 380px', minWidth: '0', maxWidth: '480px' }}>
-          <img src={asset('img/liz-in-the-kitchen.jpg')} alt="Liz at a marble kitchen counter with a board of fresh vegetables" style={{ display: 'block', width: '100%', aspectRatio: '4 / 3', objectFit: 'cover' }} />
+          <Photo src={asset('img/liz-in-the-kitchen.jpg')} alt="Liz at a marble kitchen counter with a board of fresh vegetables" style={{ display: 'block', width: '100%', aspectRatio: '4 / 3', objectFit: 'cover' }} />
         </div>
       </section>
     </>

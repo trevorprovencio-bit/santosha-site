@@ -1,4 +1,4 @@
-import { Button, TextLink, ServiceCard, NewsletterSignup } from '../components/index.js';
+import { Button, TextLink, ServiceCard, NewsletterSignup, Photo } from '../components/index.js';
 import { ask, asset } from '../site.js';
 import { square } from '../square.js';
 
@@ -7,11 +7,11 @@ export default function Cookbook() {
     <>
       <section id="cookbook" aria-labelledby="book-title" style={{ maxWidth: 'var(--layout-max)', margin: '0 auto', padding: 'clamp(56px, 7vw, 96px) 24px', display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', gap: '48px 72px' }}>
         <div style={{ flex: '1 1 560px', minWidth: '0', display: 'flex', flexDirection: 'column', gap: '12px' }}>
-          <img src={asset('img/kitchen-contentment-cover.jpg')} alt="Kitchen Contentment cookbook on a wood table among peppers, squash and citrus" style={{ display: 'block', width: '100%', aspectRatio: '3 / 2', objectFit: 'cover' }} />
+          <Photo src={asset('img/kitchen-contentment-cover.jpg')} alt="Kitchen Contentment cookbook on a wood table among peppers, squash and citrus" loading="eager" fetchPriority="high" style={{ display: 'block', width: '100%', aspectRatio: '3 / 2', objectFit: 'cover' }} />
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: '12px' }}>
-            <img src={asset('img/arugula-peach-salad.jpg')} alt="Arugula, peach and pomegranate salad in a yellow bowl" style={{ display: 'block', width: '100%', aspectRatio: '1 / 1', objectFit: 'cover' }} />
-            <img src={asset('img/carrots-and-kale.jpg')} alt="Purple carrots and kale at the farmers market" style={{ display: 'block', width: '100%', aspectRatio: '1 / 1', objectFit: 'cover' }} />
-            <img src={asset('img/pasta-with-lemons.jpg')} alt="Pasta with crispy chickpeas, herbs and lemons" style={{ display: 'block', width: '100%', aspectRatio: '1 / 1', objectFit: 'cover' }} />
+            <Photo src={asset('img/arugula-peach-salad.jpg')} alt="Arugula, peach and pomegranate salad in a yellow bowl" sizes="(max-width: 700px) 50vw, 400px" loading="eager" style={{ display: 'block', width: '100%', aspectRatio: '1 / 1', objectFit: 'cover' }} />
+            <Photo src={asset('img/carrots-and-kale.jpg')} alt="Purple carrots and kale at the farmers market" sizes="(max-width: 700px) 50vw, 400px" loading="eager" style={{ display: 'block', width: '100%', aspectRatio: '1 / 1', objectFit: 'cover' }} />
+            <Photo src={asset('img/pasta-with-lemons.jpg')} alt="Pasta with crispy chickpeas, herbs and lemons" sizes="(max-width: 700px) 50vw, 400px" loading="eager" style={{ display: 'block', width: '100%', aspectRatio: '1 / 1', objectFit: 'cover' }} />
           </div>
         </div>
         <div style={{ flex: '1 1 400px', minWidth: '0', display: 'flex', flexDirection: 'column', gap: '24px' }}>
@@ -47,7 +47,7 @@ export default function Cookbook() {
       <section aria-labelledby="inside-title" style={{ background: 'var(--surface-sunk)' }}>
         <div style={{ maxWidth: 'var(--layout-max)', margin: '0 auto', padding: 'clamp(56px, 7vw, 96px) 24px', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '48px 72px' }}>
           <div style={{ flex: '1 1 560px', minWidth: '0' }}>
-            <img src={asset('img/kitchen-contentment-spread.jpg')} alt="The book open to Hearts of Palm Ceviche and Green Cactus & Jackfruit Stew" style={{ display: 'block', width: '100%', aspectRatio: '3 / 2', objectFit: 'cover' }} />
+            <Photo src={asset('img/kitchen-contentment-spread.jpg')} alt="The book open to Hearts of Palm Ceviche and Green Cactus & Jackfruit Stew" style={{ display: 'block', width: '100%', aspectRatio: '3 / 2', objectFit: 'cover' }} />
           </div>
           <div style={{ flex: '1 1 400px', minWidth: '0', display: 'flex', flexDirection: 'column', gap: '24px' }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', maxWidth: '760px' }}>
@@ -95,8 +95,8 @@ export default function Cookbook() {
             <NewsletterSignup title="Get Liz’s newsletter" description="Event pre-sales, news and plant-based tips, straight from Liz’s kitchen." />
           </div>
           <div style={{ flex: '1 1 420px', minWidth: '0', display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '12px' }}>
-            <img src={asset('img/skillet-slice.jpg')} alt="A slice lifted from a cast-iron skillet frittata with tomatoes and herbs" style={{ display: 'block', width: '100%', aspectRatio: '1 / 1', objectFit: 'cover' }} />
-            <img src={asset('img/hummus-bowl.jpg')} alt="Hummus with paprika and herbs, falafel behind" style={{ display: 'block', width: '100%', aspectRatio: '1 / 1', objectFit: 'cover' }} />
+            <Photo src={asset('img/skillet-slice.jpg')} alt="A slice lifted from a cast-iron skillet frittata with tomatoes and herbs" sizes="(max-width: 700px) 50vw, 400px" style={{ display: 'block', width: '100%', aspectRatio: '1 / 1', objectFit: 'cover' }} />
+            <Photo src={asset('img/hummus-bowl.jpg')} alt="Hummus with paprika and herbs, falafel behind" sizes="(max-width: 700px) 50vw, 400px" style={{ display: 'block', width: '100%', aspectRatio: '1 / 1', objectFit: 'cover' }} />
           </div>
         </div>
       </section>

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { A } from './A.jsx';
 import { Button } from './Button.jsx';
+import { Photo } from './Photo.jsx';
 import { cx, useId } from './util.js';
 
 /* SiteHeader: logo, primary nav and the booking button; collapses to a menu under 1020px. */
@@ -20,7 +21,7 @@ export function SiteHeader({ links = [], cta, homeHref = '/', logoSrc, logoAlt =
     <header className={cx('sn-header', className)}>
       <div className="sn-header__bar">
         <A className="sn-header__brand" href={homeHref}>
-          <img src={logoSrc} alt={logoAlt} className="sn-header__logo" />
+          <Photo src={logoSrc} alt={logoAlt} className="sn-header__logo" sizes="(max-width: 1019px) 132px, 192px" loading="eager" />
         </A>
         <nav className="sn-header__nav" aria-label="Main">{navList}</nav>
         <div className="sn-header__actions">

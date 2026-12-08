@@ -1,6 +1,7 @@
 /* The Santosha component library. docs/components.d.ts documents every prop. */
 export { A } from './A.jsx';
 export { Button } from './Button.jsx';
+export { Photo } from './Photo.jsx';
 export { TextLink } from './TextLink.jsx';
 export { Tag } from './Tag.jsx';
 export { SiteHeader } from './SiteHeader.jsx';

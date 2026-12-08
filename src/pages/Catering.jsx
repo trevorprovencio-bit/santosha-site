@@ -1,4 +1,4 @@
-import { Button, TextLink, Tag, Testimonial } from '../components/index.js';
+import { Button, TextLink, Tag, Testimonial, Photo } from '../components/index.js';
 import { ask, asset } from '../site.js';
 
 export default function Catering() {
@@ -18,9 +18,9 @@ export default function Catering() {
             </div>
           </div>
           <div style={{ flex: '1 1 460px', minWidth: '0', display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '12px', marginBottom: '-96px' }}>
-            <img src={asset('img/tasting-bite.jpg')} alt="Liz offering a plated bite at a pop-up, the Santosha banner behind her" style={{ gridColumn: '1 / -1', display: 'block', width: '100%', aspectRatio: '3 / 2', objectFit: 'cover', objectPosition: '50% 35%' }} />
-            <img src={asset('img/hummus-bowl.jpg')} alt="Hummus with paprika and herbs, falafel behind" style={{ display: 'block', width: '100%', aspectRatio: '1 / 1', objectFit: 'cover' }} />
-            <img src={asset('img/pesto-with-almonds.jpg')} alt="Pesto with whole almonds, basil and lemon" style={{ display: 'block', width: '100%', aspectRatio: '1 / 1', objectFit: 'cover' }} />
+            <Photo src={asset('img/tasting-bite.jpg')} alt="Liz offering a plated bite at a pop-up, the Santosha banner behind her" loading="eager" fetchPriority="high" style={{ gridColumn: '1 / -1', display: 'block', width: '100%', aspectRatio: '3 / 2', objectFit: 'cover', objectPosition: '50% 35%' }} />
+            <Photo src={asset('img/hummus-bowl.jpg')} alt="Hummus with paprika and herbs, falafel behind" sizes="(max-width: 700px) 50vw, 400px" loading="eager" style={{ display: 'block', width: '100%', aspectRatio: '1 / 1', objectFit: 'cover' }} />
+            <Photo src={asset('img/pesto-with-almonds.jpg')} alt="Pesto with whole almonds, basil and lemon" sizes="(max-width: 700px) 50vw, 400px" loading="eager" style={{ display: 'block', width: '100%', aspectRatio: '1 / 1', objectFit: 'cover' }} />
           </div>
         </div>
       </section>
@@ -42,17 +42,17 @@ export default function Catering() {
         </div>
         <div className="sn-card-row" style={{ '--sn-card-min': '280px' }}>
           <article style={{ minWidth: '0', display: 'flex', flexDirection: 'column', gap: '16px' }}>
-            <img src={asset('img/greens-on-wood.jpg')} alt="A bowl of fresh greens on a red wood table with flowering branches" style={{ display: 'block', width: '100%', aspectRatio: '4 / 3', objectFit: 'cover' }} />
+            <Photo src={asset('img/greens-on-wood.jpg')} alt="A bowl of fresh greens on a red wood table with flowering branches" sizes="(max-width: 700px) 100vw, 400px" style={{ display: 'block', width: '100%', aspectRatio: '4 / 3', objectFit: 'cover' }} />
             <h3 className="heading-1" style={{ margin: '0' }}>Plated</h3>
             <p className="body" style={{ margin: '0', color: 'var(--ink-muted)' }}>Courses served at the table, for dinners and celebrations.</p>
           </article>
           <article style={{ minWidth: '0', display: 'flex', flexDirection: 'column', gap: '16px' }}>
-            <img src={asset('img/falafel-grain-bowl.jpg')} alt="Falafel over a herbed grain salad with tzatziki and hummus" style={{ display: 'block', width: '100%', aspectRatio: '4 / 3', objectFit: 'cover' }} />
+            <Photo src={asset('img/falafel-grain-bowl.jpg')} alt="Falafel over a herbed grain salad with tzatziki and hummus" sizes="(max-width: 700px) 100vw, 400px" style={{ display: 'block', width: '100%', aspectRatio: '4 / 3', objectFit: 'cover' }} />
             <h3 className="heading-1" style={{ margin: '0' }}>Buffet</h3>
             <p className="body" style={{ margin: '0', color: 'var(--ink-muted)' }}>A generous spread your guests serve themselves, for retreats and workshops.</p>
           </article>
           <article style={{ minWidth: '0', display: 'flex', flexDirection: 'column', gap: '16px' }}>
-            <img src={asset('img/tasting-spoons.jpg')} alt="Appetizer spoons topped with tomato and pesto" style={{ display: 'block', width: '100%', aspectRatio: '4 / 3', objectFit: 'cover' }} />
+            <Photo src={asset('img/tasting-spoons.jpg')} alt="Appetizer spoons topped with tomato and pesto" sizes="(max-width: 700px) 100vw, 400px" style={{ display: 'block', width: '100%', aspectRatio: '4 / 3', objectFit: 'cover' }} />
             <h3 className="heading-1" style={{ margin: '0' }}>Food vending</h3>
             <p className="body" style={{ margin: '0', color: 'var(--ink-muted)' }}>A Santosha food stand at your festival, market or fair.</p>
           </article>
@@ -75,7 +75,7 @@ export default function Catering() {
 
       <section id="farm-to-table" aria-labelledby="farm-title" style={{ maxWidth: 'var(--layout-max)', margin: '0 auto', padding: 'clamp(56px, 7vw, 96px) 24px', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '48px 72px' }}>
         <div style={{ flex: '1 1 480px', minWidth: '0', maxWidth: '600px' }}>
-          <img src={asset('img/liz-on-the-farm.jpg')} alt="Liz picking vegetables in the farm rows with a basket" style={{ display: 'block', width: '100%', aspectRatio: '4 / 3', objectFit: 'cover' }} />
+          <Photo src={asset('img/liz-on-the-farm.jpg')} alt="Liz picking vegetables in the farm rows with a basket" style={{ display: 'block', width: '100%', aspectRatio: '4 / 3', objectFit: 'cover' }} />
         </div>
         <div style={{ flex: '1 1 440px', minWidth: '0', display: 'flex', flexDirection: 'column', gap: '24px' }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', maxWidth: '760px' }}>
@@ -127,7 +127,7 @@ export default function Catering() {
             </div>
           </div>
           <div style={{ flex: '1 1 380px', minWidth: '0', maxWidth: '480px' }}>
-            <img src={asset('img/tacos-with-succulent.jpg')} alt="Tacos with red cabbage slaw on a woven mat beside an orange planter" style={{ display: 'block', width: '100%', aspectRatio: '4 / 3', objectFit: 'cover' }} />
+            <Photo src={asset('img/tacos-with-succulent.jpg')} alt="Tacos with red cabbage slaw on a woven mat beside an orange planter" style={{ display: 'block', width: '100%', aspectRatio: '4 / 3', objectFit: 'cover' }} />
           </div>
         </div>
       </section>
