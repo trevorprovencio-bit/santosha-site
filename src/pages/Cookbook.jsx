@@ -1,4 +1,4 @@
-import { Button, TextLink, ServiceCard, NewsletterSignup, Photo } from '../components/index.js';
+import { Button, TextLink, Band, ServiceCard, NewsletterSignup, Photo } from '../components/index.js';
 import { ask, asset } from '../site.js';
 import { square } from '../square.js';
 
@@ -69,6 +69,14 @@ export default function Cookbook() {
         </div>
       </section>
 
+      <Band tone="forest" eyebrow="Why Liz wrote it" title="For a healthy body and a healthy food system."
+        actions={<>
+          <Button variant="on-band" href={square.cookbook}>{square.cookbookLabel}</Button>
+          <span className="price">$40.00</span>
+        </>}>
+        <p>Kitchen Contentment helps you cook with what’s in season and supports the local farmers who grow it. It’s printed carbon-neutral, in conjunction with the Forest Stewardship Council.</p>
+      </Band>
+
       <section id="gift" aria-labelledby="gift-title" style={{ maxWidth: 'var(--layout-max)', margin: '0 auto', padding: 'clamp(56px, 7vw, 96px) 24px', display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', gap: '40px 48px' }}>
         <div style={{ flex: '1 1 320px', minWidth: '0', maxWidth: '400px', display: 'flex', flexDirection: 'column', gap: '24px' }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', maxWidth: '760px' }}>
@@ -81,7 +89,7 @@ export default function Cookbook() {
           </div>
         </div>
         <div style={{ flex: '2 1 620px', minWidth: '0', display: 'flex', flexDirection: 'column', gap: '16px' }}>
-          <div className="sn-card-row" style={{ '--sn-card-min': '280px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '24px' }}>
             <ServiceCard title="Gift certificate for 1" price="$125.00" note="One guest" href={square.gift1} ctaLabel={square.gift1Label}>A plant-based cooking class with Chef Liz.</ServiceCard>
             <ServiceCard title="Gift certificate for 2" price="$200.00" note="Two guests" href={square.gift2} ctaLabel={square.gift2Label}>A plant-based cooking class with Chef Liz, for two.</ServiceCard>
           </div>
