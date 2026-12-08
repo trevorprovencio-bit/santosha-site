@@ -8,9 +8,9 @@ On this branch (`react`) it's a React app built with Vite: one component per pag
 
 | Branch | What it is | Deploys to |
 | --- | --- | --- |
-| `main` | The full site as a design preview, marked `noindex`. Forms don't send anything. Square buttons fall back to the contact page. | GitHub Pages: https://trevorprovencio-bit.github.io/santosha-site/ |
+| `main` | The earlier HTML version of the full site. Forms don't send anything. Square buttons fall back to the contact page. | No longer deployed. It was the GitHub Pages preview until the `react` branch took over that address. |
 | `beta` | `main` plus working forms: the contact form and newsletter sign-ups email Liz through FormSubmit (`assets/js/forms.js`). | Not deployed yet. |
-| `react` | The `beta` site rebuilt as a Vite + React app. Same pages, look and copy. | Not deployed. It needs a build step, so GitHub Pages and Hostinger can't serve the branch as it is (see "Deploying"). |
+| `react` | The `beta` site rebuilt as a Vite + React app, with the design-critique fixes. | GitHub Pages preview: https://trevorprovencio-bit.github.io/santosha-site/ (built by `.github/workflows/preview.yml` on every push; `noindex`, forms switched off). |
 | `coming-soon` | A one-page "new website coming soon" site with a newsletter sign-up. | **The live domain, santoshanutrition.com** (Hostinger pulls this branch). Pushing here changes the live site. |
 
 A `go-live` branch (adds `CNAME`, removes `noindex`, adds `robots.txt` and real-domain share URLs) was prepared in another session but never pushed. Ask Trevor before pushing to `coming-soon`, merging `beta` into `main`, or pointing the domain at the full site.
@@ -87,7 +87,7 @@ The check needs Playwright (`npm install playwright` somewhere above the repo, t
 - `ALLOW_INDEXING=1 npm run build` drops `noindex` for go-live.
 - `npm run preview` serves `dist/` locally to try a build.
 
-Nothing deploys this branch yet. GitHub Pages serves `main` from the branch root and Hostinger pulls `coming-soon`, and both expect ready-made HTML. To put the React version on either, a build has to run first (a GitHub Actions workflow for Pages, or pushing the built `dist/` to the branch Hostinger pulls). Ask Trevor before setting that up.
+Every push to this branch runs `.github/workflows/preview.yml`, which runs `npm run build:preview` with the form address emptied and publishes `dist/` to GitHub Pages. The live domain is separate: Hostinger pulls `coming-soon` and expects ready-made HTML, so putting the React version there means pushing a built `dist/` to the branch Hostinger pulls. Ask Trevor before setting that up.
 
 ## Open items
 
