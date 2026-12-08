@@ -1,5 +1,5 @@
 import { Fragment } from 'react';
-import { Button, TextLink, Band, Testimonial, PullQuote, Photo } from '../components/index.js';
+import { Button, TextLink, Band, Testimonial, Photo } from '../components/index.js';
 import { ask, asset, requestClass } from '../site.js';
 
 /* Press, interviews and podcasts for the media list. */
@@ -68,12 +68,22 @@ export default function About() {
         </div>
       </section>
 
-      <section id="credentials" aria-labelledby="cred-title" style={{ maxWidth: 'var(--layout-max)', margin: '0 auto', padding: 'clamp(56px, 7vw, 96px) 24px', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '48px 72px' }}>
-        <div style={{ flex: '1 1 440px', minWidth: '0' }}>
-          <PullQuote cite="Liz Murphy" source="Founder, Santosha Nutrition">Eating more plants can change the world.</PullQuote>
+      <section className="sn-onband" aria-label="In Liz’s words" style={{ marginTop: 'clamp(56px, 7vw, 96px)', background: 'var(--band-aubergine)', color: 'var(--on-band)' }}>
+        <figure className="sn-bigquote">
+          <blockquote className="sn-bigquote__text">Eating more plants can change the world.</blockquote>
+          <figcaption style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
+            <span className="label">— Liz Murphy</span>
+            <span className="caption">Founder, Santosha Nutrition</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section id="credentials" aria-labelledby="cred-title" style={{ maxWidth: 'var(--layout-max)', margin: '0 auto', padding: 'clamp(56px, 7vw, 96px) 24px', display: 'flex', flexWrap: 'wrap', gap: '32px 72px' }}>
+        <div style={{ flex: '1 1 320px', minWidth: '0', display: 'flex', flexDirection: 'column', gap: '16px' }}>
+          <p className="eyebrow" style={{ margin: '0', color: 'var(--forest)' }}>Credentials</p>
+          <h2 id="cred-title" className="display" style={{ margin: '0' }}>Training and work.</h2>
         </div>
-        <div style={{ flex: '1 1 480px', minWidth: '0', display: 'flex', flexDirection: 'column', gap: '16px' }}>
-          <h2 id="cred-title" className="heading-1" style={{ margin: '0' }}>Training and work</h2>
+        <div style={{ flex: '2 1 480px', minWidth: '0' }}>
           <ul style={{ listStyle: 'none', margin: '0', padding: '0', borderTop: '1px solid var(--line)' }}>
             <li style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '4px 16px', padding: '12px 0', borderBottom: '1px solid var(--line)' }}>
               <span style={{ display: 'flex', flexDirection: 'column' }}>

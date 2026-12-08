@@ -22,8 +22,8 @@ export default function CookingClasses() {
           </div>
           <div style={{ flex: '1 1 460px', minWidth: '0', display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '12px', marginBottom: '-96px' }}>
             <Photo src={asset('img/hands-on-class.jpg')} alt="A guest chopping vegetables beside Liz during an in-home cooking class" loading="eager" fetchPriority="high" style={{ gridColumn: '1 / -1', display: 'block', width: '100%', aspectRatio: '3 / 2', objectFit: 'cover', objectPosition: '50% 25%' }} />
-            <Photo src={asset('img/pasta-with-lemons.jpg')} alt="Pasta with crispy chickpeas, herbs and lemons" sizes="(max-width: 700px) 50vw, 400px" loading="eager" style={{ display: 'block', width: '100%', aspectRatio: '1 / 1', objectFit: 'cover' }} />
-            <Photo src={asset('img/arugula-peach-salad.jpg')} alt="Arugula, peach and pomegranate salad in a yellow bowl" sizes="(max-width: 700px) 50vw, 400px" loading="eager" style={{ display: 'block', width: '100%', aspectRatio: '1 / 1', objectFit: 'cover' }} />
+            <Photo src={asset('img/wine-pour.jpg')} alt="Rosé poured beside a plated dish in warm evening light" sizes="(max-width: 700px) 50vw, 400px" loading="eager" style={{ display: 'block', width: '100%', aspectRatio: '1 / 1', objectFit: 'cover' }} />
+            <Photo src={asset('img/dessert-on-slate.jpg')} alt="A dessert with crumble falling onto a dark slate plate" sizes="(max-width: 700px) 50vw, 400px" loading="eager" style={{ display: 'block', width: '100%', aspectRatio: '1 / 1', objectFit: 'cover' }} />
           </div>
         </div>
       </section>
@@ -41,35 +41,34 @@ export default function CookingClasses() {
         <div className="sn-card-row" style={{ '--sn-card-min': '300px' }}>
           <ServiceCard title="In-person class" price="$100/guest" note="($125 minimum)" tags={inPersonTags} image={asset('img/class-prep-table.jpg')} imageAlt="Rainbow carrots, greens and wooden spoons on a class prep table" href={ask('classes', 'in-person')} ctaLabel="Request this class">Liz brings the class to your kitchen with everything you need. You’ll cook three dishes together and keep the digital recipes.</ServiceCard>
           <ServiceCard title="Virtual class" price="$150/class" note="Up to 10 friends" tags={virtualTags} image={asset('img/cooking-demo-yellow-kitchen.jpg')} imageAlt="Liz and a co-host cooking on camera in a bright yellow kitchen" href={ask('classes', 'virtual')} ctaLabel="Request this class">Let’s cook together on camera. You choose the cuisine, and Liz sends the recipes and ingredient list ahead of time.</ServiceCard>
-          <ServiceCard title="Interactive dinner" price="$110/guest" note="5–15 guests" tags={inPersonTags} image={asset('img/wine-pour.jpg')} imageAlt="Rosé poured beside a plated dish in warm evening light" href={ask('classes', 'dinner')} ctaLabel="Request this dinner">Liz cooks a three-course plant-based dinner for your group. Guests can join in or watch and learn, and wine pairings are available.</ServiceCard>
+          <ServiceCard title="Interactive dinner" price="$110/guest" note="5–15 guests" tags={inPersonTags} image={asset('img/pasta-with-lemons.jpg')} imageAlt="Pasta with crispy chickpeas, herbs and lemons" href={ask('classes', 'dinner')} ctaLabel="Request this dinner">Liz cooks a three-course plant-based dinner for your group. Guests can join in or watch and learn, and wine pairings are available.</ServiceCard>
         </div>
       </section>
 
       <section id="sample" aria-labelledby="sample-title" style={{ background: 'var(--surface-sunk)' }}>
-        <div style={{ maxWidth: 'var(--layout-max)', margin: '0 auto', padding: 'clamp(56px, 7vw, 96px) 24px', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '48px 72px' }}>
-          <div style={{ flex: '1 1 420px', minWidth: '0', maxWidth: '560px' }}>
-            <Photo src={asset('img/dessert-on-slate.jpg')} alt="A dessert with crumble falling onto a dark slate plate" style={{ display: 'block', width: '100%', aspectRatio: '4 / 3', objectFit: 'cover' }} />
-          </div>
-          <div style={{ flex: '1 1 460px', minWidth: '0', display: 'flex', flexDirection: 'column', gap: '24px' }}>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', maxWidth: '760px' }}>
+        <div style={{ maxWidth: 'var(--layout-max)', margin: '0 auto', padding: 'clamp(56px, 7vw, 96px) 24px' }}>
+          <div className="sn-menu">
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '16px' }}>
               <p className="eyebrow" style={{ margin: '0', color: 'var(--forest)' }}>A sample class</p>
               <h2 id="sample-title" className="display" style={{ margin: '0' }}>Valentine’s Day, cooked together on camera.</h2>
             </div>
-            <ol style={{ listStyle: 'none', margin: '0', padding: '0', borderTop: '1px solid var(--line)' }}>
-              <li style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', gap: '4px 24px', padding: '16px 0', borderBottom: '1px solid var(--line)' }}>
-                <span className="eyebrow" style={{ width: '96px', color: 'var(--aubergine)' }}>Soup</span>
-                <span className="heading-2" style={{ flex: '1 1 260px', minWidth: '0' }}>{"Smoky Squash & Pear Bisque"}</span>
+            <span className="sn-menu__rule" aria-hidden="true"></span>
+            <ol className="sn-menu__courses">
+              <li>
+                <span className="eyebrow" style={{ color: 'var(--aubergine)' }}>Soup</span>
+                <span className="heading-1">{"Smoky Squash & Pear Bisque"}</span>
               </li>
-              <li style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', gap: '4px 24px', padding: '16px 0', borderBottom: '1px solid var(--line)' }}>
-                <span className="eyebrow" style={{ width: '96px', color: 'var(--aubergine)' }}>Main</span>
-                <span className="heading-2" style={{ flex: '1 1 260px', minWidth: '0' }}>Mushroom Bourguignon with Herb Mash</span>
+              <li>
+                <span className="eyebrow" style={{ color: 'var(--aubergine)' }}>Main</span>
+                <span className="heading-1">Mushroom Bourguignon with Herb Mash</span>
               </li>
-              <li style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', gap: '4px 24px', padding: '16px 0', borderBottom: '1px solid var(--line)' }}>
-                <span className="eyebrow" style={{ width: '96px', color: 'var(--aubergine)' }}>Dessert</span>
-                <span className="heading-2" style={{ flex: '1 1 260px', minWidth: '0' }}>Mini Raspberry Cheesecakes</span>
+              <li>
+                <span className="eyebrow" style={{ color: 'var(--aubergine)' }}>Dessert</span>
+                <span className="heading-1">Mini Raspberry Cheesecakes</span>
               </li>
             </ol>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+            <span className="sn-menu__rule" aria-hidden="true"></span>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', maxWidth: '440px' }}>
               <p className="label" style={{ margin: '0' }}>Every guest got</p>
               <p className="body" style={{ margin: '0', color: 'var(--ink-muted)' }}>A grocery list, a digital recipe packet and two hours of live, interactive cooking.</p>
             </div>

@@ -254,3 +254,20 @@ textarea.sn-field__control { resize: vertical; min-height: 120px; }
 @media (max-width: 640px) { .display-xl { font-size: 44px; line-height: 50px; } .display { font-size: 32px; line-height: 40px; } }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Menu card: the sample class on Cooking classes, set like a printed menu. */
+.sn-menu { max-width: 720px; margin: 0 auto; padding: clamp(40px, 7vw, 80px) clamp(24px, 6vw, 72px); background: var(--surface-raised); border: 1px solid var(--line); display: flex; flex-direction: column; align-items: center; gap: var(--space-6); text-align: center; }
+.sn-menu__rule { width: 48px; height: 3px; background: var(--citrus); }
+.sn-menu__courses { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 28px; }
+.sn-menu__courses li { display: flex; flex-direction: column; gap: 6px; }
+
+/* Split: a photo that runs to the edge of the page beside a column of text (farm-to-table on Catering). */
+.sn-split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); }
+.sn-split__photo { position: relative; min-height: clamp(280px, 60vw, 420px); }
+.sn-split__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.sn-split__body { min-width: 0; max-width: 720px; padding: clamp(56px, 7vw, 96px) clamp(24px, 5vw, 72px); display: flex; flex-direction: column; gap: 24px; }
+.sn-step-num { flex: none; width: 48px; font-family: var(--font-display); font-style: italic; font-weight: 300; font-size: 3.25rem; line-height: 1; color: var(--forest); }
+
+/* Big quote: one sentence set large across a color band (About). */
+.sn-bigquote { margin: 0 auto; max-width: 1040px; padding: clamp(64px, 9vw, 128px) 24px; display: flex; flex-direction: column; align-items: center; gap: var(--space-6); text-align: center; }
+.sn-bigquote__text { margin: 0; font-family: var(--font-display); font-style: italic; font-weight: 300; font-size: clamp(2.25rem, 5.4vw, 4.5rem); line-height: 1.12; letter-spacing: -0.01em; text-wrap: balance; }

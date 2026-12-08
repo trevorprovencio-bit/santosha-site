@@ -73,33 +73,33 @@ export default function Catering() {
         </div>
       </section>
 
-      <section id="farm-to-table" aria-labelledby="farm-title" style={{ maxWidth: 'var(--layout-max)', margin: '0 auto', padding: 'clamp(56px, 7vw, 96px) 24px', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '48px 72px' }}>
-        <div style={{ flex: '1 1 480px', minWidth: '0', maxWidth: '600px' }}>
-          <Photo src={asset('img/liz-on-the-farm.jpg')} alt="Liz picking vegetables in the farm rows with a basket" style={{ display: 'block', width: '100%', aspectRatio: '4 / 3', objectFit: 'cover' }} />
+      <section id="farm-to-table" aria-labelledby="farm-title" className="sn-split">
+        <div className="sn-split__photo">
+          <Photo src={asset('img/liz-on-the-farm.jpg')} alt="Liz picking vegetables in the farm rows with a basket" sizes="(max-width: 900px) 100vw, 50vw" />
         </div>
-        <div style={{ flex: '1 1 440px', minWidth: '0', display: 'flex', flexDirection: 'column', gap: '24px' }}>
+        <div className="sn-split__body">
           <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', maxWidth: '760px' }}>
             <p className="eyebrow" style={{ margin: '0', color: 'var(--forest)' }}>Farm-to-table experiences</p>
             <h2 id="farm-title" className="display" style={{ margin: '0' }}>From the market to your table.</h2>
             <p className="body" style={{ margin: '0', maxWidth: 'var(--text-max)', color: 'var(--ink-muted)' }}>Curate your own experience with Liz, for your group, your family or your visitors from out of town.</p>
           </div>
           <ol style={{ listStyle: 'none', margin: '0', padding: '0', borderTop: '1px solid var(--line)' }}>
-            <li style={{ display: 'flex', gap: '20px', padding: '20px 0', borderBottom: '1px solid var(--line)' }}>
-              <span className="heading-2" aria-hidden="true" style={{ flex: 'none', width: '44px', height: '44px', borderRadius: 'var(--radius-pill)', background: 'var(--forest-soft)', color: 'var(--forest)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>1</span>
+            <li style={{ display: 'flex', alignItems: 'center', gap: '20px', padding: '20px 0', borderBottom: '1px solid var(--line)' }}>
+              <span className="sn-step-num" aria-hidden="true">1</span>
               <div style={{ minWidth: '0', display: 'flex', flexDirection: 'column', gap: '4px' }}>
                 <span className="heading-3">Tour the farmers market</span>
                 <span className="body" style={{ color: 'var(--ink-muted)' }}>Meet the growers and pick what’s in season.</span>
               </div>
             </li>
-            <li style={{ display: 'flex', gap: '20px', padding: '20px 0', borderBottom: '1px solid var(--line)' }}>
-              <span className="heading-2" aria-hidden="true" style={{ flex: 'none', width: '44px', height: '44px', borderRadius: 'var(--radius-pill)', background: 'var(--forest-soft)', color: 'var(--forest)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>2</span>
+            <li style={{ display: 'flex', alignItems: 'center', gap: '20px', padding: '20px 0', borderBottom: '1px solid var(--line)' }}>
+              <span className="sn-step-num" aria-hidden="true">2</span>
               <div style={{ minWidth: '0', display: 'flex', flexDirection: 'column', gap: '4px' }}>
                 <span className="heading-3">Cook together</span>
                 <span className="body" style={{ color: 'var(--ink-muted)' }}>An interactive cooking demo with what you found.</span>
               </div>
             </li>
-            <li style={{ display: 'flex', gap: '20px', padding: '20px 0', borderBottom: '1px solid var(--line)' }}>
-              <span className="heading-2" aria-hidden="true" style={{ flex: 'none', width: '44px', height: '44px', borderRadius: 'var(--radius-pill)', background: 'var(--forest-soft)', color: 'var(--forest)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>3</span>
+            <li style={{ display: 'flex', alignItems: 'center', gap: '20px', padding: '20px 0', borderBottom: '1px solid var(--line)' }}>
+              <span className="sn-step-num" aria-hidden="true">3</span>
               <div style={{ minWidth: '0', display: 'flex', flexDirection: 'column', gap: '4px' }}>
                 <span className="heading-3">Sit down to dinner</span>
                 <span className="body" style={{ color: 'var(--ink-muted)' }}>A private, plant-based dinner for your group.</span>

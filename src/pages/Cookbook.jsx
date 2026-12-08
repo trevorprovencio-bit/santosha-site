@@ -10,8 +10,8 @@ export default function Cookbook() {
           <Photo src={asset('img/kitchen-contentment-cover.jpg')} alt="Kitchen Contentment cookbook on a wood table among peppers, squash and citrus" loading="eager" fetchPriority="high" style={{ display: 'block', width: '100%', aspectRatio: '3 / 2', objectFit: 'cover' }} />
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: '12px' }}>
             <Photo src={asset('img/arugula-peach-salad.jpg')} alt="Arugula, peach and pomegranate salad in a yellow bowl" sizes="(max-width: 700px) 50vw, 400px" loading="eager" style={{ display: 'block', width: '100%', aspectRatio: '1 / 1', objectFit: 'cover' }} />
-            <Photo src={asset('img/carrots-and-kale.jpg')} alt="Purple carrots and kale at the farmers market" sizes="(max-width: 700px) 50vw, 400px" loading="eager" style={{ display: 'block', width: '100%', aspectRatio: '1 / 1', objectFit: 'cover' }} />
-            <Photo src={asset('img/pasta-with-lemons.jpg')} alt="Pasta with crispy chickpeas, herbs and lemons" sizes="(max-width: 700px) 50vw, 400px" loading="eager" style={{ display: 'block', width: '100%', aspectRatio: '1 / 1', objectFit: 'cover' }} />
+            <Photo src={asset('img/skillet-slice.jpg')} alt="A slice lifted from a cast-iron skillet frittata with tomatoes and herbs" sizes="(max-width: 700px) 50vw, 400px" loading="eager" style={{ display: 'block', width: '100%', aspectRatio: '1 / 1', objectFit: 'cover' }} />
+            <Photo src={asset('img/tacos-on-marble.jpg')} alt="Tacos with red cabbage slaw and lime on a marble counter" sizes="(max-width: 700px) 50vw, 400px" loading="eager" style={{ display: 'block', width: '100%', aspectRatio: '1 / 1', objectFit: 'cover' }} />
           </div>
         </div>
         <div style={{ flex: '1 1 400px', minWidth: '0', display: 'flex', flexDirection: 'column', gap: '24px' }}>
@@ -82,22 +82,16 @@ export default function Cookbook() {
         </div>
         <div style={{ flex: '2 1 620px', minWidth: '0', display: 'flex', flexDirection: 'column', gap: '16px' }}>
           <div className="sn-card-row" style={{ '--sn-card-min': '280px' }}>
-            <ServiceCard title="Gift certificate for 1" price="$125.00" note="One guest" image={asset('img/cooking-demo-yellow-kitchen.jpg')} imageAlt="Liz and a co-host cooking in a bright yellow kitchen" href={square.gift1} ctaLabel={square.gift1Label}>A plant-based cooking class with Chef Liz.</ServiceCard>
-            <ServiceCard title="Gift certificate for 2" price="$200.00" note="Two guests" image={asset('img/hands-on-class.jpg')} imageAlt="A guest chopping vegetables beside Liz during a cooking class" href={square.gift2} ctaLabel={square.gift2Label}>A plant-based cooking class with Chef Liz, for two.</ServiceCard>
+            <ServiceCard title="Gift certificate for 1" price="$125.00" note="One guest" href={square.gift1} ctaLabel={square.gift1Label}>A plant-based cooking class with Chef Liz.</ServiceCard>
+            <ServiceCard title="Gift certificate for 2" price="$200.00" note="Two guests" href={square.gift2} ctaLabel={square.gift2Label}>A plant-based cooking class with Chef Liz, for two.</ServiceCard>
           </div>
           <p className="caption" style={{ margin: '0', color: 'var(--ink-muted)' }}>{square.note}</p>
         </div>
       </section>
 
       <section id="newsletter" style={{ background: 'var(--surface-sunk)' }}>
-        <div style={{ maxWidth: 'var(--layout-max)', margin: '0 auto', padding: 'clamp(56px, 7vw, 96px) 24px', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '40px 48px' }}>
-          <div style={{ flex: '1 1 480px', minWidth: '0' }}>
-            <NewsletterSignup title="Get Liz’s newsletter" description="Event pre-sales, news and plant-based tips, straight from Liz’s kitchen." />
-          </div>
-          <div style={{ flex: '1 1 420px', minWidth: '0', display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '12px' }}>
-            <Photo src={asset('img/skillet-slice.jpg')} alt="A slice lifted from a cast-iron skillet frittata with tomatoes and herbs" sizes="(max-width: 700px) 50vw, 400px" style={{ display: 'block', width: '100%', aspectRatio: '1 / 1', objectFit: 'cover' }} />
-            <Photo src={asset('img/hummus-bowl.jpg')} alt="Hummus with paprika and herbs, falafel behind" sizes="(max-width: 700px) 50vw, 400px" style={{ display: 'block', width: '100%', aspectRatio: '1 / 1', objectFit: 'cover' }} />
-          </div>
+        <div style={{ maxWidth: '720px', margin: '0 auto', padding: 'clamp(56px, 7vw, 96px) 24px' }}>
+          <NewsletterSignup title="Get Liz’s newsletter" description="Event pre-sales, news and plant-based tips, straight from Liz’s kitchen." />
         </div>
       </section>
     </>
