@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { Outlet, useLocation, useNavigationType } from 'react-router-dom';
 import { SiteFooter, SiteHeader } from './components/index.js';
 import { pages } from './pages.js';
@@ -29,12 +29,33 @@ export default function Layout() {
     }
   }, [path, hash, navType]);
 
+  // After moving to another page, put keyboard and screen-reader focus on its heading,
+  // as a full page load would. Not on first load, and not while a field is being used.
+  const lastPath = useRef(null);
+  useEffect(() => {
+    const cameFrom = lastPath.current;
+    lastPath.current = path;
+    if (cameFrom === null || cameFrom === path) return;
+    const heading = document.querySelector('main h1');
+    if (!heading) return;
+    heading.setAttribute('tabindex', '-1');
+    heading.focus({ preventScroll: true });
+  }, [path]);
+
+  function skipToMain(e) {
+    e.preventDefault();
+    const main = document.getElementById('main');
+    main.focus({ preventScroll: true });
+    main.scrollIntoView();
+  }
+
   const links = navLinks.map((l) => ({ ...l, current: l.href === path }));
 
   return (
     <div style={{ background: 'var(--surface)', color: 'var(--ink)', fontFamily: 'var(--font-text)', minWidth: 0 }}>
+      <a className="sn-skip label" href="#main" onClick={skipToMain}>Skip to main content</a>
       <SiteHeader homeHref="/" logoSrc={asset('img/santosha-lockup.png')} logoAlt="Santosha plant-based nutrition" links={links} cta={headerCta} />
-      <main>
+      <main id="main" tabIndex={-1}>
         <Outlet />
       </main>
       <SiteFooter markSrc={asset('img/santosha-mark-white.svg')} tagline="Find your santosha…" location="Home Base — Vista, CA" columns={footerColumns}

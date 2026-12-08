@@ -6,6 +6,11 @@ body { margin: 0; background: var(--surface); color: var(--ink); font-family: va
 .eyebrow { text-transform: uppercase; margin: 0; }
 .price { font-variant-numeric: tabular-nums lining-nums; }
 .sn-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* Skip link: the first Tab stop on every page. Off-screen until it has focus. */
+.sn-skip { position: absolute; left: var(--space-4); top: var(--space-3); z-index: 10; display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-4); border-radius: var(--radius-pill); background: var(--forest); color: var(--on-band); text-decoration: none; transform: translateY(-200%); }
+.sn-skip:focus { transform: none; }
+/* A page's main area and heading take focus after a page change so readers start at the top; they aren't controls, so no ring. */
+main:focus, main h1:focus { outline: none; box-shadow: none; }
 .sn-row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; padding: var(--space-5); }
 .sn-stack { display: grid; gap: var(--space-5); padding: var(--space-5); }
 .sn-grid { display: grid; gap: var(--space-5); padding: var(--space-5); grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); align-items: stretch; }
@@ -111,6 +116,8 @@ body { margin: 0; background: var(--surface); color: var(--ink); font-family: va
   .sn-hero--split .sn-hero__inner { padding: var(--space-6) var(--space-4) var(--space-7); order: 2; }
   .sn-hero--split .sn-hero__media { min-height: 0; aspect-ratio: 16 / 10; order: 1; }
   .sn-hero--overlay { min-height: 520px; }
+  /* On a phone the text fills the hero, so the scrim has to reach the top for the eyebrow and headline. */
+  .sn-hero--video.sn-hero--overlay .sn-hero__media::after { background: var(--scrim); }
   .sn-hero__lead { margin-top: var(--space-4); }
   .sn-hero__actions { margin-top: var(--space-5); }
 }

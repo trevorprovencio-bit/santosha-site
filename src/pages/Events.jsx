@@ -51,19 +51,19 @@ export default function Events() {
           <div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px 48px', padding: '32px 0', borderTop: '1px solid var(--line)' }}>
               <h3 className="heading-1" style={{ flex: '0 0 120px', margin: '0', color: 'var(--ink-muted)' }}>2026</h3>
-              <div style={{ flex: '1 1 600px', minWidth: '0', display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '16px' }}>
+              <div style={{ flex: '1 1 600px', minWidth: '0', display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(320px, 100%), 1fr))', gap: '16px' }}>
                 <EventCard month="Apr" day="18" weekday="Sat" title="Pickling Workshop" time="4:30–5:30pm" venue="Bodega Market, Oceanside" status="past" tags={workshopTags} />
               </div>
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px 48px', padding: '32px 0', borderTop: '1px solid var(--line)' }}>
               <h3 className="heading-1" style={{ flex: '0 0 120px', margin: '0', color: 'var(--ink-muted)' }}>2025</h3>
-              <div style={{ flex: '1 1 600px', minWidth: '0', display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '16px' }}>
+              <div style={{ flex: '1 1 600px', minWidth: '0', display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(320px, 100%), 1fr))', gap: '16px' }}>
                 <EventCard month="Sep" day="23" weekday="Tue" title="The Plant-Based Replenisher" time="7–8:30pm" venue="Flow to Heal women’s workshop series" status="past" tags={workshopTags} />
               </div>
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px 48px', padding: '32px 0', borderTop: '1px solid var(--line)' }}>
               <h3 className="heading-1" style={{ flex: '0 0 120px', margin: '0', color: 'var(--ink-muted)' }}>2024</h3>
-              <div style={{ flex: '1 1 600px', minWidth: '0', display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '16px' }}>
+              <div style={{ flex: '1 1 600px', minWidth: '0', display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(320px, 100%), 1fr))', gap: '16px' }}>
                 <EventCard month="Feb" day="24" weekday="Sat" title="Seasonal Eating for Nourishment" time="12–2pm" venue="Affirmations of Wellness, Oceanside" status="past" tags={workshopTags} />
                 <EventCard month="Feb" day="10" weekday="Sat" title="Winter Farm to Table Dinner" time="4–7pm" venue="Cactus Blossom Retreat, Escondido" status="past" tags={dinnerTags} />
                 <EventCard month="Jan" day="21" weekday="Sun" title="Pickling Workshop" time="12–1:30pm" venue="Sunshine Market and Refillery" status="past" tags={workshopTags} />
@@ -71,7 +71,7 @@ export default function Events() {
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px 48px', padding: '32px 0', borderTop: '1px solid var(--line)' }}>
               <h3 className="heading-1" style={{ flex: '0 0 120px', margin: '0', color: 'var(--ink-muted)' }}>2023</h3>
-              <div style={{ flex: '1 1 600px', minWidth: '0', display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '16px' }}>
+              <div style={{ flex: '1 1 600px', minWidth: '0', display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(320px, 100%), 1fr))', gap: '16px' }}>
                 <EventCard month="Dec" day="1" weekday="Fri" title="Winter Dinner at The Miller’s Table" time="7–9pm" venue="The Miller’s Table, Oceanside" status="past" tags={dinnerTags} />
                 <EventCard month="Oct" day="21" weekday="Sat" title="Autumn Farm to Table Dinner" time="4–7pm" venue="Equinox Farms" status="past" tags={dinnerTags} />
                 <EventCard month="Aug" day="27" weekday="Sun" title="Santosha Food Fest 2023" time="1–5pm" venue="Helia Brewing Co." status="past" tags={festTags} />

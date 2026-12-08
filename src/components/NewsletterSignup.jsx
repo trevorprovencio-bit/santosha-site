@@ -16,7 +16,12 @@ export function NewsletterSignup({ title = 'Get the newsletter', description = '
 
   function submit(e) {
     e.preventDefault();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setState('error'); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setState('error');
+      const field = document.getElementById(fieldId);
+      if (field) field.focus();
+      return;
+    }
     if (onSubscribe) onSubscribe(email);
     setState('sending');
     sendToLiz({ _subject: 'New newsletter sign-up', email, page: pathname })

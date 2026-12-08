@@ -63,7 +63,7 @@ export default function About() {
           <Photo src={asset('img/liz-on-the-farm.jpg')} alt="Liz picking vegetables in the farm rows with a basket" style={{ display: 'block', width: '100%', height: '100%', aspectRatio: '4 / 5', objectFit: 'cover' }} />
           <figure style={{ margin: '0', position: 'relative' }}>
             <Photo src={asset('img/liz-garden-edible-sd.jpg')} alt="Liz in the garden holding a bowl of fresh greens" style={{ display: 'block', width: '100%', height: '100%', aspectRatio: '4 / 5', objectFit: 'cover' }} />
-            <figcaption className="caption" style={{ position: 'absolute', left: '12px', bottom: '8px', color: 'var(--on-band)', textShadow: '0 1px 2px #000' }}>Photo: B. Vance for Edible San Diego</figcaption>
+            <figcaption className="caption" style={{ position: 'absolute', left: '8px', bottom: '8px', padding: '2px 8px', borderRadius: 'var(--radius-sm)', background: 'var(--scrim)', color: 'var(--on-band)' }}>Photo: B. Vance for Edible San Diego</figcaption>
           </figure>
         </div>
       </section>
@@ -111,7 +111,7 @@ export default function About() {
             <p className="eyebrow" style={{ margin: '0', color: 'var(--forest)' }}>{"Media & podcasts"}</p>
             <h2 id="media-title" className="display" style={{ margin: '0' }}>Liz in the press.</h2>
           </div>
-          <ul style={{ listStyle: 'none', margin: '0', padding: '0', display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '0 32px' }}>
+          <ul style={{ listStyle: 'none', margin: '0', padding: '0', display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(300px, 100%), 1fr))', gap: '0 32px' }}>
             {media.map((m, i) => (
               <Fragment key={i}>
                 <li style={{ display: 'flex', flexDirection: 'column', gap: '4px', padding: '16px 0', borderTop: '1px solid var(--line-strong)' }}>

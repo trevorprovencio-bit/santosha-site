@@ -33,6 +33,7 @@ public/assets/        photos and video, copied to the site as they are
 scripts/postbuild.mjs writes dist/<page>/index.html for every page after a build
 ```
 
+- **Page changes and keyboard users:** `src/Layout.jsx` also holds the "Skip to main content" link and, after each page change, moves focus to the new page's `h1`. Every page needs exactly one `h1` inside its content for that to work.
 - **Header and footer** live in `src/Layout.jsx` and their data in `src/site.js`, so a nav change is one edit. The current page is marked in the nav automatically.
 - **Links:** write site paths from the root with a trailing slash, such as `/catering/#farm-to-table`. `Button`, `TextLink` and the `A` component turn those into React Router links, so pages change without a reload. `#anchors` and outside URLs stay ordinary links. Vite's base path is added for you.
 - **Contact links that carry a choice:** `ask('classes', 'virtual')` from `src/site.js` links to the contact form with "Cooking classes" ticked and "Virtual class" named above the form. Use it for any button that leads to an enquiry. The allowed keys are the `interests` and `topics` lists in the same file.

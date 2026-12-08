@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { A } from './A.jsx';
 import { Button } from './Button.jsx';
 import { Photo } from './Photo.jsx';
@@ -8,6 +8,10 @@ import { cx, useId } from './util.js';
 export function SiteHeader({ links = [], cta, homeHref = '/', logoSrc, logoAlt = 'Santosha plant-based nutrition', className }) {
   const [isOpen, setOpen] = useState(false);
   const menuId = useId('sn-menu');
+  const toggleRef = useRef(null);
+  function onKeyDown(e) {
+    if (e.key === 'Escape' && isOpen) { setOpen(false); if (toggleRef.current) toggleRef.current.focus(); }
+  }
   const navList = (
     <ul className="sn-header__links">
       {links.map((l) => (
@@ -18,7 +22,7 @@ export function SiteHeader({ links = [], cta, homeHref = '/', logoSrc, logoAlt =
     </ul>
   );
   return (
-    <header className={cx('sn-header', className)}>
+    <header className={cx('sn-header', className)} onKeyDown={onKeyDown}>
       <div className="sn-header__bar">
         <A className="sn-header__brand" href={homeHref}>
           <Photo src={logoSrc} alt={logoAlt} className="sn-header__logo" sizes="(max-width: 1019px) 132px, 192px" loading="eager" />
@@ -31,7 +35,7 @@ export function SiteHeader({ links = [], cta, homeHref = '/', logoSrc, logoAlt =
               {cta.shortLabel ? <span className="sn-header__cta-short">{cta.shortLabel}</span> : null}
             </Button>
           ) : null}
-          <button type="button" className="sn-header__toggle label" aria-expanded={isOpen ? 'true' : 'false'} aria-controls={menuId} onClick={() => setOpen(!isOpen)}>
+          <button ref={toggleRef} type="button" className="sn-header__toggle label" aria-expanded={isOpen ? 'true' : 'false'} aria-controls={menuId} onClick={() => setOpen(!isOpen)}>
             {isOpen ? 'Close' : 'Menu'}
           </button>
         </div>
