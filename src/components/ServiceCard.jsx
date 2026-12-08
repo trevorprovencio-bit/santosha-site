@@ -4,7 +4,7 @@ import { TextLink } from './TextLink.jsx';
 import { cx } from './util.js';
 
 /* ServiceCard: one bookable service with its price. */
-export function ServiceCard({ image, imageAlt = '', tags, title, titleAs: Title = 'h3', price, note, href, ctaLabel = 'Book this', className, children }) {
+export function ServiceCard({ image, imageAlt = '', tags, title, titleAs: Title = 'h3', price, note, href, ctaLabel = 'See details', className, children }) {
   return (
     <article className={cx('sn-card', 'sn-service', className)}>
       {image ? <Photo className="sn-card__img" src={image} alt={imageAlt} sizes="(max-width: 640px) 80vw, 400px" /> : null}

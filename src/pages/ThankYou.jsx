@@ -6,7 +6,7 @@ export default function ThankYou() {
     <>
       <section id="thanks" aria-labelledby="thanks-title" style={{ maxWidth: 'var(--layout-max)', margin: '0 auto', padding: 'clamp(56px, 7vw, 96px) 24px', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '48px 72px' }}>
         <div style={{ flex: '1 1 480px', minWidth: '0', display: 'flex', flexDirection: 'column', gap: '24px' }}>
-          <p className="eyebrow" style={{ margin: '0', color: 'var(--forest)' }}>Order confirmed</p>
+          <p className="eyebrow" style={{ margin: '0', color: 'var(--forest)' }}>Thank you</p>
           <h1 id="thanks-title" className="display" style={{ margin: '0' }}>Yay plants! Thank you for your order.</h1>
           <p className="lead" style={{ margin: '0', maxWidth: '32em', color: 'var(--ink-muted)' }}>Square has emailed your receipt. If you have a question about your order, send Liz a note and she’ll be happy to help.</p>
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '16px 24px', marginTop: '8px' }}>
