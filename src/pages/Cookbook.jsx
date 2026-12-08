@@ -20,7 +20,7 @@ export default function Cookbook() {
             <h1 id="book-title" className="display" style={{ margin: '0' }}>Kitchen Contentment</h1>
             <p className="tagline" style={{ margin: '0', color: 'var(--ink-muted)' }}>a seasonal guide to cooking with plants</p>
           </div>
-          <p className="price" style={{ margin: '0', fontSize: '28px', lineHeight: '32px' }}>$40.00</p>
+          <p className="price" style={{ margin: '0', fontSize: '1.75rem', lineHeight: '2rem' }}>$40.00</p>
           <p className="body" style={{ margin: '0', maxWidth: 'var(--text-max)' }}>Over 50 plant-based, seasonal recipes, tips and techniques from Chef Liz. She wrote it to support local farmers and to help you cook with what’s in season, for a healthy body and a healthy food system.</p>
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '12px' }}>
             <Button size="lg" href={square.cookbook}>{square.cookbookLabel}</Button>

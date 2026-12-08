@@ -1,5 +1,5 @@
 /* Santosha components. Colors, spacing, radii and type sizes come from tokens.css; this file only arranges them. */
-body { margin: 0; background: var(--surface); color: var(--ink); font-family: var(--font-text); font-size: 18px; line-height: 28px; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+body { margin: 0; background: var(--surface); color: var(--ink); font-family: var(--font-text); font-size: 1.125rem; line-height: 1.75rem; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 .display-xl, .display, .heading-1, .heading-2, .eyebrow, .tagline, .quote { font-family: var(--font-display); }
 .heading-3, .lead, .body, .body-sm, .label, .price, .caption { font-family: var(--font-text); }
 .display-xl, .display, .heading-1, .heading-2 { text-wrap: balance; margin: 0; }
@@ -122,7 +122,7 @@ main:focus, main h1:focus { outline: none; box-shadow: none; }
   .sn-hero__actions { margin-top: var(--space-5); }
 }
 @media (max-width: 640px) {
-  .sn-hero .display-xl { font-size: 44px; line-height: 50px; }
+  .sn-hero .display-xl { font-size: 2.75rem; line-height: 3.125rem; }
 }
 
 /* Band */
@@ -136,7 +136,7 @@ main:focus, main h1:focus { outline: none; box-shadow: none; }
 .sn-band__copy p { margin: 0 0 var(--space-4); }
 .sn-band__copy p:last-child { margin-bottom: 0; }
 .sn-band__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); margin-top: var(--space-6); }
-@media (max-width: 760px) { .sn-band { padding-top: var(--space-7); padding-bottom: var(--space-7); } .sn-band__inner { grid-template-columns: 1fr; } .sn-band .display { font-size: 32px; line-height: 40px; } }
+@media (max-width: 760px) { .sn-band { padding-top: var(--space-7); padding-bottom: var(--space-7); } .sn-band__inner { grid-template-columns: 1fr; } .sn-band .display { font-size: 2rem; line-height: 2.5rem; } }
 
 /* Cards (shared) */
 .sn-card { background: var(--surface-raised); border: 1px solid var(--line); border-radius: var(--radius-md); overflow: hidden; display: flex; flex-direction: column; transition: box-shadow .15s ease; min-width: 0; }
@@ -172,7 +172,7 @@ main:focus, main h1:focus { outline: none; box-shadow: none; }
 .sn-grid > .sn-testimonial { align-self: start; }
 .sn-testimonial { margin: 0; padding: var(--space-5); background: var(--surface-raised); border-radius: var(--radius-md); display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
 .sn-testimonial__quote { margin: 0; position: relative; padding-top: var(--space-6); }
-.sn-testimonial__quote::before { content: "\201C"; position: absolute; top: -6px; left: -2px; font-family: var(--font-display); font-size: 56px; line-height: 1; color: var(--forest); }
+.sn-testimonial__quote::before { content: "\201C"; position: absolute; top: -6px; left: -2px; font-family: var(--font-display); font-size: 3.5rem; line-height: 1; color: var(--forest); }
 .sn-testimonial__cite { display: flex; flex-direction: column; gap: 2px; }
 .sn-testimonial__org { color: var(--ink-muted); }
 
@@ -251,7 +251,7 @@ textarea.sn-field__control { resize: vertical; min-height: 120px; }
 @media (prefers-reduced-motion: reduce) { .sn-marquee__track { animation: none; } .sn-marquee { overflow-x: auto; } .sn-marquee__toggle { display: none; } }
 
 /* Phones: big display sizes step down (README, Typography) */
-@media (max-width: 640px) { .display-xl { font-size: 44px; line-height: 50px; } .display { font-size: 32px; line-height: 40px; } }
+@media (max-width: 640px) { .display-xl { font-size: 2.75rem; line-height: 3.125rem; } .display { font-size: 2rem; line-height: 2.5rem; } }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
@@ -271,3 +271,6 @@ textarea.sn-field__control { resize: vertical; min-height: 120px; }
 /* Big quote: one sentence set large across a color band (About). */
 .sn-bigquote { margin: 0 auto; max-width: 1040px; padding: clamp(64px, 9vw, 128px) 24px; display: flex; flex-direction: column; align-items: center; gap: var(--space-6); text-align: center; }
 .sn-bigquote__text { margin: 0; font-family: var(--font-display); font-style: italic; font-weight: 300; font-size: clamp(2.25rem, 5.4vw, 4.5rem); line-height: 1.12; letter-spacing: -0.01em; text-wrap: balance; }
+
+/* Reading width: body copy stays under about 75 characters a line. */
+main p { max-width: var(--text-max); }
