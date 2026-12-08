@@ -2,18 +2,19 @@
 
 The new website for Santosha Nutrition, Chef Liz Murphy's plant-based food business in Vista, California: cooking classes, catering and events, farm-to-table experiences, menu consulting and her cookbook *Kitchen Contentment*. Trevor Provencio is building it to replace the old Squarespace site.
 
-On this branch (`react`) it's a React app built with Vite: one component per page, a shared layout, React Router for moving between pages, and the Santosha component library as JSX modules. `npm run build` turns it into a static site in `dist/`. The `main`, `beta` and `coming-soon` branches are still the earlier version, plain HTML with no build step.
+On this branch (`react`) it's a React app built with Vite: one component per page, a shared layout, React Router for moving between pages, and the Santosha component library as JSX modules. `npm run build` turns it into a static site in `dist/`. The `main`, `live` and `coming-soon` branches are still plain HTML with no build step.
 
 ## Branches and where they deploy
 
 | Branch | What it is | Deploys to |
 | --- | --- | --- |
-| `main` | The earlier HTML version of the full site. Forms don't send anything. Square buttons fall back to the contact page. | No longer deployed. It was the GitHub Pages preview until the `react` branch took over that address. |
-| `beta` | `main` plus working forms: the contact form and newsletter sign-ups email Liz through FormSubmit (`assets/js/forms.js`). | Not deployed yet. |
-| `react` | The `beta` site rebuilt as a Vite + React app, with the design-critique fixes. | GitHub Pages preview: https://trevorprovencio-bit.github.io/santosha-site/ (built by `.github/workflows/preview.yml` on every push; `noindex`, forms switched off). |
-| `coming-soon` | A one-page "new website coming soon" site with a newsletter sign-up. | **The live domain, santoshanutrition.com** (Hostinger pulls this branch). Pushing here changes the live site. |
+| `react` | **Where the work happens.** The site as a Vite + React app. | Every push builds it twice: to https://beta.santoshanutrition.com (through the `beta` branch) and to the GitHub Pages preview, https://trevorprovencio-bit.github.io/santosha-site/. Both are `noindex` with forms switched off. |
+| `beta` | Built files only, written by `.github/workflows/beta.yml`. Never edit it by hand. Its history before the first "Build of react" commit is the earlier HTML site with working forms. | https://beta.santoshanutrition.com. Hostinger publishes every push within a minute. |
+| `live` | Production. Today it holds the "new website coming soon" page. | **https://santoshanutrition.com**. Hostinger publishes every push, so a push here changes the live site. |
+| `main` | The earlier HTML version of the full site, plus docs. | Nothing. |
+| `coming-soon` | The original coming-soon page; `live` replaced it. Kept for reference. | Nothing. |
 
-A `go-live` branch (adds `CNAME`, removes `noindex`, adds `robots.txt` and real-domain share URLs) was prepared in another session but never pushed. Ask Trevor before pushing to `coming-soon`, merging `beta` into `main`, or pointing the domain at the full site.
+Hostinger's GitHub connection does the deploys, so nothing has to be clicked in Hostinger or Squarespace. Squarespace only holds the domain's DNS: it is needed (with its emailed code) only to add a new DNS record such as another subdomain. **Ask Trevor before pushing or merging into `live`.**
 
 ## How the app is laid out
 
@@ -87,7 +88,9 @@ The check needs Playwright (`npm install playwright` somewhere above the repo, t
 - `ALLOW_INDEXING=1 npm run build` drops `noindex` for go-live.
 - `npm run preview` serves `dist/` locally to try a build.
 
-Every push to this branch runs `.github/workflows/preview.yml`, which runs `npm run build:preview` with the form address emptied and publishes `dist/` to GitHub Pages. The live domain is separate: Hostinger pulls `coming-soon` and expects ready-made HTML, so putting the React version there means pushing a built `dist/` to the branch Hostinger pulls. Ask Trevor before setting that up.
+Every push to this branch runs two workflows. `.github/workflows/beta.yml` builds for beta.santoshanutrition.com and commits `dist/` to the `beta` branch, which Hostinger publishes. `.github/workflows/preview.yml` runs `npm run build:preview` and publishes to GitHub Pages. Both empty the form address, so review clicks never email Liz. `public/.htaccess` gives Hostinger the app's 404 page.
+
+Going live means putting a build on `live` the same way: built with `ALLOW_INDEXING=1`, the real form address and `SITE_URL` left at its default. Ask Trevor before setting that up.
 
 ## Open items
 

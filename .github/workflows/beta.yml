@@ -1,0 +1,54 @@
+# Builds the React site from the `react` branch and commits the finished files to the `beta`
+# branch. Hostinger publishes `beta` to https://beta.santoshanutrition.com within a minute.
+#
+# `beta` holds built files only: never edit it by hand, edit `react` and push.
+# The beta site is for review. It stays `noindex`, and its forms are switched off
+# (VITE_FORM_ENDPOINT is emptied below), so trying a form there never emails Liz.
+name: Publish beta
+
+on:
+  push:
+    branches: [react]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: beta
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        env:
+          BASE_PATH: /
+          SITE_URL: https://beta.santoshanutrition.com
+          VITE_FORM_ENDPOINT: ""
+      - uses: actions/checkout@v4
+        with:
+          ref: beta
+          path: beta
+      - name: Replace beta's files with the new build
+        run: |
+          cd beta
+          git rm -rq --ignore-unmatch .
+          git clean -fdxq
+          cp -R ../dist/. .
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing changed; beta is already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Build of react ${GITHUB_SHA::7}"
+          git push origin beta
