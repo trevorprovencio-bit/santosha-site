@@ -1,4 +1,4 @@
-import { Button, TextLink, Band, ServiceCard, NewsletterSignup, Photo } from '../components/index.js';
+import { Button, TextLink, Band, NewsletterSignup, Photo } from '../components/index.js';
 import { ask, asset } from '../site.js';
 import { square } from '../square.js';
 
@@ -76,26 +76,6 @@ export default function Cookbook() {
         </>}>
         <p>Kitchen Contentment helps you cook with what’s in season and supports the local farmers who grow it. It’s printed carbon-neutral, in conjunction with the Forest Stewardship Council.</p>
       </Band>
-
-      <section id="gift" aria-labelledby="gift-title" style={{ maxWidth: 'var(--layout-max)', margin: '0 auto', padding: 'clamp(56px, 7vw, 96px) 24px', display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', gap: '40px 48px' }}>
-        <div style={{ flex: '1 1 320px', minWidth: '0', maxWidth: '400px', display: 'flex', flexDirection: 'column', gap: '24px' }}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', maxWidth: '760px' }}>
-            <p className="eyebrow" style={{ margin: '0', color: 'var(--forest)' }}>Gift certificates</p>
-            <h2 id="gift-title" className="display" style={{ margin: '0' }}>Give a cooking class.</h2>
-            <p className="body" style={{ margin: '0', maxWidth: 'var(--text-max)', color: 'var(--ink-muted)' }}>A plant-based cooking class with Chef Liz, for one guest or two.</p>
-          </div>
-          <div>
-            <TextLink href="/cooking-classes/">See how classes work</TextLink>
-          </div>
-        </div>
-        <div style={{ flex: '2 1 620px', minWidth: '0', display: 'flex', flexDirection: 'column', gap: '16px' }}>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '24px' }}>
-            <ServiceCard title="Gift certificate for 1" price="$125.00" note="One guest" href={square.gift1} ctaLabel={square.gift1Label}>A plant-based cooking class with Chef Liz.</ServiceCard>
-            <ServiceCard title="Gift certificate for 2" price="$200.00" note="Two guests" href={square.gift2} ctaLabel={square.gift2Label}>A plant-based cooking class with Chef Liz, for two.</ServiceCard>
-          </div>
-          <p className="caption" style={{ margin: '0', color: 'var(--ink-muted)' }}>{square.note}</p>
-        </div>
-      </section>
 
       <section id="newsletter" style={{ background: 'var(--surface-sunk)' }}>
         <div style={{ maxWidth: '720px', margin: '0 auto', padding: 'clamp(56px, 7vw, 96px) 24px' }}>

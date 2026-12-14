@@ -198,13 +198,10 @@ export default function Contact() {
               <p>Deciding to eat more fruits and vegetables can feel hard, especially when you don’t know where to begin. That’s why I’m here, with guidance, cooking classes and resources to help you start.</p>
             </FaqItem>
             <FaqItem question="How much does a cooking class cost?">
-              <p>In-person classes are $100/guest ($125 minimum) and include the ingredients, equipment, three dishes and digital recipes. Virtual classes are $150/class for you and up to 10 friends. Interactive dinners are $110/guest for groups of 5–15.</p>
+              <p>It depends on the class, the menu and the size of your group. Send Liz the details and she’ll get back to you with pricing and availability.</p>
             </FaqItem>
             <FaqItem question="How many guests can you cater for?">
               <p>Santosha caters events for 10 to 1,000 guests, with plated, buffet or food vending service. Every event is different, so send the details and Liz will get back to you with pricing.</p>
-            </FaqItem>
-            <FaqItem question="Can I give a class as a gift?">
-              <p>Yes. Cooking class gift certificates are $125.00 for one guest and $200.00 for two, and you can order them on the cooking classes page or the cookbook page.</p>
             </FaqItem>
             <div id="disclaimer" style={{ marginTop: '32px', padding: '20px 24px', borderLeft: '4px solid var(--citrus)', background: 'var(--surface-raised)', display: 'flex', flexDirection: 'column', gap: '8px' }}>
               <p className="label" style={{ margin: '0' }}>Medical disclaimer</p>

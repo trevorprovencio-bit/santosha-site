@@ -11,7 +11,7 @@ Everything the site is still waiting on, grouped by who can answer it. Written 7
 - [ ] Which cuisines or themes can people choose from? A short list would replace "you choose the cuisine".
 - [ ] Can you share two or three more sample menus? The page has only the Valentine's Day one.
 - [ ] Do you want a section aimed at teams and companies (team-building classes)?
-- [ ] Are the prices still right: $100/guest ($125 minimum) in person, $150/class virtual for up to 10, $110/guest for interactive dinners of 5–15?
+- [x] Class prices: Liz asked for no service prices on the site (December 2026). Visitors inquire.
 
 ### Catering and events
 - [ ] Can you share one real sample menu for each style: plated, buffet and food vending?
@@ -54,10 +54,8 @@ Everything the site is still waiting on, grouped by who can answer it. Written 7
 ## For Liz: accounts
 
 ### Square (payments)
-- [ ] Create three payment links in your Square account, each redirecting to the thank-you page after checkout:
+- [ ] Create one payment link in your Square account, redirecting to the thank-you page after checkout:
   - Kitchen Contentment cookbook, $40.00
-  - Gift certificate for 1, $125.00
-  - Gift certificate for 2, $200.00
 - [ ] Or connect your Square account so the links can be created for you. The account connected today belongs to Bodega Market, not Santosha, so it can't be used.
 - [ ] Do you want class booking with real dates and payment through Square Appointments? Today every class request goes through the contact form.
 - [ ] Should ticketed events (dinners, workshops) sell through Square too?

@@ -5,7 +5,7 @@ import { ask, asset, requestClass } from '../site.js';
 const media = [
   { kind: 'Article', title: 'Oceanside chef serves up healthier lives', outlet: 'The Coast News', action: 'Read the article', href: 'https://thecoastnews.com/oceanside-chef-serves-up-healthier-lives/' },
   { kind: 'Interview', title: 'Meet Liz Murphy of Santosha Nutrition', outlet: 'SD Voyager', action: 'Read the interview', href: 'http://sdvoyager.com/interview/meet-liz-murphy-santosha-nutrition-oceanside/' },
-  { kind: 'Column', title: 'Sustainable Foodist', outlet: 'Edible San Diego', action: 'Read the column', href: 'https://www.ediblesandiego.com/contributors/liz-murphy' },
+  { kind: 'Column', title: 'Sustainable Foodist', outlet: 'Edible San Diego', action: 'Read the column', href: 'https://ediblesandiego.com/articles/the-sustainable-foodist-waste-not/' },
   { kind: 'Video', title: 'The Swafford Flow Cooking Show', outlet: 'YouTube', action: 'Watch the episode', href: 'https://www.youtube.com/watch?v=46Z_I_gpcGE' },
   { kind: 'Podcast', title: 'Why We Are Vegan', outlet: 'Vegan Insights, episode 3', action: 'Listen', href: 'https://whywearevegan.org/vegan-insights/03-liz-murphy/' },
   { kind: 'Podcast', title: 'Wellness in San Diego', outlet: 'Locally Well', action: 'Listen', href: 'https://www.locallywell.com/podcast-sustainability-is-sexy-liz-murphy-san-diego/' },
@@ -110,7 +110,7 @@ export default function About() {
                 <span className="label">Sustainable Foodist columnist</span>
                 <span className="caption" style={{ color: 'var(--ink-muted)' }}>Edible San Diego</span>
               </span>
-              <TextLink href="https://www.ediblesandiego.com/contributors/liz-murphy">Read her column</TextLink>
+              <TextLink href="https://ediblesandiego.com/articles/the-sustainable-foodist-waste-not/">Read her column</TextLink>
             </li>
           </ul>
         </div>
@@ -143,7 +143,7 @@ export default function About() {
       <section id="testimonials" aria-labelledby="happy-title" style={{ maxWidth: 'var(--layout-max)', margin: '0 auto', padding: 'clamp(56px, 7vw, 96px) 24px', display: 'flex', flexDirection: 'column', gap: '40px' }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', maxWidth: '760px' }}>
           <p className="eyebrow" style={{ margin: '0', color: 'var(--forest)' }}>Happy clients</p>
-          <h2 id="happy-title" className="display" style={{ margin: '0' }}>Even the meat eaters were happy.</h2>
+          <h2 id="happy-title" className="display" style={{ margin: '0' }}>Kind words from Liz’s table.</h2>
         </div>
         <div className="sn-card-row" style={{ '--sn-card-min': '300px' }}>
           <Testimonial name="Josh Martyn" featured>I had no idea plant-based food could be so tasty. I highly recommend Liz!</Testimonial>

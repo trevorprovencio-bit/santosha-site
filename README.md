@@ -12,7 +12,7 @@ This is a design preview, not the live site. Pages are marked `noindex` so searc
 | Cooking classes | `/cooking-classes/` |
 | Catering, farm-to-table and menu consulting | `/catering/` |
 | Events | `/events/` |
-| Cookbook and gift certificates | `/cookbook/` |
+| Cookbook | `/cookbook/` |
 | About Liz, media and testimonials | `/about/` |
 | Contact and FAQ | `/contact/` |
 | Order confirmed (after Square checkout) | `/thank-you/` |
@@ -35,16 +35,14 @@ npm run build      # the finished static site, in dist/
 
 ## Checkout with Square
 
-The cookbook and the two class gift certificates are sold through Square payment links. Each Buy button opens Square's own secure checkout for that one product, so there's no cart and no payment code on this site. Square's checkout page can't change the quantity, so larger cookbook orders go through the contact page.
+The cookbook is the only thing sold online, and it is sold through a Square payment link. The Buy button opens Square's own secure checkout, so there's no cart and no payment code on this site. Square's checkout page can't change the quantity, so larger cookbook orders go through the contact page.
 
 To turn checkout on:
 
-1. In Liz's Square Dashboard, go to **Payment links → Create link → Sell an item** and make three links:
+1. In Liz's Square Dashboard, go to **Payment links → Create link → Sell an item** and make one link:
    - Kitchen Contentment cookbook, $40.00. Collect a shipping address and add a shipping fee.
-   - Cooking class gift certificate for 1, $125.00.
-   - Cooking class gift certificate for 2, $200.00.
-2. In each link's settings, turn on **Redirect to a website after checkout** and enter the site's `/thank-you/` page.
-3. Paste the three links into [`src/square.js`](src/square.js) and commit.
+2. In the link's settings, turn on **Redirect to a website after checkout** and enter the site's `/thank-you/` page.
+3. Paste the link into [`src/square.js`](src/square.js) and commit.
 
 Until a link is filled in, its Buy button goes to the contact page and the note under it says online checkout is coming soon.
 

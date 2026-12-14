@@ -1,6 +1,5 @@
 import { Button, TextLink, ServiceCard, Testimonial, FaqItem, Photo } from '../components/index.js';
 import { ask, asset, requestClass } from '../site.js';
-import { square } from '../square.js';
 
 export default function CookingClasses() {
   const inPersonTags = [{ label: 'In person', tone: 'aubergine' }];
@@ -18,7 +17,6 @@ export default function CookingClasses() {
             <p className="lead" style={{ margin: '0', maxWidth: '32em' }}>Chef Liz brings the class to you, in your kitchen or on camera. You’ll learn new plant-based foods and flavors to use in your own life.</p>
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '12px 24px', marginTop: '8px' }}>
               <Button variant="on-band" size="lg" href={ask('classes')}>{requestClass}</Button>
-              <TextLink tone="on-band" href="#gift">Give a class as a gift</TextLink>
             </div>
           </div>
           <div style={{ flex: '1 1 460px', minWidth: '0', display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '12px', marginBottom: '-96px' }}>
@@ -40,9 +38,9 @@ export default function CookingClasses() {
           <p className="body" style={{ flex: '1 1 380px', minWidth: '0', margin: '0', maxWidth: '520px', color: 'var(--ink-muted)' }}>Every class is plant-based and taught by Chef Liz. In person, she brings the ingredients and equipment; on camera, she sends the recipes and a grocery list.</p>
         </div>
         <div className="sn-card-row" style={{ '--sn-card-min': '300px' }}>
-          <ServiceCard title="In-person class" price="$100/guest" note="($125 minimum)" tags={inPersonTags} image={asset('img/class-prep-table.jpg')} imageAlt="Rainbow carrots, greens and wooden spoons on a class prep table" href={ask('classes', 'in-person')} ctaLabel="Request this class">Liz brings the class to your kitchen with everything you need. You’ll cook three dishes together and keep the digital recipes.</ServiceCard>
-          <ServiceCard title="Virtual class" price="$150/class" note="Up to 10 friends" tags={virtualTags} image={asset('img/cooking-demo-yellow-kitchen.jpg')} imageAlt="Liz and a co-host cooking on camera in a bright yellow kitchen" href={ask('classes', 'virtual')} ctaLabel="Request this class">Let’s cook together on camera. You choose the cuisine, and Liz sends the recipes and ingredient list ahead of time.</ServiceCard>
-          <ServiceCard title="Interactive dinner" price="$110/guest" note="5–15 guests" tags={inPersonTags} image={asset('img/pasta-with-lemons.jpg')} imageAlt="Pasta with crispy chickpeas, herbs and lemons" href={ask('classes', 'dinner')} ctaLabel="Request this dinner">Liz cooks a three-course plant-based dinner for your group. Guests can join in or watch and learn, and wine pairings are available.</ServiceCard>
+          <ServiceCard title="In-person class" note="Three dishes" tags={inPersonTags} image={asset('img/class-prep-table.jpg')} imageAlt="Rainbow carrots, greens and wooden spoons on a class prep table" href={ask('classes', 'in-person')} ctaLabel="Inquire about this class">Liz brings the class to your kitchen with everything you need. You’ll cook three dishes together and keep the digital recipes.</ServiceCard>
+          <ServiceCard title="Virtual class" note="Up to 10 friends" tags={virtualTags} image={asset('img/cooking-demo-yellow-kitchen.jpg')} imageAlt="Liz and a co-host cooking on camera in a bright yellow kitchen" href={ask('classes', 'virtual')} ctaLabel="Inquire about this class">Let’s cook together on camera. You choose the cuisine, and Liz sends the recipes and ingredient list ahead of time.</ServiceCard>
+          <ServiceCard title="Interactive dinner" note="5–15 guests" tags={inPersonTags} image={asset('img/pasta-with-lemons.jpg')} imageAlt="Pasta with crispy chickpeas, herbs and lemons" href={ask('classes', 'dinner')} ctaLabel="Inquire about this dinner">Liz cooks a three-course plant-based dinner for your group. Guests can join in or watch and learn, and wine pairings are available.</ServiceCard>
         </div>
         <div aria-labelledby="steps-title" role="group" style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginTop: '16px' }}>
           <h3 id="steps-title" className="eyebrow" style={{ margin: '0', color: 'var(--forest)' }}>After you request a date</h3>
@@ -123,7 +121,7 @@ export default function CookingClasses() {
           </div>
           <div style={{ flex: '2 1 560px', minWidth: '0', display: 'flex', flexDirection: 'column', borderTop: '1px solid var(--line)' }}>
             <FaqItem question="How much does a class cost?" defaultOpen>
-              <p>In-person classes are $100/guest ($125 minimum) and include the ingredients, equipment, three dishes and digital recipes. Virtual classes are $150/class for you and up to 10 friends. Interactive dinners are $110/guest for groups of 5–15.</p>
+              <p>It depends on the class, the menu and the size of your group. Send Liz the details and she’ll get back to you with pricing and availability.</p>
             </FaqItem>
             <FaqItem question="What do I need for an in-person class?">
               <p>Just your kitchen. Liz brings the ingredients and equipment, you cook three dishes together and you keep the digital recipes.</p>
@@ -137,41 +135,6 @@ export default function CookingClasses() {
             <FaqItem question="Do I have to be vegan or a confident cook?">
               <p>No. Every class is plant-based, but your diet is your choice, and classes are for every skill level.</p>
             </FaqItem>
-            <FaqItem question="Can I give a class as a gift?">
-              <p>Yes. Gift certificates are $125.00 for one guest and $200.00 for two, and you can order one just below.</p>
-            </FaqItem>
-          </div>
-        </div>
-      </section>
-
-      <section id="gift" className="sn-onband" aria-labelledby="gift-title" style={{ background: 'var(--band-aubergine)', color: 'var(--on-band)' }}>
-        <div style={{ maxWidth: 'var(--layout-max)', margin: '0 auto', padding: 'clamp(56px, 7vw, 96px) 24px', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '40px 72px' }}>
-          <div style={{ flex: '1 1 520px', minWidth: '0', display: 'flex', flexDirection: 'column', gap: '16px' }}>
-            <p className="eyebrow" style={{ margin: '0' }}>Gift certificates</p>
-            <h2 id="gift-title" className="display" style={{ margin: '0' }}>Give someone a class.</h2>
-            <p className="body" style={{ margin: '0', maxWidth: 'var(--text-max)' }}>A plant-based cooking class with Chef Liz, for one guest or for two.</p>
-          </div>
-          <div style={{ flex: '1 1 380px', minWidth: '0', display: 'flex', flexDirection: 'column', gap: '24px' }}>
-            <ul style={{ listStyle: 'none', margin: '0', padding: '0', borderTop: '1px solid rgba(255,255,255,.35)' }}>
-              <li style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '16px', padding: '16px 0', borderBottom: '1px solid rgba(255,255,255,.35)' }}>
-                <span style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
-                  <span className="label">Gift certificate for 1</span>
-                  <span className="price">$125.00</span>
-                </span>
-                <Button variant="on-band" href={square.gift1}>{square.gift1Short}</Button>
-              </li>
-              <li style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '16px', padding: '16px 0', borderBottom: '1px solid rgba(255,255,255,.35)' }}>
-                <span style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
-                  <span className="label">Gift certificate for 2</span>
-                  <span className="price">$200.00</span>
-                </span>
-                <Button variant="on-band" href={square.gift2}>{square.gift2Short}</Button>
-              </li>
-            </ul>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-              <p className="caption" style={{ margin: '0' }}>{square.note}</p>
-              <TextLink tone="on-band" href="/cookbook/">Or give the cookbook</TextLink>
-            </div>
           </div>
         </div>
       </section>

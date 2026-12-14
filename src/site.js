@@ -27,8 +27,6 @@ export const topics = {
   'in-person': 'In-person class',
   virtual: 'Virtual class',
   dinner: 'Interactive dinner',
-  'gift-1': 'Gift certificate for 1 ($125.00)',
-  'gift-2': 'Gift certificate for 2 ($200.00)',
   discovery: 'Menu consulting discovery session', plated: 'Plated catering', buffet: 'Buffet catering', vending: 'Food vending',
 };
 
@@ -50,7 +48,6 @@ export const footerColumns = [
   ] },
   { title: 'Shop', links: [
     { label: 'Kitchen Contentment cookbook', href: '/cookbook/' },
-    { label: 'Class gift certificates', href: '/cookbook/#gift' },
   ] },
   { title: 'Connect', links: [
     { label: 'Contact Chef Liz', href: '/contact/' },

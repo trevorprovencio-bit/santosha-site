@@ -54,7 +54,7 @@ export default function Home() {
           <p className="body" style={{ flex: '1 1 380px', minWidth: '0', margin: '0', maxWidth: '520px', color: 'var(--ink-muted)' }}>From a hands-on class in your own kitchen to a farm-to-table dinner under the trees, every Santosha experience is plant-based, seasonal and made to share.</p>
         </div>
         <div className="sn-card-row">
-          <ServiceCard title="Cooking classes" price="$100/guest" note="($125 minimum)" tags={classTags} image={asset('img/hands-on-class.jpg')} imageAlt="A guest chopping vegetables beside Liz during an in-home cooking class" href="/cooking-classes/" ctaLabel="See classes and prices">Chef Liz brings the class to you: ingredients, equipment, three dishes and digital recipes. Virtual classes are $150/class.</ServiceCard>
+          <ServiceCard title="Cooking classes" note="In person or virtual" tags={classTags} image={asset('img/hands-on-class.jpg')} imageAlt="A guest chopping vegetables beside Liz during an in-home cooking class" href="/cooking-classes/" ctaLabel="See classes">Chef Liz brings the class to you: ingredients, equipment, three dishes and digital recipes.</ServiceCard>
           <ServiceCard title="Catering & events" note="10–1,000 guests" tags={cateringTags} image={asset('img/falafel-grain-bowl.jpg')} imageAlt="Falafel over a herbed grain salad with tzatziki and hummus" href="/catering/" ctaLabel="See catering">Plated dinners, buffets and food vending for retreats, festivals and private parties.</ServiceCard>
           <ServiceCard title="Farm-to-table" note="Groups, locals & visitors" tags={farmTags} image={asset('img/long-table-dinner.jpg')} imageAlt="A long outdoor dinner table set with wildflowers" href="/catering/#farm-to-table" ctaLabel="See farm-to-table">Tour the farmers market with Liz, cook together, then sit down to a private dinner.</ServiceCard>
           <ServiceCard title="Menu consulting" note="Restaurants & pop-ups" image={asset('img/tacos-on-marble.jpg')} imageAlt="Tacos with red cabbage slaw and lime on a marble counter" href="/catering/#consulting" ctaLabel="See menu consulting">Plant-based and gluten-free dishes developed for your menu, starting with a discovery session.</ServiceCard>
@@ -119,7 +119,7 @@ export default function Home() {
         <div style={{ maxWidth: 'var(--layout-max)', margin: '0 auto', padding: 'clamp(56px, 7vw, 96px) 24px', display: 'flex', flexDirection: 'column', gap: '40px' }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', maxWidth: '760px' }}>
             <p className="eyebrow" style={{ margin: '0', color: 'var(--forest)' }}>Happy clients</p>
-            <h2 className="display" style={{ margin: '0' }}>Even the meat eaters were happy.</h2>
+            <h2 className="display" style={{ margin: '0' }}>Kind words from Liz’s table.</h2>
           </div>
           <div className="sn-card-row" style={{ '--sn-card-min': '280px' }}>
             <Testimonial name="Josh Martyn" featured>I had no idea plant-based food could be so tasty. I highly recommend Liz!</Testimonial>
@@ -149,7 +149,6 @@ export default function Home() {
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '16px 24px' }}>
               <p className="price" style={{ margin: '0' }}>$40.00</p>
               <Button variant="on-band" size="lg" href={square.cookbook}>{square.cookbookLabel}</Button>
-              <TextLink tone="on-band" href="/cookbook/#gift">Or give a class as a gift</TextLink>
             </div>
             <p className="caption" style={{ margin: '0' }}>{square.note}</p>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginTop: '8px' }}>

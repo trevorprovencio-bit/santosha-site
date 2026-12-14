@@ -48,7 +48,7 @@ scripts/postbuild.mjs writes dist/<page>/index.html for every page after a build
 - `src/components/` and `src/styles/components.css` hold the component library: Button, TextLink, Tag, SiteHeader, Hero, Band, ServiceCard, EventCard, Testimonial, PullQuote, FaqItem, TextField, NewsletterSignup and SiteFooter. `docs/components.d.ts` documents every prop.
 - `src/styles/tokens.css` declares the CSS variables (`--forest`, `--surface-sunk`, `--space-5` and so on), one class per text style (`display`, `heading-1`, `lead`, `body`, `eyebrow`, `caption`, `price`…) and the font faces. `docs/tokens.json` is its source, with a usage note on every token. The JSON gives type sizes in pixels; the CSS writes the same sizes in `rem` (pixels ÷ 16) so text follows the reader's browser font size. Paragraphs inside `main` are capped at `--text-max` (54ch, about 72 characters a line).
 - `docs/brand-guide.md` is the brand book: voice, color, type, logo, photography, layout, motion and components. Follow it. The points that matter most day to day:
-  - **Voice:** warm, encouraging and practical, in sentence case, with no emoji. Write "plant-based" with a hyphen. Prices look like "$100/guest", "($125 minimum)" or "$40.00". Navigation links end in », which `TextLink` adds.
+  - **Voice:** warm, encouraging and practical, in sentence case, with no emoji. Write "plant-based" with a hyphen. The cookbook is the only price on the site ("$40.00"); every service says "Inquire for pricing" (Liz's call, December 2026). Navigation links end in », which `TextLink` adds.
   - **Booking:** one label everywhere, "Request a class date" (`requestClass` in `src/site.js`). The phone header shortens it to "Request". Nothing says "Book" or "Buy" unless it really books or takes payment.
   - **Color:** forest is the brand and action color. Use `band-aubergine` at most once per page and citrus only as a highlight. Set no text in `wordmark-gray`.
   - **Photos:** use only Santosha's own photos, never stock. Every page pairs people or gatherings with the food, and alt text names the dish or the moment.
@@ -61,9 +61,9 @@ The original design file (every page at desktop and phone width, plus the hero o
 
 ## Shop: Square checkout
 
-Buttons for the cookbook ($40.00) and the class gift certificates ($125.00 for one, $200.00 for two) open Square payment links. The links go in `src/square.js`, and pages import `square` from it. While a link is empty, its button reads "Order" instead of "Buy", opens the contact form with the item ticked, and the note under it says online checkout is coming soon. Square's checkout can't change the quantity, so larger cookbook orders go through Contact. After paying, Square redirects buyers to `/thank-you/`.
+The cookbook ($40.00) is the only thing sold on the site. Liz asked for every service to show no prices and no ordering: visitors inquire for pricing and availability, and gift certificates are not offered online. The cookbook button opens a Square payment link, which goes in `src/square.js`. While the link is empty, the button reads "Order" instead of "Buy", opens the contact form with the cookbook ticked, and the note under it says online checkout is coming soon. Square's checkout can't change the quantity, so larger orders go through Contact. After paying, Square redirects buyers to `/thank-you/`.
 
-The three links don't exist yet. They have to be made in Liz's Square account (Payment links → Create link → Sell an item, with "Redirect to a website after checkout" set to the thank-you page). The README has the full steps.
+The link doesn't exist yet. It has to be made in Liz's Square account (Payment links → Create link → Sell an item, with "Redirect to a website after checkout" set to the thank-you page).
 
 ## Forms
 
@@ -94,7 +94,7 @@ Going live means putting a build on `live` the same way: built with `ALLOW_INDEX
 
 ## Open items
 
-- Square payment links for the three products (see above).
+- The Square payment link for the cookbook (see above).
 - The About page lists Liz's two eCornell certificates without "View certificate" links until the PDFs are added (they're in the old site's archive on Trevor's computer).
 - The full Medical disclaimer page isn't built. The Contact page has a short summary, and footer links point to it.
 - Copy to confirm with Liz:
